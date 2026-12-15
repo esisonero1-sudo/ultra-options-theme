@@ -3,15 +3,7 @@ import { getAuth, updateProfile as modUpdateProfile } from "https://www.gstatic.
 import { getStorage } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js";
 import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
-export const firebaseConfig = {
-  apiKey: "AIzaSyB2wni5mJd7m9QZYRLubeyMB6mcPOL1dtA",
-  authDomain: "titantrades-84777.firebaseapp.com",
-  projectId: "titantrades-84777",
-  storageBucket: "titantrades-84777.firebasestorage.app",
-  messagingSenderId: "107204284825",
-  appId: "1:107204284825:web:5d09b029feb91477ae8308",
-  measurementId: "G-585HB34KK9"
-};
+export const firebaseConfig = (typeof window !== 'undefined' && window.__ULTRA_FIREBASE_CONFIG__) ? window.__ULTRA_FIREBASE_CONFIG__ : { apiKey: '', authDomain: '', projectId: '', storageBucket: '', messagingSenderId: '', appId: '', measurementId: '' };
 
 export const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);

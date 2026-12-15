@@ -7,14 +7,14 @@
 
 body {
     font-family: 'Inter', sans-serif;
-    background-color: #ffffff;
-    color: #0f172a;
+    background-color: #050506;
+    color: #ffffff;
 }
 
 /* Admin Header */
 .admin-header {
-    background: #ffffff;
-    color: #0f172a;
+    background: #050506;
+    color: #ffffff;
     padding: 0.5rem 0;
     position: fixed;
     top: 0;
@@ -35,7 +35,7 @@ body {
 /* Sidebar */
 .admin-sidebar {
     width: 250px;
-    background: #f8fafc;
+    background: var(--uo-panel-deep);
     box-shadow: 2px 0 10px rgba(15, 23, 42, 0.08);
     position: fixed;
     left: 0;
@@ -73,7 +73,7 @@ body {
 }
 
 .btn-logout {
-    background: #ff6b35;
+    background: var(--uo-panel-deep);
     color: white;
     text-decoration: none;
     padding: 0.5rem 1rem;
@@ -82,7 +82,7 @@ body {
 }
 
 .btn-logout:hover {
-    background: #e55a2b;
+    background: var(--uo-panel-deep);
 }
 
 /* Admin Container */
@@ -95,7 +95,7 @@ body {
 /* Sidebar */
 .admin-sidebar {
     width: 250px;
-    background: #f8fafc;
+    background: var(--uo-panel-deep);
     box-shadow: 2px 0 10px rgba(15, 23, 42, 0.08);
     position: fixed;
     left: 0;
@@ -125,7 +125,7 @@ body {
 
 .nav-item:hover,
 .nav-item.active {
-    background: #e2e8f0;
+    background: var(--uo-panel-deep);
     color: #00d4ff;
     border-right: 3px solid #00d4ff;
 }
@@ -140,7 +140,7 @@ body {
     flex: 1;
     margin-left: 250px;
     padding: 2rem;
-    background: #ffffff;
+    background: #050506;
 }
 
 .admin-section {
@@ -160,7 +160,7 @@ body {
 
 .section-header h1 {
     font-size: 2rem;
-    color: #0f172a;
+    color: #ffffff;
 }
 
 .section-header p {
@@ -195,7 +195,7 @@ body {
 }
 
 .btn-delete {
-    background: #dc3545;
+    background: var(--uo-panel-deep);
     color: white;
     border: none;
     padding: 0.5rem;
@@ -212,14 +212,14 @@ body {
 }
 
 .stat-card {
-    background: #ffffff;
+    background: #050506;
     padding: 1.5rem;
     border-radius: 10px;
     box-shadow: 0 2px 10px rgba(15, 23, 42, 0.10);
     display: flex;
     align-items: center;
     gap: 1rem;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--uo-panel-deep);
 }
 
 .stat-icon {
@@ -236,7 +236,7 @@ body {
 
 .stat-info h3 {
     font-size: 1.8rem;
-    color: #0f172a;
+    color: #ffffff;
     margin-bottom: 0.25rem;
 }
 
@@ -254,16 +254,16 @@ body {
 
 .chart-container,
 .recent-activity {
-    background: #ffffff;
+    background: #050506;
     padding: 1.5rem;
     border-radius: 10px;
     box-shadow: 0 2px 10px rgba(15, 23, 42, 0.10);
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--uo-panel-deep);
 }
 
 .chart-placeholder {
     height: 200px; /* Reduced from 300px to 200px */
-    background: #f1f5f9;
+    background: var(--uo-panel-deep);
     border-radius: 5px;
     display: flex;
     align-items: center;
@@ -295,7 +295,7 @@ canvas#userActivityChart {
     align-items: center;
     gap: 1rem;
     padding: 1rem 0;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid var(--uo-panel-deep);
 }
 
 .activity-item:last-child {
@@ -309,7 +309,7 @@ canvas#userActivityChart {
 
 .activity-item span {
     flex: 1;
-    color: #0f172a;
+    color: #ffffff;
 }
 
 .activity-item time {
@@ -319,11 +319,11 @@ canvas#userActivityChart {
 
 /* Table Styles */
 .table-container {
-    background: #ffffff;
+    background: #050506;
     border-radius: 10px;
     box-shadow: 0 2px 10px rgba(15, 23, 42, 0.10);
     overflow: hidden;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--uo-panel-deep);
 }
 
 .admin-table {
@@ -335,14 +335,14 @@ canvas#userActivityChart {
 .admin-table td {
     padding: 1rem;
     text-align: left;
-    border-bottom: 1px solid #e2e8f0;
-    color: #0f172a;
+    border-bottom: 1px solid var(--uo-panel-deep);
+    color: #ffffff;
 }
 
 .admin-table th {
-    background: #f1f5f9;
+    background: var(--uo-panel-deep);
     font-weight: 600;
-    color: #0f172a;
+    color: #ffffff;
 }
 
 .status {
@@ -358,7 +358,7 @@ canvas#userActivityChart {
 }
 
 .status.suspended {
-    background: #dc3545;
+    background: var(--uo-panel-deep);
     color: white;
 }
 
@@ -370,15 +370,15 @@ canvas#userActivityChart {
 }
 
 .content-card {
-    background: #ffffff;
+    background: #050506;
     padding: 1.5rem;
     border-radius: 10px;
     box-shadow: 0 2px 10px rgba(15, 23, 42, 0.10);
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--uo-panel-deep);
 }
 
 .content-card h3 {
-    color: #0f172a;
+    color: #ffffff;
     margin-bottom: 0.5rem;
 }
 
@@ -402,19 +402,19 @@ canvas#userActivityChart {
 }
 
 .modal-content {
-    background: #ffffff;
+    background: #050506;
     border-radius: 12px;
     width: 90%;
     max-width: 500px;
     max-height: 80vh;
     overflow-y: auto;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--uo-panel-deep);
     box-shadow: 0 20px 60px rgba(15, 23, 42, 0.18);
 }
 
 .modal-header {
     padding: 20px;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid var(--uo-panel-deep);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -422,7 +422,7 @@ canvas#userActivityChart {
 
 .modal-header h2 {
     margin: 0;
-    color: #0f172a;
+    color: #ffffff;
 }
 
 .modal-close {
@@ -455,8 +455,8 @@ canvas#userActivityChart {
     position: fixed;
     top: 20px;
     right: 20px;
-    background: #ffffff;
-    color: #0f172a;
+    background: #050506;
+    color: #ffffff;
     padding: 15px 20px;
     border-radius: 8px;
     display: flex;
@@ -465,7 +465,7 @@ canvas#userActivityChart {
     z-index: 1001;
     min-width: 300px;
     box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--uo-panel-deep);
 }
 
 .notification.success {
@@ -500,7 +500,7 @@ canvas#userActivityChart {
 .form-group label {
     display: block;
     margin-bottom: 5px;
-    color: #0f172a;
+    color: #ffffff;
     font-weight: 500;
 }
 
@@ -509,10 +509,10 @@ canvas#userActivityChart {
 .form-group textarea {
     width: 100%;
     padding: 10px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--uo-panel-deep);
     border-radius: 6px;
-    background: #ffffff;
-    color: #0f172a;
+    background: #050506;
+    color: #ffffff;
     font-size: 14px;
 }
 
@@ -526,7 +526,7 @@ canvas#userActivityChart {
 
 /* Chart Container Styles */
 .chart-placeholder {
-    background: #f8fafc;
+    background: var(--uo-panel-deep);
     border-radius: 8px;
     padding: 20px;
     min-height: 300px;
@@ -598,7 +598,7 @@ canvas#userActivityChart {
         display: block;
         background: none;
         border: none;
-        color: #0f172a;
+        color: #ffffff;
         font-size: 1.5rem;
         cursor: pointer;
     }
@@ -609,7 +609,7 @@ canvas#userActivityChart {
         justify-content: center;
         padding: 8px 10px;
         margin: 0;
-        color: #0f172a;
+        color: #ffffff;
         font-size: 1.25rem;
         position: relative;
         z-index: 1002;
@@ -641,9 +641,9 @@ canvas#userActivityChart {
     
     /* Enhanced form-control styling for mobile with full width */
     .form-control {
-        background-color: #ffffff !important;
-        border: 1px solid #e2e8f0 !important;
-        color: #0f172a !important;
+        background-color: #050506 !important;
+        border: 1px solid var(--uo-panel-deep) !important;
+        color: #ffffff !important;
         font-size: 16px !important; /* Prevents zoom on iOS */
         min-height: 48px !important; /* Increased height for better touch targets */
         padding: 12px 16px !important; /* Increased padding for better visibility */
@@ -652,14 +652,14 @@ canvas#userActivityChart {
         max-width: 100% !important;
         box-sizing: border-box !important;
         -webkit-appearance: none;
-        -webkit-text-fill-color: #0f172a !important;
+        -webkit-text-fill-color: #ffffff !important;
     }
     
     .form-control:focus {
-        background-color: #ffffff !important;
+        background-color: #050506 !important;
         border-color: #00d4ff !important;
-        color: #0f172a !important;
-        -webkit-text-fill-color: #0f172a !important;
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
         box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.2) !important;
         min-height: 48px !important;
         width: 100% !important;
@@ -681,9 +681,9 @@ canvas#userActivityChart {
     
     .input-group .form-control {
         flex: 1 1 auto !important;
-        background-color: #ffffff !important;
-        color: #0f172a !important;
-        -webkit-text-fill-color: #0f172a !important;
+        background-color: #050506 !important;
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
         min-height: 48px !important;
         padding: 12px 16px !important;
         width: auto !important;
@@ -692,9 +692,9 @@ canvas#userActivityChart {
     
     /* Enhanced input group text styling */
     .input-group-text {
-        background-color: #f1f5f9 !important;
-        border: 1px solid #e2e8f0 !important;
-        color: #0f172a !important;
+        -color: var(--uo-panel-deep) !important;
+        border: 1px solid var(--uo-panel-deep) !important;
+        color: #ffffff !important;
         min-height: 48px !important;
         padding: 12px 16px !important;
         font-size: 16px !important;
@@ -712,10 +712,10 @@ canvas#userActivityChart {
     #depositDescription,
     #exactBalanceAmount,
     #exactBalanceReason {
-        background-color: #ffffff !important;
-        color: #0f172a !important;
-        -webkit-text-fill-color: #0f172a !important;
-        border: 1px solid #e2e8f0 !important;
+        background-color: #050506 !important;
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
+        border: 1px solid var(--uo-panel-deep) !important;
         min-height: 48px !important;
         padding: 12px 16px !important;
         font-size: 16px !important;
@@ -798,8 +798,6 @@ canvas#userActivityChart {
     }
 }
 
-/* Support Chat Styles - COMPLETELY REMOVED */
-/* All support chat CSS removed to prevent Smartsupp conflicts */
 
 .empty-state, .error-state {
     text-align: center;
@@ -841,11 +839,11 @@ canvas#userActivityChart {
 }
 
 .cot-form {
-    background: #ffffff;
+    background: #050506;
     border-radius: 12px;
     padding: 30px;
     margin-bottom: 30px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--uo-panel-deep);
 }
 
 .input-group {
@@ -879,14 +877,14 @@ canvas#userActivityChart {
 
 .cot-info {
     padding: 20px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--uo-panel-deep);
     border-radius: 8px;
-    background: #f8fafc;
+    background: var(--uo-panel-deep);
 }
 
 .cot-info h4 {
     margin-bottom: 15px;
-    color: #0f172a;
+    color: #ffffff;
 }
 
 .info-grid {
@@ -903,7 +901,7 @@ canvas#userActivityChart {
 }
 
 .info-item strong {
-    color: #0f172a;
+    color: #ffffff;
 }
 
 .info-item span {
@@ -967,9 +965,9 @@ canvas#userActivityChart {
     
     .cot-form .input-group .form-control {
         flex: 1 1 auto !important;
-        background-color: #ffffff !important;
-        color: #0f172a !important;
-        -webkit-text-fill-color: #0f172a !important;
+        background-color: #050506 !important;
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
         min-height: 48px !important;
         padding: 12px 16px !important;
         width: auto !important;
@@ -1142,11 +1140,11 @@ canvas#userActivityChart {
 
 /* User Management Table Styles */
 .user-management-container {
-    background: #ffffff;
+    background: #050506;
     border-radius: 8px;
     padding: 20px;
     margin-top: 20px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--uo-panel-deep);
 }
 
 .users-table-container {
@@ -1158,17 +1156,17 @@ canvas#userActivityChart {
 .users-table {
     width: 100%;
     border-collapse: collapse;
-    background: #ffffff;
+    background: #050506;
     min-width: 800px;
 }
 
 .users-table th {
-    background: #f1f5f9;
-    color: #0f172a;
+    background: var(--uo-panel-deep);
+    color: #ffffff;
     font-weight: 600;
     padding: 15px 12px;
     text-align: left;
-    border-bottom: 2px solid #e2e8f0;
+    border-bottom: 2px solid var(--uo-panel-deep);
     position: sticky;
     top: 0;
     z-index: 10;
@@ -1176,18 +1174,18 @@ canvas#userActivityChart {
 
 .users-table td {
     padding: 12px;
-    border-bottom: 1px solid #e2e8f0;
-    color: #0f172a;
+    border-bottom: 1px solid var(--uo-panel-deep);
+    color: #ffffff;
     vertical-align: middle;
 }
 
 .users-table tr:hover {
-    background: #f8fafc;
+    background: var(--uo-panel-deep);
 }
 
 .user-details-row {
     display: none;
-    background: #f8fafc;
+    background: var(--uo-panel-deep);
 }
 
 .user-details-row.active {
@@ -1196,9 +1194,9 @@ canvas#userActivityChart {
 
 .user-details-content {
     padding: 20px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--uo-panel-deep);
     border-radius: 8px;
-    background: #ffffff;
+    background: #050506;
 }
 
 /* Enhanced Mobile Responsiveness - Fixed Version */
@@ -1229,8 +1227,8 @@ canvas#userActivityChart {
     transition: transform 0.3s ease;
     z-index: 999;
     width: 280px;
-    background: #f8fafc;
-    border-right: 1px solid #e2e8f0;
+    background: var(--uo-panel-deep);
+    border-right: 1px solid var(--uo-panel-deep);
     overflow-y: auto;
   }
   
@@ -1282,7 +1280,7 @@ canvas#userActivityChart {
 
 .section-header h1 {
     font-size: 2rem;
-    color: #0f172a;
+    color: #ffffff;
 }
 
 .section-header p {
@@ -1317,7 +1315,7 @@ canvas#userActivityChart {
 }
 
 .btn-delete {
-    background: #dc3545;
+    background: var(--uo-panel-deep);
     color: white;
     border: none;
     padding: 0.5rem;
@@ -1334,14 +1332,14 @@ canvas#userActivityChart {
 }
 
 .stat-card {
-    background: #ffffff;
+    background: #050506;
     padding: 1.5rem;
     border-radius: 10px;
     box-shadow: 0 2px 10px rgba(15, 23, 42, 0.10);
     display: flex;
     align-items: center;
     gap: 1rem;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--uo-panel-deep);
 }
 
 .stat-icon {
@@ -1358,7 +1356,7 @@ canvas#userActivityChart {
 
 .stat-info h3 {
     font-size: 1.8rem;
-    color: #0f172a;
+    color: #ffffff;
     margin-bottom: 0.25rem;
 }
 
@@ -1376,16 +1374,16 @@ canvas#userActivityChart {
 
 .chart-container,
 .recent-activity {
-    background: #ffffff;
+    background: #050506;
     padding: 1.5rem;
     border-radius: 10px;
     box-shadow: 0 2px 10px rgba(15, 23, 42, 0.10);
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--uo-panel-deep);
 }
 
 .chart-placeholder {
     height: 300px;
-    background: #f1f5f9;
+    background: var(--uo-panel-deep);
     border-radius: 5px;
     display: flex;
     align-items: center;
@@ -1403,7 +1401,7 @@ canvas#userActivityChart {
     align-items: center;
     gap: 1rem;
     padding: 1rem 0;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid var(--uo-panel-deep);
 }
 
 .activity-item:last-child {
@@ -1417,7 +1415,7 @@ canvas#userActivityChart {
 
 .activity-item span {
     flex: 1;
-    color: #0f172a;
+    color: #ffffff;
 }
 
 .activity-item time {
@@ -1427,11 +1425,11 @@ canvas#userActivityChart {
 
 /* Table Styles */
 .table-container {
-    background: #ffffff;
+    background: #050506;
     border-radius: 10px;
     box-shadow: 0 2px 10px rgba(15, 23, 42, 0.10);
     overflow: hidden;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--uo-panel-deep);
 }
 
 .admin-table {
@@ -1443,14 +1441,14 @@ canvas#userActivityChart {
 .admin-table td {
     padding: 1rem;
     text-align: left;
-    border-bottom: 1px solid #e2e8f0;
-    color: #0f172a;
+    border-bottom: 1px solid var(--uo-panel-deep);
+    color: #ffffff;
 }
 
 .admin-table th {
-    background: #f1f5f9;
+    background: var(--uo-panel-deep);
     font-weight: 600;
-    color: #0f172a;
+    color: #ffffff;
 }
 
 .status {
@@ -1466,7 +1464,7 @@ canvas#userActivityChart {
 }
 
 .status.suspended {
-    background: #dc3545;
+    background: var(--uo-panel-deep);
     color: white;
 }
 
@@ -1478,15 +1476,15 @@ canvas#userActivityChart {
 }
 
 .content-card {
-    background: #ffffff;
+    background: #050506;
     padding: 1.5rem;
     border-radius: 10px;
     box-shadow: 0 2px 10px rgba(15, 23, 42, 0.10);
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--uo-panel-deep);
 }
 
 .content-card h3 {
-    color: #0f172a;
+    color: #ffffff;
     margin-bottom: 0.5rem;
 }
 
@@ -1510,19 +1508,19 @@ canvas#userActivityChart {
 }
 
 .modal-content {
-    background: #ffffff;
+    background: #050506;
     border-radius: 12px;
     width: 90%;
     max-width: 500px;
     max-height: 80vh;
     overflow-y: auto;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--uo-panel-deep);
     box-shadow: 0 20px 60px rgba(15, 23, 42, 0.18);
 }
 
 .modal-header {
     padding: 20px;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid var(--uo-panel-deep);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -1530,7 +1528,7 @@ canvas#userActivityChart {
 
 .modal-header h2 {
     margin: 0;
-    color: #0f172a;
+    color: #ffffff;
 }
 
 .modal-close {
@@ -1563,8 +1561,8 @@ canvas#userActivityChart {
     position: fixed;
     top: 20px;
     right: 20px;
-    background: #ffffff;
-    color: #0f172a;
+    background: #050506;
+    color: #ffffff;
     padding: 15px 20px;
     border-radius: 8px;
     display: flex;
@@ -1573,7 +1571,7 @@ canvas#userActivityChart {
     z-index: 1001;
     min-width: 300px;
     box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--uo-panel-deep);
 }
 
 .notification.success {
@@ -1608,7 +1606,7 @@ canvas#userActivityChart {
 .form-group label {
     display: block;
     margin-bottom: 5px;
-    color: #0f172a;
+    color: #ffffff;
     font-weight: 500;
 }
 
@@ -1617,10 +1615,10 @@ canvas#userActivityChart {
 .form-group textarea {
     width: 100%;
     padding: 10px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--uo-panel-deep);
     border-radius: 6px;
-    background: #ffffff;
-    color: #0f172a;
+    background: #050506;
+    color: #ffffff;
     font-size: 14px;
 }
 
@@ -1634,7 +1632,7 @@ canvas#userActivityChart {
 
 /* Chart Container Styles */
 .chart-placeholder {
-    background: #f8fafc;
+    background: var(--uo-panel-deep);
     border-radius: 8px;
     padding: 20px;
     min-height: 300px;
@@ -1665,8 +1663,6 @@ canvas#userActivityChart {
     }
 }
 
-/* Support Chat Styles - COMPLETELY REMOVED */
-/* All support chat CSS removed to prevent Smartsupp conflicts */
 
 .empty-state, .error-state {
     text-align: center;
@@ -1708,11 +1704,11 @@ canvas#userActivityChart {
 }
 
 .cot-form {
-    background: #ffffff;
+    background: #050506;
     border-radius: 12px;
     padding: 30px;
     margin-bottom: 30px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--uo-panel-deep);
 }
 
 .input-group {
@@ -1746,14 +1742,14 @@ canvas#userActivityChart {
 
 .cot-info {
     padding: 20px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--uo-panel-deep);
     border-radius: 8px;
-    background: #f8fafc;
+    background: var(--uo-panel-deep);
 }
 
 .cot-info h4 {
     margin-bottom: 15px;
-    color: #0f172a;
+    color: #ffffff;
 }
 
 .info-grid {
@@ -1770,7 +1766,7 @@ canvas#userActivityChart {
 }
 
 .info-item strong {
-    color: #0f172a;
+    color: #ffffff;
 }
 
 .info-item span {
@@ -1971,7 +1967,7 @@ canvas#userActivityChart {
     outline: 3px solid #21d4c2;
     outline-offset: 2px;
 
-/* TitanTrades dark admin shell: keep navigation, sections, and controls visually consistent. */
+/* Ultra Options Theme dark admin shell: keep navigation, sections, and controls visually consistent. */
 body {
     background: #08111f !important;
     color: #e5eef7 !important;

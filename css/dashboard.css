@@ -1,19 +1,19 @@
-/* TradetrendPro Dark Theme Dashboard - Complete Rewrite */
+/* Ultra Options Theme Dark Theme Dashboard - Complete Rewrite */
 
 :root {
     --bg-primary: #ffffff;
-    --bg-secondary: #f6f7fb;
+    --bg-secondary: var(--uo-panel-deep);
     --bg-tertiary: #ffffff;
-    --bg-hover: #f1f5f9;
-    --text-primary: #0f172a;
+    --bg-hover: var(--uo-panel-deep);
+    --text-primary: #ffffff;
     --text-secondary: #475569;
     --text-tertiary: #64748b;
     --primary-color: #8b5cf6;
     --primary-hover: #7c3aed;
     --success-color: #10b981;
     --error-color: #ef4444;
-    --border-color: #e2e8f0;
-    --border-light: #e2e8f0;
+    --border-color: var(--uo-panel-deep);
+    --border-light: var(--uo-panel-deep);
 }
 
 /* Market Overview Chart Styles */
@@ -47,7 +47,7 @@
 }
 
 .asset-selector {
-    background: #ffffff;
+    background: #050506;
     color: var(--text-primary);
     border: 1px solid var(--border-color);
     padding: 8px 12px;
@@ -419,7 +419,7 @@ body {
 .search-input {
     width: 100%;
     padding: 0.75rem 1rem 0.75rem 2.8rem;
-    background: #ffffff;
+    background: #050506;
     border: 1px solid var(--border-color);
     border-radius: 8px;
     color: var(--text-primary);
@@ -430,7 +430,7 @@ body {
 .search-input:focus {
     outline: none;
     border-color: var(--primary-color);
-    background: #ffffff;
+    background: #050506;
     box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
 }
 
@@ -451,7 +451,7 @@ body {
 
 .nav-btn {
     position: relative;
-    background: #ffffff;
+    background: #050506;
     border: 1px solid var(--border-color);
     color: var(--text-primary);
     padding: 0.6rem;
@@ -475,7 +475,7 @@ body {
     position: absolute;
     top: -0.3rem;
     right: -0.3rem;
-    background: #ef4444;
+    background: var(--uo-panel-deep);
     color: white;
     font-size: 0.7rem;
     font-weight: 600;
@@ -504,7 +504,7 @@ body {
 }
 
 .logout-btn {
-    background: #dc2626;
+    background: var(--uo-panel-deep);
     border: none;
     color: white;
     padding: 0.5rem 1rem;
@@ -527,7 +527,7 @@ body {
     top: 100%;
     right: 0;
     width: 220px;
-    background: #ffffff;
+    background: #050506;
     border: 1px solid var(--border-color);
     border-radius: 12px;
     box-shadow: 0 10px 30px rgba(15, 23, 42, 0.16);
@@ -830,7 +830,7 @@ body {
 }
 
 .action-button.secondary {
-    background: #ffffff;
+    background: #050506;
     border: 1px solid var(--border-color);
     color: var(--text-primary);
 }
@@ -864,7 +864,7 @@ body {
     margin-bottom: 1.5rem;
     text-align: center;
     padding: 1.5rem;
-    background: #ffffff;
+    background: #050506;
     border-radius: 12px;
     border: 1px solid var(--border-color);
 }
@@ -889,7 +889,7 @@ body {
 /* Tables */
 .holdings-table,
 .history-table {
-    background: #ffffff;
+    background: #050506;
     border-radius: 12px;
     overflow: hidden;
     border: 1px solid var(--border-color);
@@ -941,7 +941,7 @@ body {
 }
 
 .market-card {
-    background: #ffffff;
+    background: #050506;
     border-radius: 12px;
     padding: 1.2rem;
     text-align: center;
@@ -1008,7 +1008,7 @@ body {
 }
 
 .analytics-card {
-    background: #ffffff;
+    background: #050506;
     border-radius: 12px;
     padding: 1.2rem;
     text-align: center;
@@ -1054,7 +1054,7 @@ body {
 }
 
 .category-card {
-    background: #ffffff;
+    background: #050506;
     border-radius: 12px;
     padding: 1.5rem;
     transition: all 0.3s ease;
@@ -1140,7 +1140,7 @@ body {
     }
     
     /* Hide header username on mobile, keep visible on larger screens */
-    .centraltradehub-header .user-name {
+    .ultra-options-theme-header .user-name {
         display: none !important;
     }
     
@@ -1417,11 +1417,11 @@ body {
 
 /* Wallet Section Styles */
 .wallet-section {
-    background: #ffffff;
+    background: #050506;
     border-radius: 12px;
     padding: 24px;
     margin-bottom: 24px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--uo-panel-deep);
     box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
 }
 
@@ -1431,7 +1431,7 @@ body {
     gap: 16px;
     margin-top: 16px;
     padding-top: 16px;
-    border-top: 1px solid #e2e8f0;
+    border-top: 1px solid var(--uo-panel-deep);
 }
 
 .profits-display .balance-amount {
@@ -1514,7 +1514,7 @@ body {
     height: 300px;
     overflow: hidden;
     border-radius: 8px;
-    background: rgba(255, 255, 255, 0.80);
+    background: rgba(255, 48, 79, 0.80);
     border: 1px solid var(--border-color);
 }
 
@@ -1672,7 +1672,7 @@ body {
 .visible { display: block; }
 
 
-/* TitanTrades rebrand: calm, trustworthy trading workspace */
+/* Ultra Options Theme rebrand: calm, trustworthy trading workspace */
 :root {
   --bg-primary: #08111f;
   --bg-secondary: #0f1b2d;
@@ -1689,17 +1689,17 @@ body {
 }
 
 .dashboard-page { background: #08111f !important; color: #e5eef7; }
-.centraltradehub-header {
+.ultra-options-theme-header {
   background: rgba(8, 17, 31, 0.94);
   border-bottom: 1px solid rgba(148, 163, 184, 0.18);
   box-shadow: 0 8px 28px rgba(0,0,0,.22);
   backdrop-filter: blur(16px);
 }
-.centraltradehub-header .brand-logo { color: #f8fafc; letter-spacing: -.04em; }
-.centraltradehub-header .brand-tagline { color: #22d3ee; font-weight: 600; }
-.centraltradehub-header .dashboard-logo { border-radius: 12px; box-shadow: 0 4px 12px rgba(34,211,238,.18); }
-.centraltradehub-header .kyc-badge { background: rgba(34,211,238,.12); color: #67e8f9; border-color: rgba(34,211,238,.34); }
-.centraltradehub-header .logout-btn { background: #8b5cf6; border-radius: 10px; }
+.ultra-options-theme-header .brand-logo { color: #f8fafc; letter-spacing: -.04em; }
+.ultra-options-theme-header .brand-tagline { color: #22d3ee; font-weight: 600; }
+.ultra-options-theme-header .dashboard-logo { border-radius: 12px; box-shadow: 0 4px 12px rgba(34,211,238,.18); }
+.ultra-options-theme-header .kyc-badge { background: rgba(34,211,238,.12); color: #67e8f9; border-color: rgba(34,211,238,.34); }
+.ultra-options-theme-header .logout-btn { background: #8b5cf6; border-radius: 10px; }
 .dashboard-sidebar { background: #0b1426; border-radius: 18px; box-shadow: 0 14px 32px rgba(0,0,0,.24); }
 .dashboard-sidebar .nav-item { color: #b8c6d8; border-radius: 10px; margin: 4px 10px; }
 .dashboard-sidebar .nav-item:hover, .dashboard-sidebar .nav-item.active { color: #fff; background: linear-gradient(135deg, #8b5cf6, #22d3ee); }
@@ -1737,13 +1737,13 @@ body {
 
 /* Keep dashboard chart controls readable on light surfaces. */
 .dashboard-page .timeframe-btn {
-    background: #ffffff;
+    background: #050506;
     color: #334155;
     border-color: #cbd5e1;
 }
 
 .dashboard-page .timeframe-btn:hover {
-    background: #eef2ff;
+    background: var(--uo-panel-deep);
     color: #312e81;
 }
 
@@ -1755,7 +1755,7 @@ body {
 
 @media (max-width: 768px) {
     .dashboard-page .dashboard-sidebar .nav-item {
-        color: #e2e8f0;
+        color: var(--uo-panel-deep);
     }
 
     .dashboard-page .dashboard-sidebar .nav-item:hover {

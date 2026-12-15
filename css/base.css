@@ -1,21 +1,19 @@
-/* Import AI Support Chat Styles */
-/* @import url('ai-support-chat.css'); */
 @import url('variables.css');
 
-/* Authentic TradetrendPro Base Styles */
+/* Authentic Ultra Options Theme Base Styles */
 :root {
-    --tradetrendpro-primary: #007bff;
-    --tradetrendpro-secondary: #6c757d;
-    --tradetrendpro-success: #28a745;
-    --tradetrendpro-danger: #dc3545;
-    --tradetrendpro-warning: #ffc107;
-    --tradetrendpro-info: #17a2b8;
-    --tradetrendpro-light: #f8f9fa;
-    --tradetrendpro-dark: var(--text-primary);
-    --tradetrendpro-white: var(--bg-secondary);
-    --tradetrendpro-black: #000000;
+    --ultra-options-theme-primary: #007bff;
+    --ultra-options-theme-secondary: #6c757d;
+    --ultra-options-theme-success: #28a745;
+    --ultra-options-theme-danger: #dc3545;
+    --ultra-options-theme-warning: #ffc107;
+    --ultra-options-theme-info: #17a2b8;
+    --ultra-options-theme-light: var(--uo-panel-deep);
+    --ultra-options-theme-dark: var(--text-primary);
+    --ultra-options-theme-white: var(--bg-secondary);
+    --ultra-options-theme-black: #000000;
     
-    /* TradetrendPro Brand Colors */
+    /* Ultra Options Theme Brand Colors */
     --brand-primary: #8b5cf6;
     --brand-secondary: #7c3aed;
     --brand-accent: #22d3ee;
@@ -57,31 +55,31 @@
     box-sizing: border-box;
 }
 
-/* Central Trade Hub Base Styles */
+/* Ultra Options Theme Base Styles */
 :root {
---centraltradehub-primary: #007bff;
---centraltradehub-secondary: #6c757d;
---centraltradehub-success: #28a745;
---centraltradehub-danger: #dc3545;
---centraltradehub-warning: #ffc107;
---centraltradehub-info: #17a2b8;
---centraltradehub-light: #f8f9fa;
---centraltradehub-dark: #343a40;
---centraltradehub-white: #ffffff;
---centraltradehub-black: #000000;
+--ultra-options-theme-primary: #007bff;
+--ultra-options-theme-secondary: #6c757d;
+--ultra-options-theme-success: #28a745;
+--ultra-options-theme-danger: #dc3545;
+--ultra-options-theme-warning: #ffc107;
+--ultra-options-theme-info: #17a2b8;
+--ultra-options-theme-light: var(--uo-panel-deep);
+--ultra-options-theme-dark: #343a40;
+--ultra-options-theme-white: #ffffff;
+--ultra-options-theme-black: #000000;
 
-/* Central Trade Hub Brand Colors */
+/* Ultra Options Theme Brand Colors */
 --brand-gradient: linear-gradient(135deg, #8b5cf6 0%, #22d3ee 100%);
 --trading-bg: #ffffff;
---trading-card: #f6f7fb;
+--trading-card: var(--uo-panel-deep);
 --positive-green: #00d4aa;
 --negative-red: #ff6b6b;
 
-/* Central Trade Hub Additional Colors */
+/* Ultra Options Theme Additional Colors */
 --accent-color: #4f46e5;
 --accent-hover: #4338ca;
 --success-color: #10b981;
---warning-color: #f59e0b;
+--warning-color: #8d0d23;
 --error-color: #ef4444;
 --error-hover: #b91c1c;
 }
@@ -176,7 +174,7 @@
     flex-direction: column;
     min-width: 200px;
     padding: 12px;
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(255, 48, 79, 0.05);
     border-radius: 8px;
 }
 
@@ -238,11 +236,11 @@
 }
 
 .tab-btn {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 48, 79, 0.1);
     border: none;
     border-radius: 20px;
     padding: 8px 16px;
-    color: rgba(255, 255, 255, 0.7);
+    color: rgba(255, 48, 79, 0.7);
     font-size: 14px;
     cursor: pointer;
     white-space: nowrap;
@@ -255,7 +253,7 @@
 }
 
 .tab-btn:hover {
-    background: rgba(255, 255, 255, 0.15);
+    background: rgba(255, 48, 79, 0.15);
 }
 
 .tab-btn.active:hover {
@@ -326,16 +324,16 @@ body::after {
     }
 }
 
-/* TradetrendPro Header */
-.tradetrendpro-header {
-    background: var(--tradetrendpro-white);
-    border-bottom: 1px solid #e9ecef;
+/* Ultra Options Theme Header */
+.ultra-options-theme-header {
+    background: rgba(24,7,12,.78);
+    border-bottom: 1px solid rgba(255,48,79,.30);
     padding: var(--spacing-md) 0;
     box-shadow: var(--shadow-sm);
 }
 
-/* Central Trade Hub Header */
-.centraltradehub-header {
+/* Ultra Options Theme Header */
+.ultra-options-theme-header {
     background: var(--bg-secondary);
     border-bottom: 1px solid var(--bg-tertiary);
     padding: var(--spacing-md) 0;
@@ -345,7 +343,7 @@ body::after {
     z-index: 1000;
 }
 
-.centraltradehub-header .header-container {
+.ultra-options-theme-header .header-container {
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 var(--spacing-md);
@@ -355,13 +353,13 @@ body::after {
     height: 70px;
 }
 
-.centraltradehub-header .logo-section {
+.ultra-options-theme-header .logo-section {
     display: flex;
     align-items: center;
     gap: var(--spacing-md);
 }
 
-.centraltradehub-header .logo-link {
+.ultra-options-theme-header .logo-link {
     text-decoration: none;
     color: inherit;
     display: flex;
@@ -369,24 +367,24 @@ body::after {
     gap: 12px;
 }
 
-.centraltradehub-header .logo-link:hover .brand-logo {
+.ultra-options-theme-header .logo-link:hover .brand-logo {
     color: var(--accent-color, #4f46e5);
     transition: color 0.3s ease;
 }
 
-.centraltradehub-header .user-info {
+.ultra-options-theme-header .user-info {
     display: flex;
     align-items: center;
     gap: var(--spacing-md);
 }
 
-.centraltradehub-header .kyc-status-indicator {
+.ultra-options-theme-header .kyc-status-indicator {
     display: flex;
     align-items: center;
     gap: var(--spacing-sm);
 }
 
-.centraltradehub-header .kyc-badge {
+.ultra-options-theme-header .kyc-badge {
     background: var(--accent-color, #4f46e5);
     color: white;
     padding: 0.5rem 1rem;
@@ -398,36 +396,36 @@ body::after {
     border: none;
 }
 
-.centraltradehub-header .kyc-badge:hover {
+.ultra-options-theme-header .kyc-badge:hover {
     background: var(--accent-hover, #4338ca);
     transform: translateY(-1px);
 }
 
-.centraltradehub-header .kyc-badge.verified {
+.ultra-options-theme-header .kyc-badge.verified {
     background: var(--success-color, #10b981);
 }
 
-.centraltradehub-header .kyc-badge.pending {
-    background: var(--warning-color, #f59e0b);
+.ultra-options-theme-header .kyc-badge.pending {
+    background: var(--warning-color, #8d0d23);
 }
 
-.centraltradehub-header .kyc-badge.not-verified {
+.ultra-options-theme-header .kyc-badge.not-verified {
     background: var(--error-color, #ef4444);
 }
 
-.centraltradehub-header .user-email {
+.ultra-options-theme-header .user-email {
     font-weight: var(--font-weight-medium);
     color: var(--text-secondary);
     font-size: 0.9rem;
 }
 
-.centraltradehub-header .user-name {
+.ultra-options-theme-header .user-name {
     font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
     font-size: 0.95rem;
 }
 
-.centraltradehub-header .logout-btn {
+.ultra-options-theme-header .logout-btn {
     background: var(--error-color, #dc2626);
     color: white;
     border: none;
@@ -439,7 +437,7 @@ body::after {
     font-size: 0.9rem;
 }
 
-.centraltradehub-header .logout-btn:hover {
+.ultra-options-theme-header .logout-btn:hover {
     background: var(--error-hover, #b91c1c);
     transform: translateY(-1px);
 }
@@ -475,7 +473,7 @@ body::after {
     margin: 0;
     font-size: 0.8rem;
     opacity: 0.8;
-    color: var(--tradetrendpro-secondary);
+    color: var(--ultra-options-theme-secondary);
 }
 
 .user-info {
@@ -486,12 +484,12 @@ body::after {
 
 .user-email {
     font-weight: var(--font-weight-medium);
-    color: var(--tradetrendpro-dark);
+    color: var(--ultra-options-theme-dark);
 }
 
 .logout-btn {
     background: var(--brand-primary);
-    color: var(--tradetrendpro-white);
+    color: var(--ultra-options-theme-white);
     border: none;
     padding: var(--spacing-sm) var(--spacing-md);
     border-radius: var(--border-radius-md);
@@ -603,12 +601,12 @@ body::after {
 .welcome-section h2 {
     font-size: 1.75rem;
     font-weight: var(--font-weight-bold);
-    color: var(--tradetrendpro-dark);
+    color: var(--ultra-options-theme-dark);
     margin-bottom: var(--spacing-xs);
 }
 
 .welcome-section p {
-    color: var(--tradetrendpro-secondary);
+    color: var(--ultra-options-theme-secondary);
     font-size: 1rem;
 }
 
@@ -646,7 +644,7 @@ body::after {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--tradetrendpro-white);
+    color: var(--ultra-options-theme-white);
     font-size: 1.25rem;
 }
 
@@ -681,13 +679,13 @@ body::after {
 .wallet-header h3 {
     font-size: 1.25rem;
     font-weight: var(--font-weight-semibold);
-    color: var(--tradetrendpro-dark);
+    color: var(--ultra-options-theme-dark);
 }
 
 .refresh-btn {
-    background: var(--tradetrendpro-light);
+    background: var(--ultra-options-theme-light);
     border: 1px solid #dee2e6;
-    color: var(--tradetrendpro-secondary);
+    color: var(--ultra-options-theme-secondary);
     padding: var(--spacing-sm) var(--spacing-md);
     border-radius: var(--border-radius-md);
     font-size: 0.875rem;
@@ -699,8 +697,8 @@ body::after {
 }
 
 .refresh-btn:hover {
-    background: #e9ecef;
-    color: var(--tradetrendpro-dark);
+    background: var(--uo-panel-deep);
+    color: var(--ultra-options-theme-dark);
 }
 
 .balance-display {
@@ -718,7 +716,7 @@ body::after {
 .balance-amount .currency {
     font-size: 1.5rem;
     font-weight: var(--font-weight-medium);
-    color: var(--tradetrendpro-secondary);
+    color: var(--ultra-options-theme-secondary);
 }
 
 .balance-amount .amount {
@@ -769,7 +767,7 @@ body::after {
 
 .action-btn.primary {
     background: var(--brand-primary);
-    color: var(--tradetrendpro-white);
+    color: var(--ultra-options-theme-white);
 }
 
 .action-btn.primary:hover {
@@ -784,14 +782,14 @@ body::after {
 }
 
 .action-btn.secondary {
-    background: var(--tradetrendpro-light);
-    color: var(--tradetrendpro-secondary);
+    background: var(--ultra-options-theme-light);
+    color: var(--ultra-options-theme-secondary);
     border: 1px solid #dee2e6;
 }
 
 .action-btn.secondary:hover {
-    background: #e9ecef;
-    color: var(--tradetrendpro-dark);
+    background: var(--uo-panel-deep);
+    color: var(--ultra-options-theme-dark);
     transform: translateY(-1px);
     box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
@@ -810,7 +808,7 @@ body::after {
 
 /* Activity Section */
 .activity-section {
-    background: var(--tradetrendpro-white);
+    background: rgba(24,7,12,.78);
     border-radius: var(--border-radius-lg);
     padding: var(--spacing-xl);
     box-shadow: var(--shadow-sm);
@@ -819,7 +817,7 @@ body::after {
 .activity-section h3 {
     font-size: 1.25rem;
     font-weight: var(--font-weight-semibold);
-    color: var(--tradetrendpro-dark);
+    color: var(--ultra-options-theme-dark);
     margin-bottom: var(--spacing-lg);
 }
 
@@ -839,7 +837,7 @@ body::after {
 }
 
 .activity-item:hover {
-    background: var(--tradetrendpro-light);
+    background: var(--ultra-options-theme-light);
 }
 
 .activity-icon {
@@ -849,7 +847,7 @@ body::after {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--tradetrendpro-light);
+    background: var(--ultra-options-theme-light);
 }
 
 .activity-details {
@@ -860,30 +858,30 @@ body::after {
 
 .activity-type {
     font-weight: var(--font-weight-medium);
-    color: var(--tradetrendpro-dark);
+    color: var(--ultra-options-theme-dark);
 }
 
 .activity-time {
     font-size: 0.75rem;
-    color: var(--tradetrendpro-secondary);
+    color: var(--ultra-options-theme-secondary);
 }
 
 .activity-amount {
     font-weight: var(--font-weight-semibold);
-    color: var(--tradetrendpro-dark);
+    color: var(--ultra-options-theme-dark);
 }
 
 /* Utility Classes */
 .text-success { color: var(--brand-success) !important; }
 .text-primary { color: var(--brand-primary) !important; }
-.text-secondary { color: var(--tradetrendpro-secondary) !important; }
+.text-secondary { color: var(--ultra-options-theme-secondary) !important; }
 .text-danger { color: var(--brand-danger) !important; }
 
 /* Footer */
 .dashboard-footer {
     text-align: center;
     padding: var(--spacing-lg);
-    color: var(--tradetrendpro-secondary);
+    color: var(--ultra-options-theme-secondary);
     font-size: 0.875rem;
 }
 
@@ -936,7 +934,7 @@ body::after {
         font-size: 0.7rem;
     }
     
-    .centraltradehub-header .header-container {
+    .ultra-options-theme-header .header-container {
         max-width: 100%;
         width: 100%;
         padding: 0 1rem;
@@ -947,39 +945,39 @@ body::after {
         margin: 0;
     }
     
-    .centraltradehub-header .logo-section {
+    .ultra-options-theme-header .logo-section {
         flex: 1;
         min-width: 0;
     }
     
-    .centraltradehub-header .brand-logo {
+    .ultra-options-theme-header .brand-logo {
         font-size: 1.2rem;
         line-height: 1.2;
     }
     
-    .centraltradehub-header .brand-tagline {
+    .ultra-options-theme-header .brand-tagline {
         font-size: 0.75rem;
         margin-top: 1px;
         line-height: 1;
     }
     
-    .centraltradehub-header .user-info {
+    .ultra-options-theme-header .user-info {
         gap: 0.5rem;
         flex-shrink: 0;
         justify-content: flex-end;
     }
     
-    .centraltradehub-header .user-email {
+    .ultra-options-theme-header .user-email {
         display: none; /* Hide email on mobile to save space */
     }
     
-    .centraltradehub-header .kyc-badge {
+    .ultra-options-theme-header .kyc-badge {
         padding: 0.4rem 0.8rem;
         font-size: 0.8rem;
         white-space: nowrap;
     }
     
-    .centraltradehub-header .logout-btn {
+    .ultra-options-theme-header .logout-btn {
         padding: 0.4rem 0.8rem;
         font-size: 0.8rem;
         min-width: auto;
@@ -987,7 +985,7 @@ body::after {
 }
 
 @media (max-width: 480px) {
-    .centraltradehub-header .header-container {
+    .ultra-options-theme-header .header-container {
         padding: 0 0.75rem;
         height: 55px;
         gap: 0.25rem;
@@ -995,30 +993,30 @@ body::after {
         width: 100%;
     }
     
-    .centraltradehub-header .brand-logo {
+    .ultra-options-theme-header .brand-logo {
         font-size: 1.1rem;
     }
     
-    .centraltradehub-header .brand-tagline {
+    .ultra-options-theme-header .brand-tagline {
         font-size: 0.7rem;
     }
     
-    .centraltradehub-header .user-info {
+    .ultra-options-theme-header .user-info {
         gap: 0.25rem;
         flex-wrap: nowrap;
     }
     
-    .centraltradehub-header .kyc-badge {
+    .ultra-options-theme-header .kyc-badge {
         padding: 0.35rem 0.7rem;
         font-size: 0.75rem;
     }
     
-    .centraltradehub-header .logout-btn {
+    .ultra-options-theme-header .logout-btn {
         padding: 0.35rem 0.7rem;
         font-size: 0.75rem;
     }
     
-    .centraltradehub-header .user-name {
+    .ultra-options-theme-header .user-name {
         font-size: 0.85rem;
     }
 }
@@ -1060,8 +1058,8 @@ body::after {
 }
 
 .connect-wallet-btn, .buy-crypto-btn {
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 48, 79, 0.1);
+    border: 1px solid rgba(255, 48, 79, 0.2);
     border-radius: 8px;
     padding: 8px 16px;
     color: white;
@@ -1074,8 +1072,8 @@ body::after {
 }
 
 .connect-wallet-btn:hover, .buy-crypto-btn:hover {
-    background: rgba(255, 255, 255, 0.15);
-    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 48, 79, 0.15);
+    border-color: rgba(255, 48, 79, 0.3);
 }
 
 .connect-wallet-btn.connected {
@@ -1100,7 +1098,7 @@ body::after {
 }
 
 .crypto-portfolio-table {
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(255, 48, 79, 0.05);
     border-radius: 12px;
     overflow: hidden;
 }
@@ -1108,11 +1106,11 @@ body::after {
 .portfolio-table-header {
     display: grid;
     grid-template-columns: 1fr 2fr 1fr;
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 48, 79, 0.1);
     padding: 16px;
     font-size: 12px;
     font-weight: 600;
-    color: rgba(255, 255, 255, 0.7);
+    color: rgba(255, 48, 79, 0.7);
     text-transform: uppercase;
     letter-spacing: 0.5px;
 }
@@ -1126,7 +1124,7 @@ body::after {
     display: grid;
     grid-template-columns: 1fr 2fr 1fr;
     padding: 16px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(255, 48, 79, 0.05);
     align-items: center;
 }
 
@@ -1192,7 +1190,7 @@ body::after {
     justify-content: space-between;
     align-items: center;
     padding: 24px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 48, 79, 0.1);
 }
 
 .modal-header h3 {
@@ -1202,7 +1200,7 @@ body::after {
 }
 
 .close {
-    color: rgba(255, 255, 255, 0.7);
+    color: rgba(255, 48, 79, 0.7);
     font-size: 28px;
     font-weight: bold;
     cursor: pointer;
@@ -1228,8 +1226,8 @@ body::after {
     align-items: center;
     gap: 16px;
     padding: 16px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 48, 79, 0.05);
+    border: 1px solid rgba(255, 48, 79, 0.1);
     border-radius: 12px;
     color: white;
     cursor: pointer;
@@ -1238,8 +1236,8 @@ body::after {
 }
 
 .wallet-option:hover {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 48, 79, 0.1);
+    border-color: rgba(255, 48, 79, 0.2);
 }
 
 .buy-crypto-form {
@@ -1257,14 +1255,14 @@ body::after {
 .form-group label {
     font-size: 14px;
     font-weight: 500;
-    color: rgba(255, 255, 255, 0.8);
+    color: rgba(255, 48, 79, 0.8);
 }
 
 .form-group select,
 .form-group input {
     padding: 12px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 48, 79, 0.05);
+    border: 1px solid rgba(255, 48, 79, 0.1);
     border-radius: 8px;
     color: white;
     font-size: 16px;
@@ -1409,7 +1407,7 @@ body::after {
 
 .status-badge.pending {
     background: rgba(245, 158, 11, 0.1);
-    color: #f59e0b;
+    color: #8d0d23;
 }
 
 .status-badge.failed {
@@ -1417,7 +1415,6 @@ body::after {
     color: #ef4444;
 }
 
-/* Support Section Styles */
 .support-section {
     padding: 2rem;
 }
@@ -1678,7 +1675,7 @@ body::after {
     background: var(--primary-hover);
 }
 
-/* Support links placeholders are handled in JS; keep CSS clean */
+/* Resource links are handled in the shared visual system. */
 
 .wallet-options {
     display: flex;
@@ -1691,17 +1688,17 @@ body::after {
     align-items: center;
     gap: 16px;
     padding: 16px;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
+    background: #050506;
+    border: 1px solid var(--uo-panel-deep);
     border-radius: 12px;
-    color: #0f172a;
+    color: #ffffff;
     cursor: pointer;
     transition: all 0.3s ease;
     font-size: 16px;
 }
 
 .wallet-option:hover {
-    background: #f8fafc;
+    background: var(--uo-panel-deep);
     border-color: #cbd5e1;
 }
 
@@ -1720,14 +1717,14 @@ body::after {
 .form-group label {
     font-size: 14px;
     font-weight: 500;
-    color: rgba(255, 255, 255, 0.8);
+    color: rgba(255, 48, 79, 0.8);
 }
 
 .form-group select,
 .form-group input {
     padding: 12px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 48, 79, 0.05);
+    border: 1px solid rgba(255, 48, 79, 0.1);
     border-radius: 8px;
     color: white;
     font-size: 16px;

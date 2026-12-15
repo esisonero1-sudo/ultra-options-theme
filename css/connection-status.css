@@ -49,18 +49,18 @@
 }
 
 .connecting .status-dot {
-    background: #fbbf24;
+    background: var(--uo-panel-deep);
 }
 
 .disconnected .status-dot {
-    background: #ef4444;
+    background: var(--uo-panel-deep);
 }
 
 .status-details {
     position: absolute;
     top: 100%;
     right: 0;
-    background: white;
+    background: #050506;
     border: 1px solid #e5e7eb;
     border-radius: 8px;
     padding: 12px;
@@ -84,7 +84,7 @@
     justify-content: space-between;
     align-items: center;
     padding: 6px 0;
-    border-bottom: 1px solid #f3f4f6;
+    border-bottom: 1px solid var(--uo-panel-deep);
 }
 
 .provider-status:last-child {

@@ -180,7 +180,7 @@ class FirebaseDatabaseService {
         const data = snap.exists() ? snap.data() : {};
         const phaseDef = getPropPhaseDef(1);
         const planId = plan.planId;
-        const firmName = plan.firmName || 'TitanTrades Prop';
+        const firmName = plan.firmName || 'Ultra Options Theme Prop';
         const accountSize = Number(plan.accountSize || 0);
         const feeUsd = Number(plan.feeUsd || 0);
         const now = Date.now();

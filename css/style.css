@@ -2,7 +2,7 @@
 
 /* Bootstrap Integration Styles */
 .navbar {
-    background: rgba(255, 255, 255, 0.96);
+    background: rgba(255, 48, 79, 0.96);
     border-bottom: 1px solid rgba(15, 23, 42, 0.12);
     backdrop-filter: blur(10px);
 }
@@ -16,12 +16,12 @@
 .navbar.navbar-dark,
 .navbar.fixed-top,
 .navbar.navbar-expand-lg {
-    background: rgba(255, 255, 255, 0.96) !important;
-    color: #0f172a;
+    background: rgba(255, 48, 79, 0.96) !important;
+    color: #ffffff;
 }
 .navbar.navbar-dark .navbar-brand,
 .navbar.navbar-dark .navbar-brand * {
-    color: #0f172a;
+    color: #ffffff;
 }
 .navbar.navbar-dark .navbar-toggler {
     border-color: rgba(15, 23, 42, 0.2);
@@ -41,7 +41,7 @@
 }
 
 .btn-outline-light:hover {
-    background-color: rgba(255, 255, 255, 0.1);
+    background-color: rgba(255, 48, 79, 0.1);
 }
 
 .text-primary {
@@ -61,7 +61,7 @@
 /* Responsive adjustments */
 @media (max-width: 991.98px) {
     .navbar-collapse {
-        background: rgba(255, 255, 255, 0.98);
+        background: rgba(255, 48, 79, 0.98);
         backdrop-filter: blur(10px);
         margin-top: 1rem;
         padding: 1rem;
@@ -113,8 +113,8 @@
 body {
     font-family: 'Inter', sans-serif;
     line-height: 1.6;
-    color: #0f172a;
-    background-color: #ffffff !important;
+    color: #ffffff;
+    background-color: #050506 !important;
 }
 
 .container {
@@ -125,7 +125,7 @@ body {
 
 /* Navigation */
 .navbar {
-    background: rgba(255, 255, 255, 0.92);
+    background: rgba(255, 48, 79, 0.92);
     border-bottom: 1px solid rgba(15, 23, 42, 0.1);
     backdrop-filter: blur(10px);
     padding: 0.75rem 0;
@@ -171,21 +171,21 @@ body {
 }
 
 .nav-link {
-    color: #0f172a;
+    color: #ffffff;
     text-decoration: none;
     font-weight: 500;
     transition: color 0.3s ease;
 }
 
 .navbar.navbar-dark .nav-link {
-    color: #0f172a;
+    color: #ffffff;
 }
 .navbar.navbar-dark .nav-link:hover,
 .navbar.navbar-dark .nav-link.active {
     color: #8b5cf6;
 }
 .navbar.navbar-dark .btn-outline-light {
-    color: #0f172a;
+    color: #ffffff;
     border-color: rgba(15, 23, 42, 0.2);
 }
 .navbar.navbar-dark .btn-outline-light:hover {
@@ -205,7 +205,7 @@ body {
 }
 
 .btn-login {
-    color: #0f172a;
+    color: #ffffff;
     text-decoration: none;
     padding: 0.4rem 0.8rem;
     border-radius: 5px;
@@ -233,7 +233,7 @@ body {
 }
 
 .btn-admin {
-    background: #ff6b35;
+    background: var(--uo-panel-deep);
     color: #ffffff;
     text-decoration: none;
     padding: 0.4rem 0.8rem;
@@ -243,7 +243,7 @@ body {
 }
 
 .btn-admin:hover {
-    background: #e55a2b;
+    background: var(--uo-panel-deep);
 }
 
 .user-menu {
@@ -275,7 +275,7 @@ body {
 }
 
 .user-info:hover {
-    background-color: rgba(255, 255, 255, 0.1);
+    background-color: rgba(255, 48, 79, 0.1);
 }
 
 .btn-logout {
@@ -305,15 +305,15 @@ body {
 .bar {
     width: 25px;
     height: 3px;
-    background-color: #0f172a;
+    background-color: rgba(24,7,12,.78);
     margin: 3px 0;
     transition: 0.3s;
 }
 
 /* Hero Section */
 .hero {
-    background: #ffffff;
-    color: #0f172a;
+    background: #050506;
+    color: #ffffff;
     padding: 120px 0 80px;
     min-height: 100vh;
     display: flex;
@@ -324,7 +324,7 @@ body {
     background:
       linear-gradient(90deg, rgba(3, 9, 26, 0.9) 0%, rgba(3, 9, 26, 0.62) 46%, rgba(3, 9, 26, 0.3) 100%),
       linear-gradient(180deg, rgba(3, 9, 26, 0.22), rgba(3, 9, 26, 0.52)),
-      url('../assets/images/titantrades-hero-bg.jpg');
+      url('../assets/images/ultra-options-theme-hero-bg.jpg');
     background-size: cover;
     background-position: center right;
     background-repeat: no-repeat;
@@ -338,7 +338,7 @@ body {
 }
 
 .hero-landing .hero-subtitle {
-    color: rgba(255, 255, 255, 0.9);
+    color: rgba(255, 48, 79, 0.9);
 }
 
 .hero-rotator {
@@ -347,8 +347,8 @@ body {
     justify-content: center;
     padding: 10px 16px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 48, 79, 0.12);
+    border: 1px solid rgba(255, 48, 79, 0.2);
     color: #ffffff;
     backdrop-filter: blur(8px);
     margin-bottom: 24px;
@@ -420,7 +420,7 @@ body {
     font-weight: 700;
     line-height: 1.2;
     margin-bottom: 1.5rem;
-    background: linear-gradient(135deg, #0f172a, #8b5cf6);
+    background: linear-gradient(135deg, rgba(24,7,12,.78), #8b5cf6);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -463,10 +463,10 @@ body {
 
 .btn-secondary {
     background: transparent;
-    color: #0f172a;
+    color: #ffffff;
     text-decoration: none;
     padding: 1rem 2rem;
-    border: 2px solid #0f172a;
+    border: 2px solid #ffffff;
     border-radius: 30px;
     font-weight: 600;
     font-size: 1.1rem;
@@ -478,7 +478,7 @@ body {
 }
 
 .btn-secondary:hover {
-    background: #0f172a;
+    background: rgba(24,7,12,.78);
     color: #ffffff;
     transform: translateY(-3px);
 }
@@ -525,11 +525,11 @@ body {
 }
 
 .trading-interface-preview {
-    background: rgba(255,255,255,0.1);
+    background: rgba(255,48,79,0.1);
     border-radius: 15px;
     padding: 20px;
     backdrop-filter: blur(10px);
-    border: 1px solid rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,48,79,0.2);
 }
 
 .trading-interface-preview img {
@@ -540,12 +540,12 @@ body {
 
 /* Market Overview */
 .market-overview {
-    background: #ffffff;
+    background: #050506;
     padding: 4rem 0;
 }
 
 .landing-section {
-    background: #ffffff;
+    background: #050506;
     padding: 4rem 0;
 }
 
@@ -567,7 +567,7 @@ body {
     font-size: 2.25rem;
     line-height: 1.2;
     font-weight: 700;
-    color: #0f172a;
+    color: #ffffff;
     margin: 0;
 }
 
@@ -585,7 +585,7 @@ body {
 }
 
 .landing-panel {
-    background: rgba(255, 255, 255, 0.92);
+    background: rgba(255, 48, 79, 0.92);
     border: 1px solid rgba(15, 23, 42, 0.1);
     border-radius: 14px;
 }
@@ -610,21 +610,21 @@ body {
     text-align: left;
     padding: 14px 14px;
     border-radius: 14px;
-    background: rgba(255, 255, 255, 0.92);
+    background: rgba(255, 48, 79, 0.92);
     border: 1px solid rgba(15, 23, 42, 0.1);
 }
 
 .landing-metric-card {
     padding: 14px 14px;
     border-radius: 14px;
-    background: rgba(255, 255, 255, 0.92);
+    background: rgba(255, 48, 79, 0.92);
     border: 1px solid rgba(15, 23, 42, 0.1);
 }
 
 .landing-metric-value {
     font-size: 1.35rem;
     font-weight: 800;
-    color: #0f172a;
+    color: #ffffff;
     letter-spacing: -0.2px;
 }
 
@@ -645,13 +645,13 @@ body {
     font-size: 2.5rem;
     font-weight: 700;
     margin-bottom: 3rem;
-    color: #0f172a;
+    color: #ffffff;
 }
 
 .market-ticker {
     display: flex;
     justify-content: space-between;
-    background: #ffffff;
+    background: #050506;
     padding: 2rem;
     border-radius: 15px;
     box-shadow: 0 5px 20px rgba(15, 23, 42, 0.1);
@@ -723,7 +723,7 @@ body {
 .market-text h2 {
     font-size: 2.5rem;
     font-weight: 700;
-    color: #0f172a;
+    color: #ffffff;
     margin-bottom: 1rem;
     line-height: 1.2;
 }
@@ -811,8 +811,8 @@ body {
     align-items: center;
     padding: 0.75rem 0.75rem;
     border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 48, 79, 0.12);
+    background: rgba(255, 48, 79, 0.06);
 }
 
 .ticker-item-compact:last-child {
@@ -898,7 +898,7 @@ body {
 /* Features Section */
 .features {
     padding: 6rem 0;
-    background: #ffffff;
+    background: #050506;
 }
 
 .features-grid {
@@ -942,7 +942,7 @@ body {
     font-size: 1.5rem;
     font-weight: 600;
     margin-bottom: 1rem;
-    color: #0f172a;
+    color: #ffffff;
 }
 
 .feature-card p {
@@ -952,7 +952,7 @@ body {
 
 /* Tools Preview */
 .tools-preview {
-    background: #f6f7fb;
+    background: var(--uo-panel-deep);
     padding: 6rem 0;
 }
 
@@ -979,7 +979,7 @@ body {
     font-size: 2.5rem;
     font-weight: 700;
     margin-bottom: 1.5rem;
-    color: #0f172a;
+    color: #ffffff;
 }
 
 .tools-text p {
@@ -1017,8 +1017,8 @@ body {
 
 /* Footer */
 .footer {
-    background: #ffffff;
-    color: #0f172a;
+    background: #050506;
+    color: #ffffff;
     padding: 4rem 0 2rem;
 }
 
@@ -1065,7 +1065,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #0f172a;
+    color: #ffffff;
     text-decoration: none;
     transition: background-color 0.3s ease;
 }
@@ -1091,8 +1091,8 @@ body {
 /* Why Choose Us Section */
 .why-choose-us {
     padding: 80px 0;
-    background: #ffffff;
-    color: #0f172a;
+    background: #050506;
+    color: #ffffff;
 }
 
 .section-header {
@@ -1153,7 +1153,7 @@ body {
     font-size: 1.3rem;
     font-weight: 600;
     margin-bottom: 1rem;
-    color: #0f172a;
+    color: #ffffff;
 }
 
 .stat-number {
@@ -1227,8 +1227,8 @@ body {
 /* Security of Funds Section */
 .security-funds {
     padding: 80px 0;
-    background: #f8fafc;
-    color: #0f172a;
+    background: var(--uo-panel-deep);
+    color: #ffffff;
 }
 
 .security-content {
@@ -1249,7 +1249,7 @@ body {
     font-weight: 700;
     margin-bottom: 1.5rem;
     line-height: 1.2;
-    color: #0f172a;
+    color: #ffffff;
 }
 
 .security-text p {
@@ -1262,8 +1262,8 @@ body {
 /* Liquidity Providers Section */
 .liquidity-providers {
     padding: 80px 0;
-    background: #ffffff;
-    color: #0f172a;
+    background: #050506;
+    color: #ffffff;
     overflow: hidden;
 }
 
@@ -1276,7 +1276,7 @@ body {
     font-size: 3rem;
     font-weight: 700;
     margin-bottom: 1rem;
-    color: #0f172a;
+    color: #ffffff;
 }
 
 .providers-header p {
@@ -1299,7 +1299,7 @@ body {
 }
 
 .provider-logo {
-    background: #ffffff !important;
+    background: #050506 !important;
     border: 1px solid #e0e0e0 !important;
     border-radius: 12px;
     padding: 1.5rem;
@@ -1314,7 +1314,7 @@ body {
 }
 
 .provider-logo:hover {
-    background: #f8f9fa !important;
+    background: var(--uo-panel-deep) !important;
     border-color: #8b5cf6 !important;
     transform: translateY(-5px);
     box-shadow: 0 8px 25px rgba(139, 92, 246, 0.22);
@@ -1340,10 +1340,10 @@ body {
     justify-content: center;
     width: 120px;
     height: 60px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+    background: var(--uo-panel-deep);
+    border: 1px solid var(--uo-panel-deep);
     border-radius: 8px;
-    color: #0f172a;
+    color: #ffffff;
     font-size: 12px;
     font-weight: 500;
     text-align: center;
@@ -1351,7 +1351,7 @@ body {
 }
 
 .provider-placeholder:hover {
-    background: #f1f5f9;
+    background: var(--uo-panel-deep);
     border-color: #8b5cf6;
     transform: translateY(-2px);
 }
@@ -1359,8 +1359,8 @@ body {
 /* News and Achievements Section */
 .news-achievements {
     padding: 80px 0;
-    background: #f8fafc;
-    color: #0f172a;
+    background: var(--uo-panel-deep);
+    color: #ffffff;
     /* Prevent horizontal overflow if children expand */
     overflow: hidden;
 }
@@ -1388,7 +1388,7 @@ body {
     font-size: 2rem;
     font-weight: 700;
     margin-bottom: 1rem;
-    color: #0f172a;
+    color: #ffffff;
 }
 
 .news-section p,
@@ -1401,7 +1401,7 @@ body {
 /* Choose Where To Go Next Section */
 .choose-next {
     padding: 80px 0;
-    background: #ffffff;
+    background: #050506;
 }
 
 .next-header {
@@ -1411,7 +1411,7 @@ body {
 
 .next-header h2 {
     font-size: 2.5rem;
-    color: #0f172a;
+    color: #ffffff;
     margin-bottom: 20px;
 }
 
@@ -1424,8 +1424,8 @@ body {
 }
 
 .nnext-card {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
+    background: #050506;
+    border: 1px solid var(--uo-panel-deep);
     border-radius: 12px;
     padding: 2rem;
     text-align: center;
@@ -1440,7 +1440,7 @@ body {
     transform: translateY(-5px);
     border-color: #8b5cf6;
     box-shadow: 0 10px 30px rgba(139, 92, 246, 0.22);
-    background: #f8fafc;
+    background: var(--uo-panel-deep);
 }
 
 .next-card .card-icon {
@@ -1462,7 +1462,7 @@ body {
 
 .next-card h3 {
     font-size: 1.2rem;
-    color: #0f172a;
+    color: #ffffff;
     margin: 0;
     font-weight: 600;
     transition: color 0.3s ease;
@@ -1553,10 +1553,10 @@ body {
 }
 
 .education-card {
-    background: #ffffff;
+    background: #050506;
     padding: 30px;
     border-radius: 15px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--uo-panel-deep);
     box-shadow: 0 10px 30px rgba(15, 23, 42, 0.10);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     text-align: center;
@@ -1581,7 +1581,7 @@ body {
 }
 
 .education-card h3 {
-    color: #0f172a;
+    color: #ffffff;
     margin-bottom: 15px;
     font-size: 1.5rem;
 }
@@ -1602,7 +1602,7 @@ body {
 .education-card ul li {
     padding: 8px 0;
     color: #475569;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid var(--uo-panel-deep);
     position: relative;
     padding-left: 20px;
 }
@@ -1618,7 +1618,7 @@ body {
 /* About Section Styles */
 .about-section {
     padding: 80px 0;
-    background: #f8fafc;
+    background: var(--uo-panel-deep);
 }
 
 .about-content {
@@ -1633,7 +1633,7 @@ body {
 }
 
 .about-story h3, .about-mission h3, .about-values h3 {
-    color: #0f172a;
+    color: #ffffff;
     margin-bottom: 20px;
     font-size: 1.5rem;
 }
@@ -1667,7 +1667,7 @@ body {
 }
 
 .value-item h4 {
-    color: #0f172a;
+    color: #ffffff;
     margin-bottom: 10px;
     font-size: 1.1rem;
 }
@@ -1685,11 +1685,11 @@ body {
 }
 
 .stat-card {
-    background: rgba(255, 255, 255, 0.92);
+    background: rgba(255, 48, 79, 0.92);
     padding: 26px 24px;
     border-radius: 16px;
     text-align: center;
-    color: #0f172a;
+    color: #ffffff;
     border: 1px solid rgba(148, 163, 184, 0.35);
     box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
     position: relative;
@@ -1709,7 +1709,7 @@ body {
     content: "";
     position: absolute;
     inset: 0;
-    background: radial-gradient(120% 120% at 20% 10%, rgba(139, 92, 246, 0.14) 0%, rgba(34, 211, 238, 0.08) 45%, rgba(255, 255, 255, 0) 70%);
+    background: radial-gradient(120% 120% at 20% 10%, rgba(139, 92, 246, 0.14) 0%, rgba(34, 211, 238, 0.08) 45%, rgba(255, 48, 79, 0) 70%);
     pointer-events: none;
 }
 
@@ -1763,13 +1763,13 @@ body {
 /* Contact Section Styles */
 .contact-section {
     padding: 80px 0;
-    background: #f8fafc;
-    color: #0f172a;
+    background: var(--uo-panel-deep);
+    color: #ffffff;
 }
 
 .contact-section .section-header h2,
 .contact-section .section-header p {
-    color: #0f172a;
+    color: #ffffff;
 }
 
 .contact-content {
@@ -1798,7 +1798,7 @@ body {
 }
 
 .contact-details h3 {
-    color: #0f172a;
+    color: #ffffff;
     margin-bottom: 5px;
     font-size: 1.2rem;
 }
@@ -1809,20 +1809,20 @@ body {
 }
 
 .contact-form-section {
-    background: #ffffff;
+    background: #050506;
     padding: 40px;
     border-radius: 15px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--uo-panel-deep);
 }
 
 .contact-form-section h3 {
-    color: #0f172a;
+    color: #ffffff;
     margin-bottom: 30px;
     font-size: 1.5rem;
 }
 
 .contact-form-main .form-group label {
-    color: #0f172a;
+    color: #ffffff;
     margin-bottom: 8px;
     display: block;
 }
@@ -1830,9 +1830,9 @@ body {
 .contact-form-main .form-group input,
 .contact-form-main .form-group select,
 .contact-form-main .form-group textarea {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    color: #0f172a;
+    background: #050506;
+    border: 1px solid var(--uo-panel-deep);
+    color: #ffffff;
     border-radius: 8px;
     padding: 12px;
     width: 100%;
@@ -2332,7 +2332,7 @@ body {
 }
 
 .footer-section ul li a {
-    color: #0f172a;
+    color: #ffffff;
     text-decoration: none;
     opacity: 0.8;
     transition: opacity 0.3s ease;
@@ -2378,7 +2378,7 @@ body::after {
 .landing-rotator {
     position: relative;
     padding: 72px 0;
-    background-image: linear-gradient(135deg, rgba(7, 10, 18, 0.74), rgba(20, 27, 52, 0.86)), url("../assets/images/PixVerse_Image_Effect_prompt_trading platform.jpg");
+    background-image: linear-gradient(135deg, rgba(7, 10, 18, 0.74), rgba(20, 27, 52, 0.86)), url("../assets/images/ultra-options-platform.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -2417,7 +2417,7 @@ body::after {
     font-size: 1.25rem;
     font-weight: 700;
     line-height: 1.35;
-    color: #0f172a;
+    color: #ffffff;
     letter-spacing: -0.2px;
     padding: 4px 0;
     will-change: opacity, transform;
@@ -2459,7 +2459,7 @@ body::after {
     font-size: 1.25rem;
     font-weight: 700;
     line-height: 1.35;
-    color: rgba(255, 255, 255, 0.96);
+    color: rgba(255, 48, 79, 0.96);
     letter-spacing: -0.2px;
     opacity: 0;
     will-change: opacity, transform;
@@ -2687,10 +2687,10 @@ body::after {
 }
 
 .modal-content {
-    background: #ffffff;
+    background: #050506;
     border-radius: 15px;
     box-shadow: 0 20px 60px rgba(15, 23, 42, 0.18);
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--uo-panel-deep);
     max-width: 450px;
     width: 90%;
     max-height: 90vh;
@@ -2705,14 +2705,14 @@ body::after {
 
 .modal-header {
     padding: 1.5rem 2rem 1rem;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid var(--uo-panel-deep);
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
 .modal-header h2 {
-    color: #0f172a;
+    color: #ffffff;
     font-size: 1.5rem;
     font-weight: 600;
     margin: 0;
@@ -2735,7 +2735,7 @@ body::after {
 }
 
 .modal-close:hover {
-    background: #f1f5f9;
+    background: var(--uo-panel-deep);
     color: #00d4ff;
 }
 
@@ -2759,7 +2759,7 @@ body::after {
 }
 
 .form-group label {
-    color: #0f172a;
+    color: #ffffff;
     font-weight: 500;
     font-size: 0.9rem;
 }
@@ -2768,10 +2768,10 @@ body::after {
 .form-group select,
 .form-group textarea {
     padding: 0.75rem 1rem;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--uo-panel-deep);
     border-radius: 8px;
-    background: #ffffff;
-    color: #0f172a;
+    background: #050506;
+    color: #ffffff;
     font-size: 1rem;
     transition: all 0.3s ease;
 }
@@ -2782,7 +2782,7 @@ body::after {
     outline: none;
     border-color: #00d4ff;
     box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.2);
-    background: #ffffff;
+    background: #050506;
 }
 
 .form-group input::placeholder,
@@ -2797,7 +2797,7 @@ body::after {
 
 .form-submit {
     background: linear-gradient(135deg, #00d4ff, #0099cc);
-    color: #0f172a;
+    color: #ffffff;
     border: none;
     padding: 0.75rem 1.5rem;
     border-radius: 25px;
@@ -2831,7 +2831,7 @@ body::after {
 }
 
 .modal-footer a:hover {
-    color: #0f172a;
+    color: #ffffff;
     text-decoration: underline;
 }
 
@@ -2851,7 +2851,7 @@ body::after {
 
 .btn-outline:hover {
     background: #00d4ff;
-    color: #0f172a;
+    color: #ffffff;
     transform: translateY(-2px);
 }
 
@@ -2890,10 +2890,10 @@ body::after {
     right: 0;
     width: 350px;
     height: 450px;
-    background: #ffffff;
+    background: #050506;
     border-radius: 15px;
     box-shadow: 0 20px 60px rgba(15, 23, 42, 0.18);
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--uo-panel-deep);
     display: none;
     flex-direction: column;
     overflow: hidden;
@@ -2907,14 +2907,14 @@ body::after {
 .chat-header {
     padding: 1rem;
     background: rgba(0, 212, 255, 0.1);
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid var(--uo-panel-deep);
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
 .chat-header h4 {
-    color: #0f172a;
+    color: #ffffff;
     margin: 0;
     font-size: 1rem;
 }
@@ -2936,7 +2936,7 @@ body::after {
 }
 
 .chat-close:hover {
-    background: #f1f5f9;
+    background: var(--uo-panel-deep);
 }
 
 .chat-messages {
@@ -2963,7 +2963,7 @@ body::after {
 }
 
 .chat-message.user {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 48, 79, 0.1);
     color: #ffffff;
     align-self: flex-end;
     border-bottom-right-radius: 5px;
@@ -2971,7 +2971,7 @@ body::after {
 
 .chat-input-container {
     padding: 1rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid rgba(255, 48, 79, 0.1);
     display: flex;
     gap: 0.5rem;
 }
@@ -2979,9 +2979,9 @@ body::after {
 .chat-input {
     flex: 1;
     padding: 0.75rem;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 48, 79, 0.2);
     border-radius: 20px;
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(255, 48, 79, 0.05);
     color: #ffffff;
     font-size: 0.9rem;
 }
@@ -3103,8 +3103,8 @@ body::after {
 /* Global Presence Section */
 .global-presence {
     padding: 80px 0;
-    background: #f8fafc;
-    color: #0f172a;
+    background: var(--uo-panel-deep);
+    color: #ffffff;
 }
 
 .presence-content {
@@ -3119,7 +3119,7 @@ body::after {
     font-weight: 700;
     margin-bottom: 1.5rem;
     line-height: 1.2;
-    color: #0f172a;
+    color: #ffffff;
 }
 
 .presence-text p {
@@ -3152,8 +3152,8 @@ body::after {
 /* Introducing Brokers Section */
 .introducing-brokers {
     padding: 80px 0;
-    background: #ffffff;
-    color: #0f172a;
+    background: #050506;
+    color: #ffffff;
 }
 
 .brokers-content {
@@ -3168,7 +3168,7 @@ body::after {
     font-weight: 700;
     margin-bottom: 1rem;
     line-height: 1.2;
-    color: #0f172a;
+    color: #ffffff;
 }
 
 .brokers-subtitle {
@@ -3187,7 +3187,7 @@ body::after {
 
 .login-btn {
     background: linear-gradient(135deg, #00d4ff, #0099cc);
-    color: #0f172a;
+    color: #ffffff;
     border: none;
     padding: 1rem 2rem;
     border-radius: 30px;
@@ -3223,7 +3223,7 @@ body::after {
 .cart-body {
     width: 150px;
     height: 80px;
-    background: #ffffff;
+    background: #050506;
     border-radius: 10px;
     position: absolute;
     bottom: 20px;
@@ -3348,7 +3348,7 @@ body::after {
 /* Indices Trading Section */
 .indices-trading {
     padding: 100px 0;
-    background: #ffffff;
+    background: #050506;
     position: relative;
     overflow: hidden;
 }
@@ -3376,7 +3376,7 @@ body::after {
 .indices-text h2 {
     font-size: 3.5rem;
     font-weight: 700;
-    color: #0f172a;
+    color: #ffffff;
     margin-bottom: 24px;
     line-height: 1.2;
 }
@@ -3421,7 +3421,7 @@ body::after {
 }
 
 .feature-item span {
-    color: #0f172a;
+    color: #ffffff;
     font-weight: 500;
 }
 
@@ -3481,10 +3481,10 @@ body::after {
     display: flex;
     align-items: center;
     gap: 10px;
-    background: #ffffff;
+    background: #050506;
     padding: 8px 16px;
     border-radius: 25px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--uo-panel-deep);
     animation: float 3s ease-in-out infinite;
 }
 
@@ -3515,7 +3515,7 @@ body::after {
 }
 
 .flag-item span {
-    color: #0f172a;
+    color: #ffffff;
     font-weight: 600;
     font-size: 0.9rem;
 }
@@ -3560,7 +3560,7 @@ body::after {
 }
 
 .footer-bottom {
-    border-top: 1px solid #e2e8f0;
+    border-top: 1px solid var(--uo-panel-deep);
     padding-top: 2rem;
     display: flex;
     justify-content: space-between;
@@ -3573,7 +3573,7 @@ body::after {
 }
 
 .footer-links a {
-    color: #0f172a;
+    color: #ffffff;
     text-decoration: none;
     opacity: 0.8;
     transition: opacity 0.3s ease;
@@ -3587,8 +3587,8 @@ body::after {
 /* Virtual Assets Section */
 .virtual-assets {
     padding: 80px 0;
-    background: #f8fafc;
-    color: #0f172a;
+    background: var(--uo-panel-deep);
+    color: #ffffff;
 }
 
 .assets-content {
@@ -3659,7 +3659,7 @@ body::after {
 .gift-box {
     width: 200px;
     height: 120px;
-    background: #ffffff;
+    background: #050506;
     border-radius: 10px;
     position: absolute;
     bottom: 50px;
@@ -3781,8 +3781,8 @@ body::after {
 /* Forex Trading Section */
 .forex-trading {
     padding: 80px 0;
-    background: #ffffff;
-    color: #0f172a;
+    background: #050506;
+    color: #ffffff;
 }
 
 .forex-content {
@@ -3822,17 +3822,17 @@ body::after {
 .platform-screen {
     width: 400px;
     height: 280px;
-    background: #ffffff;
+    background: #050506;
     border-radius: 15px;
     overflow: hidden;
     box-shadow: 0 20px 40px rgba(15, 23, 42, 0.14);
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--uo-panel-deep);
     transform: perspective(1000px) rotateY(-15deg) rotateX(5deg);
 }
 
 .platform-header {
     height: 40px;
-    background: #f1f5f9;
+    background: var(--uo-panel-deep);
     display: flex;
     align-items: center;
     padding: 0 15px;
@@ -3854,7 +3854,7 @@ body::after {
 
 .chart-area {
     padding: 15px;
-    background: #ffffff;
+    background: #050506;
 }
 
 .trading-chart {
@@ -3882,7 +3882,7 @@ body::after {
     flex-direction: column;
     gap: 10px;
     padding: 15px;
-    background: #f8fafc;
+    background: var(--uo-panel-deep);
 }
 
 .panel {
@@ -3892,11 +3892,11 @@ body::after {
 }
 
 .panel.watchlist {
-    background: #ffffff;
+    background: #050506;
 }
 
 .panel.order-form {
-    background: #f1f5f9;
+    background: var(--uo-panel-deep);
 }
 
 /* Animations */
@@ -3950,7 +3950,7 @@ body::after {
 }
 
 .footer-section ul li a {
-    color: #0f172a;
+    color: #ffffff;
     text-decoration: none;
     opacity: 0.8;
     transition: opacity 0.3s ease;
@@ -4014,7 +4014,7 @@ body::after {
     }
 }
 .footer-section ul li a {
-    color: #0f172a;
+    color: #ffffff;
     text-decoration: none;
     opacity: 0.8;
     transition: opacity 0.3s ease;
@@ -4027,9 +4027,9 @@ body::after {
 
 /* Mobile Trading Platforms Section */
 .mobile-platforms {
-    background: #f8fafc;
+    background: var(--uo-panel-deep);
     padding: 80px 0;
-    color: #0f172a;
+    color: #ffffff;
 }
 
 .platforms-header {
@@ -4041,7 +4041,7 @@ body::after {
     font-size: 2.5rem;
     font-weight: 600;
     margin-bottom: 40px;
-    color: #0f172a;
+    color: #ffffff;
 }
 
 .platform-tabs {
@@ -4052,9 +4052,9 @@ body::after {
 }
 
 .platform-tab {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    color: #0f172a;
+    background: #050506;
+    border: 1px solid var(--uo-panel-deep);
+    color: #ffffff;
     padding: 12px 24px;
     border-radius: 25px;
     font-size: 0.9rem;
@@ -4064,19 +4064,19 @@ body::after {
 }
 
 .platform-tab.active {
-    background: #ffffff;
+    background: #050506;
     border-color: #00d4ff;
     box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
 }
 
 .platform-tab:hover {
-    background: #f1f5f9;
+    background: var(--uo-panel-deep);
     transform: translateY(-2px);
 }
 
 .coming-soon {
     background: #00d4ff;
-    color: #0f172a;
+    color: #ffffff;
     padding: 2px 8px;
     border-radius: 10px;
     font-size: 0.7rem;
@@ -4184,7 +4184,7 @@ body::after {
     }
 }
 .footer-section ul li a {
-    color: #0f172a;
+    color: #ffffff;
     text-decoration: none;
     opacity: 0.8;
     transition: opacity 0.3s ease;

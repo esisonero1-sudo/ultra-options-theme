@@ -1,0 +1,58 @@
+/* Ultra Options Theme — shared visual system. IDs, handlers, and layout contracts remain unchanged. */
+:root {
+  --ultra-black: #070708;
+  --ultra-surface: #101012;
+  --ultra-surface-2: #17171a;
+  --ultra-red: #ff304f;
+  --ultra-red-hot: #ff4a63;
+  --ultra-red-soft: rgba(255,48,79,.14);
+  --ultra-line: rgba(255,48,79,.11);
+  --ultra-ink: #f7f7f8;
+  --ultra-muted: #a6a6ad;
+  --ultra-radius: 22px;
+  --ultra-shadow: 0 24px 70px rgba(0,0,0,.38);
+  --primary-color: var(--ultra-red) !important;
+  --primary-gradient: linear-gradient(135deg, #ff304f, #8d0d23) !important;
+  --secondary-color: #ff7b8d !important;
+  --bg-primary: var(--ultra-black) !important;
+  --bg-secondary: var(--ultra-surface) !important;
+  --bg-tertiary: var(--ultra-surface-2) !important;
+  --bg-card: var(--ultra-line) !important;
+  --text-primary: var(--ultra-ink) !important;
+  --text-secondary: var(--ultra-muted) !important;
+}
+html { background: var(--ultra-black); }
+body { background: var(--ultra-black) !important; color: var(--ultra-ink) !important; }
+body::selection { background: var(--ultra-red); color: #fff; }
+.navbar, .centraltradehub-header, .admin-header, header.fixed-top {
+  background: rgba(7,7,8,.94) !important; border-color: var(--ultra-line) !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,.28) !important;
+}
+.navbar .logo-text, .brand-logo, .admin-logo, .admin-logo span, .navbar-brand { color: var(--ultra-ink) !important; }
+.navbar .nav-link:hover, .navbar .nav-link.active, .highlight, .text-primary, .section-badge { color: var(--ultra-red-hot) !important; }
+.btn-primary, .btn-register, .btn-accent, .btn-success { background: var(--ultra-red) !important; border-color: var(--ultra-red) !important; color: #fff !important; }
+.btn-primary:hover, .btn-register:hover, .btn-accent:hover { background: var(--ultra-red-hot) !important; border-color: var(--ultra-red-hot) !important; transform: translateY(-2px); }
+.btn-outline-info, .btn-outline-primary, .btn-outline-light { border-color: rgba(255,48,79,.55) !important; color: #fff !important; }
+.btn-outline-info:hover, .btn-outline-primary:hover, .btn-outline-light:hover { background: var(--ultra-red-soft) !important; }
+.hero-landing { background-image: linear-gradient(90deg, rgba(7,7,8,.96), rgba(7,7,8,.65) 52%, rgba(7,7,8,.28)), url('../assets/images/ultra-options-hero.jpg') !important; }
+.hero-landing::after { border-color: rgba(255,48,79,.22) !important; box-shadow: 0 0 0 54px rgba(255,48,79,.04), 0 0 0 110px rgba(255,48,79,.02) !important; }
+.hero-rotator { border-color: rgba(255,48,79,.5) !important; color: var(--ultra-red-hot) !important; background: var(--ultra-red-soft) !important; }
+.hero-stats, .section-header, .footer { border-color: var(--ultra-line) !important; }
+.market-content, .assets-content, .presence-content, .news-section, .achievements-section, .card, .feature-card, .stat-box, .panel, .modal-content, .admin-section, .admin-card {
+  background: linear-gradient(145deg, rgba(255,48,79,.075), rgba(255,48,79,.025)) !important;
+  border: 1px solid var(--ultra-line) !important; border-radius: var(--ultra-radius) !important;
+  box-shadow: var(--ultra-shadow) !important; backdrop-filter: none !important;
+}
+.market-content > *, .assets-content > *, .presence-content > *, .news-achievements > *, .features-section > * { animation: ultra-rise .7s both; }
+.market-data-panel { background: linear-gradient(145deg, #211015, #100c0f) !important; border-color: rgba(255,48,79,.35) !important; }
+.ticker-item-compact, .pair-item, .feature-card, .stat-box { border-color: var(--ultra-line) !important; }
+.ticker-item-compact .price, .pair-change.positive, .positive, .stat-value { color: var(--ultra-red-hot) !important; }
+.dashboard-sidebar, .admin-sidebar { background: #0b0b0d !important; border-color: var(--ultra-line) !important; }
+.dashboard-sidebar .nav-item.active, .dashboard-sidebar .nav-item:hover, .admin-sidebar .nav-link.active, .admin-sidebar .nav-link:hover { background: var(--ultra-red-soft) !important; color: var(--ultra-red-hot) !important; }
+.wallet-balance-section { background: linear-gradient(145deg, #2a0b14, #790f27 64%, #ff304f 150%) !important; border-color: rgba(255,48,79,.5) !important; }
+.form-control, .form-select, input, select, textarea { background: #0c0c0e !important; color: var(--ultra-ink) !important; border-color: var(--ultra-line) !important; }
+.form-control:focus, .form-select:focus, input:focus, select:focus, textarea:focus { border-color: var(--ultra-red) !important; box-shadow: 0 0 0 3px rgba(255,48,79,.15) !important; }
+.footer { background: #050506 !important; }
+@keyframes ultra-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

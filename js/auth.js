@@ -349,7 +349,7 @@ function setupDemoLogin() {
             uid: 'demo_user',
             displayName: 'Demo Trader',
             fullName: 'Demo Trader',
-            email: 'demo@titantrades.com',
+            email: 'demo@ultra-options-theme.com',
             phoneNumber: ''
         };
 
@@ -810,7 +810,7 @@ function showNotification(message, type = 'info') {
                 position: fixed;
                 top: 2rem;
                 right: 2rem;
-                background: white;
+                background: rgba(24,7,12,.72);
                 border-radius: 10px;
                 padding: 1rem 1.5rem;
                 box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
@@ -852,7 +852,7 @@ function showNotification(message, type = 'info') {
                 border-radius: 4px;
             }
             .notification-close:hover {
-                background: #f8f9fa;
+                background: rgba(24,7,12,.72);
             }
             @keyframes slideIn {
                 from {

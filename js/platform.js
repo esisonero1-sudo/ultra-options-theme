@@ -1377,7 +1377,7 @@ class TradingPlatform {
             style: '1',
             locale: 'en',
             enable_publishing: false,
-            backgroundColor: 'rgba(255, 255, 255, 1)',
+            backgroundColor: 'rgba(5, 5, 6, 1)',
             gridColor: 'rgba(15, 23, 42, 0.12)',
             hide_top_toolbar: false,
             hide_legend: false,

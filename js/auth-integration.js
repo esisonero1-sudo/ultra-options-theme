@@ -224,7 +224,7 @@ class AuthManager {
         overlay.style.cssText = 'position:fixed;inset:0;z-index:10002;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px';
 
         const card = document.createElement('div');
-        card.style.cssText = 'width:100%;max-width:420px;background:#0b1220;color:#fff;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px;box-shadow:0 10px 40px rgba(0,0,0,.35);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial';
+        card.style.cssText = 'width:100%;max-width:420px;background:#0b1220;color:#fff;border:1px solid rgba(255,48,79,.24);border-radius:12px;padding:14px;box-shadow:0 10px 40px rgba(0,0,0,.35);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial';
 
         const header = document.createElement('div');
         header.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px';
@@ -246,7 +246,7 @@ class AuthManager {
         phoneInput.type = 'tel';
         phoneInput.placeholder = '+1 555 123 4567';
         phoneInput.autocomplete = 'tel';
-        phoneInput.style.cssText = 'width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:#111827;color:#fff;outline:none';
+        phoneInput.style.cssText = 'width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,48,79,.28);background:#111827;color:#fff;outline:none';
 
         const recaptcha = document.createElement('div');
         recaptcha.id = 'ttPhoneRecaptcha';
@@ -267,7 +267,7 @@ class AuthManager {
         codeInput.placeholder = '123456';
         codeInput.autocomplete = 'one-time-code';
         codeInput.disabled = true;
-        codeInput.style.cssText = 'width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:#111827;color:#fff;outline:none;opacity:.7';
+        codeInput.style.cssText = 'width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,48,79,.28);background:#111827;color:#fff;outline:none;opacity:.7';
 
         const confirmBtn = document.createElement('button');
         confirmBtn.type = 'button';
@@ -746,7 +746,7 @@ async logout() {
             errorMessage = 'Network error. Please check your internet connection.';
             break;
           case 'auth/operation-not-allowed':
-            errorMessage = 'Email/password accounts are not enabled. Please contact support.';
+            errorMessage = 'Email/password accounts are not enabled. Please review the account resources.';
             break;
           default:
             errorMessage = `Registration failed: ${error.message}`;

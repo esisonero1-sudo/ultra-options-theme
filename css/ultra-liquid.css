@@ -1,0 +1,130 @@
+/* Ultra Options Theme — liquid-glass surface system, loaded last. */
+:root {
+  --uo-bg: #050506;
+  --uo-panel: rgba(24, 7, 12, .72);
+  --uo-panel-deep: rgba(12, 7, 10, .86);
+  --uo-panel-red: rgba(62, 8, 22, .68);
+  --uo-edge: rgba(255, 48, 79, .30);
+  --uo-edge-hot: rgba(255, 48, 79, .62);
+  --uo-red: #ff304f;
+  --uo-red-soft: #ff7890;
+  --uo-text: #f7f7f8;
+  --uo-muted: #a99da1;
+  --uo-radius: 24px;
+}
+
+html, body, main, section, article, aside, footer, header {
+  background-color: var(--uo-bg) !important;
+  color: var(--uo-text);
+}
+body { background-image: radial-gradient(circle at 12% 10%, rgba(122, 8, 35, .20), transparent 27%), radial-gradient(circle at 88% 38%, rgba(75, 6, 25, .16), transparent 30%) !important; }
+
+/* Shared glass geometry: crisp, shallow blur, red edge lighting, no white panels. */
+.card, .glass-card, .feature-card, .stat-box, .panel, .modal-content,
+.market-content, .assets-content, .presence-content, .news-section, .achievements-section,
+.admin-section, .admin-card, .wallet-section, .crypto-portfolio-section, .leaderboard-section,
+.market-overview-section, .trading-interface, .auth-card, .auth-container, .form-container,
+.profile-card, .settings-card, .method-card, .funding-card, .withdrawal-card, .kyc-card,
+.content-card, .education-card, .security-card, .news-card, .choose-card,
+[class*="-card"], [class*="-panel"] {
+  background: linear-gradient(145deg, var(--uo-panel), var(--uo-panel-deep)) !important;
+  border: 1px solid var(--uo-edge) !important;
+  border-radius: var(--uo-radius) !important;
+  box-shadow: 0 22px 60px rgba(0,0,0,.46), inset 0 1px 0 rgba(255,48,79,.10) !important;
+  position: relative;
+  backdrop-filter: blur(6px) saturate(118%) !important;
+  -webkit-backdrop-filter: blur(6px) saturate(118%) !important;
+}
+[class*="-card"]::before, [class*="-panel"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(125deg, rgba(255,48,79,.10), transparent 25%, transparent 72%, rgba(255,48,79,.04));
+  opacity: .7;
+}
+
+/* Eliminate legacy white/light fills from controls and navigation. */
+.navbar, .navbar.navbar-dark, .navbar.fixed-top, .centraltradehub-header, .admin-header,
+.dashboard-sidebar, .admin-sidebar, .sidebar, .dropdown-menu, .navbar-collapse,
+.table, .table-responsive, .list-group, .list-group-item, .accordion-item,
+.modal, .modal-dialog, .toast, .alert, .offcanvas, .popover {
+  background-color: var(--uo-panel-deep) !important;
+  color: var(--uo-text) !important;
+  border-color: var(--uo-edge) !important;
+}
+.navbar, .centraltradehub-header, .admin-header { backdrop-filter: blur(6px) !important; }
+.table > :not(caption) > * > *, .list-group-item, .dropdown-item { background: transparent !important; color: var(--uo-text) !important; border-color: rgba(255,48,79,.18) !important; }
+.dropdown-item:hover, .list-group-item:hover { background: rgba(255,48,79,.13) !important; color: var(--uo-text) !important; }
+
+input, select, textarea, .form-control, .form-select, .input-group-text {
+  background: rgba(8, 6, 8, .82) !important;
+  color: var(--uo-text) !important;
+  border: 1px solid rgba(255,48,79,.35) !important;
+  border-radius: 14px !important;
+}
+input::placeholder, textarea::placeholder, .text-muted, .muted, small { color: var(--uo-muted) !important; }
+input:focus, select:focus, textarea:focus, .form-control:focus, .form-select:focus {
+  border-color: var(--uo-red) !important;
+  box-shadow: 0 0 0 3px rgba(255,48,79,.14), 0 0 24px rgba(255,48,79,.12) !important;
+}
+
+/* White is reserved for text; interactive contrast comes from red and black. */
+.btn, button, .btn-primary, .btn-secondary, .btn-outline-light, .btn-outline-info, .btn-outline-primary,
+.btn-register, .btn-accent, .action-btn, .trade-btn, .login-btn, .nav-buttons a {
+  color: var(--uo-text) !important;
+  border-color: var(--uo-edge-hot) !important;
+  background: rgba(30, 7, 13, .72) !important;
+  border-radius: 14px !important;
+}
+.btn-primary, .btn-register, .btn-accent, .trade-btn, .login-btn { background: linear-gradient(135deg, #e8183e, #7c0b23) !important; }
+.btn:hover, button:hover, .btn:hover, .nav-buttons a:hover { background: rgba(255,48,79,.18) !important; transform: translateY(-2px); }
+.btn-primary:hover, .btn-register:hover, .btn-accent:hover, .trade-btn:hover, .login-btn:hover { background: linear-gradient(135deg, #ff385a, #a4112e) !important; }
+
+/* Typography and status colors. */
+h1, h2, h3, h4, h5, h6, p, label, li, a, span, strong, td, th { color: var(--uo-text); }
+p, li, .section-description, .hero-subtitle, .stat-label, .change, .text-secondary { color: var(--uo-muted) !important; }
+a:hover, .highlight, .accent, .section-badge, .price, .positive, .pair-change.positive, .stat-value { color: var(--uo-red-soft) !important; }
+.negative, .pair-change.negative, .danger, .text-danger { color: #ff7188 !important; }
+
+/* Stop the old preview/debug stamp from appearing as product UI. */
+body:has(.hero-landing)::before, body.dashboard-page::before { content: none !important; display: none !important; }
+
+/* Landing page gets a distinct cockpit composition. */
+.hero-landing { min-height: 100vh !important; padding: 124px 0 72px !important; background-image: linear-gradient(90deg, rgba(5,5,6,.92), rgba(5,5,6,.42)), url('../assets/images/ultra-options-hero.jpg') !important; background-position: center !important; }
+.hero-landing .hero-container { max-width: 1320px; }
+.hero-landing .hero-content { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(320px, .88fr); gap: 52px; align-items: end; text-align: left !important; max-width: none !important; }
+.hero-landing .hero-title { max-width: 780px; font-size: clamp(3.5rem, 7vw, 7.8rem) !important; line-height: .88 !important; letter-spacing: -.08em; }
+.hero-landing .hero-subtitle { max-width: 640px; margin-bottom: 24px !important; }
+.hero-landing .hero-buttons { justify-content: flex-start !important; }
+.hero-landing .hero-stats { grid-column: 1 / -1; max-width: none !important; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 18px 0 0 !important; border-top: 1px solid var(--uo-edge) !important; }
+.hero-landing .hero-stats .stat { padding: 18px; background: rgba(18,6,10,.70); border: 1px solid var(--uo-edge); border-radius: 18px; }
+.hero-landing .hero-stats .stat-number, .hero-landing .hero-stats .stat-label { color: var(--uo-text) !important; }
+.hero-landing .hero-stats .stat-number { color: var(--uo-red-soft) !important; }
+.hero-landing .hero-rotator { justify-self: start; }
+.hero-landing .hero-content::after { content: "MARKET COCKPIT\A\A  VOLATILITY      28.40%\A  OPEN INTEREST    1.82M\A  SIGNAL STATE     ACTIVE\A\A  Precision tools for deliberate moves."; white-space: pre; display: flex; align-items: center; min-height: 330px; padding: 30px; border: 1px solid var(--uo-edge-hot); border-radius: 28px; background: linear-gradient(145deg, rgba(54,8,18,.78), rgba(10,5,8,.78)); box-shadow: 0 30px 90px rgba(0,0,0,.52), inset 0 1px 0 rgba(255,48,79,.18); color: var(--uo-text); font: 600 14px/2 'Inter', sans-serif; letter-spacing: .10em; text-transform: uppercase; }
+@media (max-width: 900px) { .hero-landing .hero-content { grid-template-columns: 1fr; gap: 28px; } .hero-landing .hero-content::after { min-height: 220px; } }
+@media (max-width: 600px) { .hero-landing .hero-stats { grid-template-columns: 1fr; } .hero-landing .hero-title { font-size: clamp(3rem, 17vw, 5.6rem) !important; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-landing .hero-content::after { animation: ultra-glass-pulse 7s ease-in-out infinite; }
+  [class*="-card"], [class*="-panel"], .card { transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease; }
+  [class*="-card"]:hover, [class*="-panel"]:hover, .card:hover { transform: translateY(-4px); border-color: var(--uo-edge-hot) !important; box-shadow: 0 28px 80px rgba(0,0,0,.54), 0 0 28px rgba(255,48,79,.10) !important; }
+}
+@keyframes ultra-glass-pulse { 0%, 100% { box-shadow: 0 30px 90px rgba(0,0,0,.52), inset 0 1px 0 rgba(255,48,79,.18); } 50% { box-shadow: 0 34px 100px rgba(0,0,0,.60), 0 0 36px rgba(255,48,79,.12), inset 0 1px 0 rgba(255,48,79,.26); } }
+/* New landing cockpit internals. */
+.hero-landing .hero-content::after { display: none !important; content: none !important; }
+.hero-cockpit { position: relative; min-height: 330px; padding: 26px; overflow: hidden; border: 1px solid var(--uo-edge-hot); border-radius: 28px; background: linear-gradient(145deg, rgba(54,8,18,.78), rgba(10,5,8,.78)); box-shadow: 0 30px 90px rgba(0,0,0,.52), inset 0 1px 0 rgba(255,48,79,.18); }
+.hero-cockpit::before { content: ""; position: absolute; inset: 14px; border: 1px solid rgba(255,48,79,.16); border-radius: 20px; pointer-events: none; }
+.cockpit-topline, .cockpit-metrics { position: relative; z-index: 1; display: flex; justify-content: space-between; gap: 12px; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; }
+.cockpit-topline { color: var(--uo-text); }
+.cockpit-dot { color: var(--uo-red-soft); }
+.cockpit-chart { position: relative; z-index: 1; height: 135px; margin: 28px 0 24px; overflow: hidden; border-top: 1px solid rgba(255,48,79,.24); border-bottom: 1px solid rgba(255,48,79,.24); background: repeating-linear-gradient(90deg, transparent 0 58px, rgba(255,48,79,.09) 59px 60px), repeating-linear-gradient(0deg, transparent 0 32px, rgba(255,48,79,.09) 33px 34px); }
+.cockpit-chart::before, .cockpit-chart::after { content: ""; position: absolute; inset: 22px -4% 18px; border-top: 2px solid var(--uo-red); transform: skewY(-13deg) rotate(-2deg); box-shadow: 0 0 18px rgba(255,48,79,.56); }
+.cockpit-chart::after { inset: 58px -3% 38px; border-color: #ff9aad; opacity: .58; transform: skewY(9deg) rotate(2deg); }
+.cockpit-metrics { align-items: end; }
+.cockpit-metrics div { display: grid; gap: 6px; }
+.cockpit-metrics small, .cockpit-note { color: var(--uo-muted) !important; font-size: .68rem; letter-spacing: .11em; }
+.cockpit-metrics strong { color: var(--uo-text); font-size: 1.12rem; }
+.cockpit-note { position: relative; z-index: 1; margin: 22px 0 0; }

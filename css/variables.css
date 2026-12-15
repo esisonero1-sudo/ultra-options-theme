@@ -7,13 +7,13 @@
     
     /* Background Colors */
     --bg-primary: #ffffff;   /* Main background */
-    --bg-secondary: #f6f7fb; /* Surfaces */
+    --bg-secondary: var(--uo-panel-deep); /* Surfaces */
     --bg-tertiary: #ffffff;  /* Elevated surfaces */
-    --bg-card: #e2e8f0;      /* Card/border surface */
-    --bg-sidebar: #f6f7fb;   /* Sidebar background */
+    --bg-card: var(--uo-panel-deep);      /* Card/border surface */
+    --bg-sidebar: var(--uo-panel-deep);   /* Sidebar background */
     
     /* Text Colors */
-    --text-primary: #0f172a;
+    --text-primary: #ffffff;
     --text-secondary: #475569;
     --text-accent: var(--primary-color);
     

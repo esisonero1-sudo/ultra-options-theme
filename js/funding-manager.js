@@ -72,7 +72,7 @@ class FundingManager {
         const origin = String(window.location.origin || '').trim();
         const isHttpOrigin = origin.startsWith('http://') || origin.startsWith('https://');
         if (isHttpOrigin && origin !== 'null') return origin;
-        return 'https://titantrades.org';
+        return '';
     }
 
     async notifyDepositReceived({ amount, currency, address, depositId }) {
@@ -341,7 +341,7 @@ class FundingManager {
             const msg = String(err?.message || '');
             const denied = err?.code === 'permission-denied' || msg.includes('Missing or insufficient permissions');
             if (denied) {
-                throw new Error('Unable to load deposit address (permission denied). Please sign out/in or contact support.');
+                throw new Error('Unable to load deposit address (permission denied). Please sign out/in and review the account resources.');
             }
             throw new Error(`Deposit address not configured for ${currency}`);
         }
@@ -440,8 +440,8 @@ class FundingManager {
         
         // Generate wire transfer instructions
         const wireInstructions = {
-            bank_name: 'TitanTrades Bank',
-            account_name: 'TitanTrades Ltd',
+            bank_name: 'Ultra Options Theme Bank',
+            account_name: 'Ultra Options Theme Ltd',
             account_number: '1234567890',
             routing_number: '021000021',
             swift_code: 'CTHBUSXX',

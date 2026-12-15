@@ -1,4 +1,4 @@
-/* TitanTrades preview redesign — visual layer only. Existing IDs, links, and handlers remain unchanged. */
+/* Ultra Options Theme preview redesign — visual layer only. Existing IDs, links, and handlers remain unchanged. */
 :root {
   --preview-ink: #f5f7fa;
   --preview-muted: #9fb1c4;
@@ -35,10 +35,10 @@ body:has(.hero-landing) .navbar.navbar-dark .nav-link { color: var(--preview-ink
 body:has(.hero-landing) .navbar .nav-link.active,
 body:has(.hero-landing) .navbar .nav-link:hover { color: var(--preview-teal) !important; }
 body:has(.hero-landing) .navbar .btn-primary { background: var(--preview-lime) !important; color: #07131f !important; border-color: var(--preview-lime) !important; }
-body:has(.hero-landing) .navbar .btn-secondary { border-color: rgba(255,255,255,.3) !important; color: #fff !important; }
+body:has(.hero-landing) .navbar .btn-secondary { border-color: rgba(255,48,79,.3) !important; color: #fff !important; }
 body:has(.hero-landing) .hero-landing {
   min-height: 94vh; display: flex; align-items: center; position: relative; overflow: hidden;
-  background: linear-gradient(90deg, rgba(3, 9, 26, .88) 0%, rgba(3, 9, 26, .58) 48%, rgba(3, 9, 26, .3) 100%), radial-gradient(circle at 78% 26%, rgba(33,212,194,.16), transparent 28%), url('../assets/images/titantrades-hero-bg.jpg');
+  background: linear-gradient(90deg, rgba(3, 9, 26, .88) 0%, rgba(3, 9, 26, .58) 48%, rgba(3, 9, 26, .3) 100%), radial-gradient(circle at 78% 26%, rgba(33,212,194,.16), transparent 28%), url('../assets/images/ultra-options-theme-hero-bg.jpg');
   background-size: cover;
   background-position: center right;
   background-repeat: no-repeat;
@@ -62,7 +62,7 @@ body:has(.hero-landing) .hero-rotator { display: inline-flex; padding: 10px 14px
 body:has(.hero-landing) .hero-buttons { justify-content: flex-start !important; }
 body:has(.hero-landing) .hero-buttons .btn-primary { background: var(--preview-lime); color: #07131f; border-color: var(--preview-lime); }
 body:has(.hero-landing) .hero-buttons .btn-outline-light,
-body:has(.hero-landing) .hero-buttons .btn-outline-info { border-color: rgba(255,255,255,.28); color: #fff; }
+body:has(.hero-landing) .hero-buttons .btn-outline-info { border-color: rgba(255,48,79,.28); color: #fff; }
 body:has(.hero-landing) .hero-stats { max-width: 690px; padding-top: 26px; border-top: 1px solid var(--preview-line); }
 body:has(.hero-landing) .hero-stats .stat { text-align: left !important; }
 body:has(.hero-landing) .hero-stats .stat-number { color: var(--preview-lime) !important; font-size: 2rem; }
@@ -109,11 +109,11 @@ body.dashboard-page { background: #07131f !important; color: var(--preview-ink);
 body.dashboard-page::before {
   content: "PREVIEW"; position: fixed; top: 12px; right: 20px; z-index: 1600; color: var(--preview-lime); font: 800 10px Inter,sans-serif; letter-spacing: .2em; opacity: .8; pointer-events: none;
 }
-body.dashboard-page .centraltradehub-header { background: rgba(7,19,31,.86) !important; border-bottom: 1px solid var(--preview-line); box-shadow: none; backdrop-filter: blur(18px); }
-body.dashboard-page .centraltradehub-header .brand-logo,
-body.dashboard-page .centraltradehub-header .user-name { color: #f8fbff !important; }
-body.dashboard-page .centraltradehub-header .brand-tagline { color: var(--preview-teal) !important; }
-body.dashboard-page .centraltradehub-header .user-email { color: var(--preview-muted) !important; }
+body.dashboard-page .ultra-options-theme-header { background: rgba(7,19,31,.86) !important; border-bottom: 1px solid var(--preview-line); box-shadow: none; backdrop-filter: blur(18px); }
+body.dashboard-page .ultra-options-theme-header .brand-logo,
+body.dashboard-page .ultra-options-theme-header .user-name { color: #f8fbff !important; }
+body.dashboard-page .ultra-options-theme-header .brand-tagline { color: var(--preview-teal) !important; }
+body.dashboard-page .ultra-options-theme-header .user-email { color: var(--preview-muted) !important; }
 body.dashboard-page .dashboard-main,
 body.dashboard-page .dashboard-main h1,
 body.dashboard-page .dashboard-main h2,
@@ -131,7 +131,7 @@ body.dashboard-page .dashboard-main .no-trade-text { color: #b8c9d7 !important; 
 body.dashboard-page .dashboard-main .pair-price { color: #f8fbff !important; font-weight: 800; }
 body.dashboard-page .dashboard-main .pair-change.negative { color: #ff9b91 !important; background: rgba(255,121,109,.12); border-color: rgba(255,121,109,.24); }
 body.dashboard-page .dashboard-main .pair-change.positive { color: #73ecd8 !important; background: rgba(33,212,194,.12); border-color: rgba(33,212,194,.24); }
-body.dashboard-page .centraltradehub-header .dashboard-logo { border: 1px solid rgba(33,212,194,.4); }
+body.dashboard-page .ultra-options-theme-header .dashboard-logo { border: 1px solid rgba(33,212,194,.4); }
 body.dashboard-page .dashboard-sidebar { background: linear-gradient(180deg,#102638,#0b1a28) !important; border: 1px solid var(--preview-line) !important; box-shadow: 20px 20px 60px rgba(0,0,0,.25) !important; }
 body.dashboard-page .dashboard-sidebar .nav-item { color: #9fb1c4; border-left: 0 !important; }
 body.dashboard-page .dashboard-sidebar .nav-item.active,

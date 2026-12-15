@@ -3,22 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trading Bots - TitanTrades</title>
+    <title>Trading Bots - Ultra Options Theme</title>
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/dashboard.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
         body {
-            background-color: #ffffff !important;
-            color: #0f172a !important;
+            background-color: #080608 !important;
+            color: #ffffff !important;
         }
         .container, .container-fluid {
             background-color: transparent !important;
         }
         .card {
-            background-color: #ffffff !important;
-            border-color: #e2e8f0 !important;
+            background-color: #080608 !important;
+            border-color: rgba(255,48,79,.30) !important;
         }
         .badge-soft {
             background: rgba(139, 92, 246, 0.14);
@@ -35,9 +35,12 @@
     <script src="js/user-state.js"></script>
     <link rel="stylesheet" href="css/titan-upgrade.css">
     <link rel="stylesheet" href="css/secondary-pages-upgrade.css">
+    <link rel="stylesheet" href="css/ultra-brand.css">
+    <link rel="stylesheet" href="css/ultra-liquid.css">
+    <script src="js/runtime-config.js"></script>
 </head>
 <body onload="checkUserState()">
-    <header class="centraltradehub-header">
+    <header class="ultra-options-theme-header">
         <div class="header-container">
             <div class="mobile-toggle d-md-none">
                 <button class="btn btn-outline-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#sidebarMenu" aria-controls="sidebarMenu" aria-expanded="false" aria-label="Toggle navigation">
@@ -46,9 +49,9 @@
             </div>
             <div class="logo-section">
                 <a href="index.html" class="logo-link">
-                    <img src="assets/images/titantradeslogo.jpg" alt="TitanTrades" class="dashboard-logo">
+                    <img src="assets/images/ultra-options-themelogo.jpg" alt="Ultra Options Theme" class="dashboard-logo">
                     <div class="logo-text">
-                        <h1 class="brand-logo">TitanTrades</h1>
+                        <h1 class="brand-logo">Ultra Options Theme</h1>
                         <p class="brand-tagline">Trade bigger and get paid faster.</p>
                     </div>
                 </a>
@@ -60,8 +63,8 @@
                         <span class="kyc-text" id="kycStatusText">KYC</span>
                     </div>
                 </div>
-                <span class="user-email" id="userEmail" data-user-field="email">Loading...</span>
-                <span class="user-name" id="dashboard-user-name" data-user-field="displayName">Loading...</span>
+                <span class="user-email" id="userEmail" data-user-field="email">Loading market data...</span>
+                <span class="user-name" id="dashboard-user-name" data-user-field="displayName">Loading market data...</span>
                 <button class="logout-btn" onclick="logout()">Logout</button>
             </div>
         </div>
@@ -112,11 +115,7 @@
                             <i class="fas fa-chart-bar me-2"></i>
                             <span>Analytics</span>
                         </a>
-                        <a href="index.html#contact" class="nav-item d-flex align-items-center">
-                            <i class="fas fa-question-circle me-2"></i>
-                            <span>Support</span>
-                        </a>
-                    </nav>
+</nav>
                 </div>
             </aside>
 
@@ -279,7 +278,7 @@
                             <div class="d-flex flex-wrap gap-2 mb-3">
                                 ${bot.tags.map(t => `<span class="badge badge-soft">${t}</span>`).join('')}
                             </div>
-                            <div class="border rounded p-2 mb-3" style="border-color:#e2e8f0!important;background:#ffffff;">
+                            <div class="border rounded p-2 mb-3" style="border-color:rgba(255,48,79,.30)!important;background:#080608;">
                                 <div class="small text-secondary">From ${formatUsd(500)} with compounding</div>
                                 <div class="d-flex justify-content-between small mt-1">
                                     <span class="text-secondary">After 24 hours (12 cycles)</span>
@@ -552,21 +551,5 @@
             bootWhenReady();
         })();
     </script>
-    <script type="text/javascript">
-    var _smartsupp = _smartsupp || {};
-    _smartsupp.key = 'ea6833cb9795452323affd97ec4cf9bf1b16656f';
-    window.smartsupp || (function (d) {
-        var s, c, o = smartsupp = function () { o._.push(arguments); };
-        o._ = [];
-        s = d.getElementsByTagName('script')[0];
-        c = d.createElement('script');
-        c.type = 'text/javascript';
-        c.charset = 'utf-8';
-        c.async = true;
-        c.src = 'https://www.smartsuppchat.com/loader.js?';
-        s.parentNode.insertBefore(c, s);
-    })(document);
-    </script>
-    <noscript>Powered by <a href="https://www.smartsupp.com" target="_blank" rel="noopener noreferrer">Smartsupp</a></noscript>
 </body>
 </html>

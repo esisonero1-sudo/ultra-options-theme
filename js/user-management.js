@@ -22,13 +22,13 @@ try {
     
     if (firebase.apps.length === 0) {
         const firebaseConfig = window.FB_CONFIG || window.firebaseConfig || {
-            apiKey: "AIzaSyB2wni5mJd7m9QZYRLubeyMB6mcPOL1dtA",
-            authDomain: "titantrades-84777.firebaseapp.com",
-            projectId: "titantrades-84777",
-            storageBucket: "titantrades-84777.firebasestorage.app",
-            messagingSenderId: "107204284825",
-            appId: "1:107204284825:web:5d09b029feb91477ae8308",
-            measurementId: "G-585HB34KK9"
+            apiKey: window.__ULTRA_FIREBASE_CONFIG__.apiKey,
+            authDomain: window.__ULTRA_FIREBASE_CONFIG__.authDomain,
+            projectId: window.__ULTRA_FIREBASE_CONFIG__.projectId,
+            storageBucket: window.__ULTRA_FIREBASE_CONFIG__.storageBucket,
+            messagingSenderId: window.__ULTRA_FIREBASE_CONFIG__.messagingSenderId,
+            appId: window.__ULTRA_FIREBASE_CONFIG__.appId,
+            measurementId: "${FIREBASE_MEASUREMENT_ID}"
         };
 
         window.FB_CONFIG = window.FB_CONFIG || firebaseConfig;
@@ -975,26 +975,26 @@ const modalStyles = `
 }
 
 .modal-content {
-    background: #ffffff;
+    background: rgba(24,7,12,.72);
     border-radius: 10px;
     width: 90%;
     max-width: 500px;
     max-height: 90vh;
     overflow-y: auto;
-    border: 1px solid #e2e8f0;
+    border: 1px solid rgba(255,48,79,.30);
     box-shadow: 0 20px 60px rgba(15, 23, 42, 0.18);
 }
 
 .modal-header {
     padding: 1rem 1.5rem;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid rgba(255,48,79,.30);
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
 .modal-header h3 {
-    color: #0f172a;
+    color: #ffffff;
     margin: 0;
 }
 
@@ -1022,7 +1022,7 @@ const modalStyles = `
 
 .form-group label {
     display: block;
-    color: #0f172a;
+    color: #ffffff;
     margin-bottom: 0.5rem;
     font-weight: 500;
 }
@@ -1031,10 +1031,10 @@ const modalStyles = `
 .form-group select {
     width: 100%;
     padding: 0.75rem;
-    border: 1px solid #e2e8f0;
+    border: 1px solid rgba(255,48,79,.30);
     border-radius: 5px;
-    background: #ffffff;
-    color: #0f172a;
+    background: rgba(24,7,12,.72);
+    color: #ffffff;
     font-size: 1rem;
 }
 
@@ -1046,7 +1046,7 @@ const modalStyles = `
 
 .modal-footer {
     padding: 1rem 1.5rem;
-    border-top: 1px solid #e2e8f0;
+    border-top: 1px solid rgba(255,48,79,.30);
     display: flex;
     gap: 1rem;
     justify-content: flex-end;

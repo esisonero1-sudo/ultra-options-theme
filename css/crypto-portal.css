@@ -1,7 +1,7 @@
 .crypto-portal-container {
     min-height: 100vh;
-    background: #f8fafc;
-    color: #0f172a;
+    background: var(--uo-panel-deep);
+    color: #ffffff;
 }
 
 .portal-header {
@@ -9,14 +9,14 @@
     justify-content: space-between;
     align-items: center;
     padding: 20px;
-    background: #ffffff;
-    border-bottom: 1px solid #e2e8f0;
+    background: #050506;
+    border-bottom: 1px solid var(--uo-panel-deep);
 }
 
 .back-btn {
     background: transparent;
-    border: 1px solid #e2e8f0;
-    color: #0f172a;
+    border: 1px solid var(--uo-panel-deep);
+    color: #ffffff;
     padding: 10px 15px;
     border-radius: 8px;
     cursor: pointer;
@@ -24,7 +24,7 @@
 }
 
 .back-btn:hover {
-    background: #f1f5f9;
+    background: var(--uo-panel-deep);
 }
 
 .user-balance {
@@ -32,7 +32,7 @@
     padding: 10px 15px;
     border-radius: 8px;
     border: 1px solid rgba(34, 197, 94, 0.25);
-    color: #0f172a;
+    color: #ffffff;
 }
 
 .portal-main {
@@ -52,8 +52,8 @@
 }
 
 .crypto-card {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
+    background: #050506;
+    border: 1px solid var(--uo-panel-deep);
     border-radius: 12px;
     padding: 20px;
     cursor: pointer;
@@ -62,7 +62,7 @@
 }
 
 .crypto-card:hover {
-    background: #f8fafc;
+    background: var(--uo-panel-deep);
     transform: translateY(-2px);
 }
 
@@ -107,11 +107,11 @@
 }
 
 .purchase-form {
-    background: #ffffff;
+    background: #050506;
     border-radius: 12px;
     padding: 25px;
     margin-top: 20px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--uo-panel-deep);
 }
 
 .form-group {
@@ -127,10 +127,10 @@
 .form-group input {
     width: 100%;
     padding: 12px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--uo-panel-deep);
     border-radius: 8px;
-    background: #ffffff;
-    color: #0f172a;
+    background: #050506;
+    color: #ffffff;
     font-size: 16px;
 }
 
@@ -147,9 +147,9 @@
 
 .amount-btn {
     padding: 8px 15px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--uo-panel-deep);
     background: transparent;
-    color: #0f172a;
+    color: #ffffff;
     border-radius: 6px;
     cursor: pointer;
     transition: all 0.3s ease;
@@ -178,14 +178,14 @@
     display: flex;
     align-items: center;
     padding: 12px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--uo-panel-deep);
     border-radius: 8px;
     cursor: pointer;
     transition: all 0.3s ease;
 }
 
 .payment-option:hover {
-    background: #f8fafc;
+    background: var(--uo-panel-deep);
 }
 
 .payment-option input {
@@ -211,7 +211,7 @@
 
 .btn-primary {
     background: linear-gradient(135deg, #00d4ff, #0099cc);
-    color: #0f172a;
+    color: #ffffff;
 }
 
 .btn-primary:hover {
@@ -220,20 +220,20 @@
 
 .btn-secondary {
     background: transparent;
-    border: 1px solid #e2e8f0;
-    color: #0f172a;
+    border: 1px solid var(--uo-panel-deep);
+    color: #ffffff;
 }
 
 .btn-secondary:hover {
-    background: #f1f5f9;
+    background: var(--uo-panel-deep);
 }
 
 .market-info {
-    background: #ffffff;
+    background: #050506;
     border-radius: 12px;
     padding: 25px;
     height: fit-content;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--uo-panel-deep);
 }
 
 .crypto-prices {
@@ -245,7 +245,7 @@
     justify-content: space-between;
     align-items: center;
     padding: 12px 0;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid var(--uo-panel-deep);
 }
 
 .price-item:last-child {
@@ -264,14 +264,14 @@
 }
 
 .modal-content {
-    background: #ffffff;
+    background: #050506;
     margin: 5% auto;
     padding: 0;
     border-radius: 12px;
     width: 90%;
     max-width: 500px;
-    color: #0f172a;
-    border: 1px solid #e2e8f0;
+    color: #ffffff;
+    border: 1px solid var(--uo-panel-deep);
     box-shadow: 0 20px 60px rgba(15, 23, 42, 0.18);
 }
 
@@ -281,7 +281,7 @@
 
 .modal-header {
     padding: 20px;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid var(--uo-panel-deep);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -293,7 +293,7 @@
 
 .modal-actions {
     padding: 20px;
-    border-top: 1px solid #e2e8f0;
+    border-top: 1px solid var(--uo-panel-deep);
     display: flex;
     gap: 15px;
 }
@@ -306,7 +306,7 @@
 }
 
 .close:hover {
-    color: #0f172a;
+    color: #ffffff;
 }
 
 @media (max-width: 768px) {

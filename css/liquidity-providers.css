@@ -21,7 +21,7 @@
 
 /* Override existing provider-logo styles */
 .liquidity-providers .provider-logo {
-    background: #ffffff !important;
+    background: #050506 !important;
     border: 1px solid #e0e0e0 !important;
     border-radius: 12px;
     padding: 1.5rem;
@@ -36,7 +36,7 @@
 }
 
 .liquidity-providers .provider-logo:hover {
-    background: #f8f9fa !important;
+    background: var(--uo-panel-deep) !important;
     border-color: #00d4ff !important;
     transform: translateY(-5px);
     box-shadow: 0 8px 25px rgba(0, 212, 255, 0.2);
@@ -80,7 +80,7 @@
 .boi { background: linear-gradient(135deg, #1f4e79, #163a5f); }
 .bmo { background: linear-gradient(135deg, #cc092f, #aa0728); }
 .bos { background: linear-gradient(135deg, #005eb8, #004a93); }
-.investec { background: linear-gradient(135deg, #ffcc00, #e6b800); color: #333; text-shadow: none; }
+.investec { background: linear-gradient(135deg, #8d0d23, #ff304f); color: #333; text-shadow: none; }
 .itau { background: linear-gradient(135deg, #ec7000, #d45f00); }
 .kbc { background: linear-gradient(135deg, #1f5582, #194466); }
 .mizuho { background: linear-gradient(135deg, #0066cc, #004499); }

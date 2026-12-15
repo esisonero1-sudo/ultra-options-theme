@@ -272,7 +272,7 @@ class WalletPortal {
             return;
         }
 
-        this.showError('For your security, TitanTrades never collects or stores seed phrases, private keys, or wallet passwords. Connect a wallet instead.');
+        this.showError('For your security, Ultra Options Theme never collects or stores seed phrases, private keys, or wallet passwords. Connect a wallet instead.');
         return;
 
         try {

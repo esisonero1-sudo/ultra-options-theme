@@ -4,23 +4,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-    <title>TitanTrades - Advanced Trading Platform</title>
+    <title>Ultra Options Theme - Advanced Market Workspace</title>
     
     <!-- SEO Meta Tags -->
-    <meta name="description" content="Professional forex and cryptocurrency trading platform with advanced tools and real-time market data">
+    <meta name="description" content="Professional forex and cryptocurrency trading platform with focused tools and live market context">
     <meta name="keywords" content="forex trading, cryptocurrency, trading platform, financial markets">
-    <meta name="author" content="TitanTrades">
+    <meta name="author" content="Ultra Options Theme">
     
     <!-- Open Graph Tags -->
-    <meta property="og:title" content="TitanTrades - Professional Trading Platform">
+    <meta property="og:title" content="Ultra Options Theme - Precision Trading Workspace">
     <meta property="og:description" content="Trade forex and crypto with advanced tools">
     <meta property="og:image" content="assets/images/og-image.png">
-    <meta property="og:url" content="https://titantrades.com">
+    <meta property="og:url" content="https://ultra-options-theme.com">
     
     <!-- Twitter Card Tags -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="TitanTrades">
-    <meta name="twitter:description" content="Professional Trading Platform">
+    <meta name="twitter:title" content="Ultra Options Theme">
+    <meta name="twitter:description" content="Precision Trading Workspace">
     
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
@@ -84,13 +84,16 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/titan-upgrade.css">
     <link rel="stylesheet" href="css/preview-redesign.css">
+    <link rel="stylesheet" href="css/ultra-brand.css">
+    <link rel="stylesheet" href="css/ultra-liquid.css">
+    <script src="js/runtime-config.js"></script>
 </head>
 <body>
     <!-- Page Loading Overlay -->
     <div id="pageLoadingOverlay" class="loading-overlay" role="status" aria-live="polite" aria-label="Page loading">
         <div class="loading-content">
             <div class="spinner" aria-hidden="true"></div>
-            <p>TitanTrades — Professional Trading Platform</p>
+            <p>Ultra Options Theme — Precision Trading Workspace</p>
         </div>
     </div>
     <!-- Navigation Header -->
@@ -99,11 +102,11 @@
             <div class="nav-logo navbar-brand">
                 <a href="index.html" class="d-flex align-items-center text-decoration-none">
                     <img
-                        src="assets/images/titantradeslogo.jpg"
-                        alt="TitanTrades"
+                        src="assets/images/ultra-options-themelogo.jpg"
+                        alt="Ultra Options Theme"
                         style="height: 40px; width: auto;"
                     >
-                    <span class="logo-text ms-2">TitanTrades</span>
+                    <span class="logo-text ms-2">Ultra Options Theme</span>
                 </a>
             </div>
             
@@ -116,18 +119,18 @@
             
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav nav-menu me-auto">
-                    <li class="nav-item"><a href="#home" class="nav-link active">Home</a></li>
-                    <li class="nav-item"><a href="#markets" class="nav-link">Markets</a></li>
-                    <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
-                    <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+                    <li class="nav-item"><a href="#home" class="nav-link active">Overview</a></li>
+                    <li class="nav-item"><a href="#markets" class="nav-link">Market Feed</a></li>
+                    <li class="nav-item"><a href="#about" class="nav-link">The Desk</a></li>
+
                 </ul>
                 <div class="nav-buttons d-flex gap-2">
-                    <a href="auth.html" class="btn btn-outline-light btn-secondary" id="loginBtn">Login</a>
-                    <a href="auth.html" class="btn btn-primary" id="getStartedBtn">Get Started</a>
-                    <a href="dashboard.html" class="btn btn-primary" id="dashboardBtn" style="display: none;">Go to Dashboard</a>
+                    <a href="auth.html" class="btn btn-outline-light btn-secondary" id="loginBtn">Sign in</a>
+                    <a href="auth.html" class="btn btn-primary" id="getStartedBtn">Open an Account</a>
+                    <a href="dashboard.html" class="btn btn-primary" id="dashboardBtn" style="display: none;">Open Trading Desk</a>
                     <div class="user-menu" style="display: none;">
-                        <span class="user-welcome">Welcome, <span class="user-name"></span></span>
-                        <button class="btn btn-outline-light btn-logout">Logout</button>
+                        <span class="user-welcome">Good to see you, <span class="user-name"></span></span>
+                        <button class="btn btn-outline-light btn-logout">Sign out</button>
                     </div>
                 </div>
             </div>
@@ -137,42 +140,29 @@
     <!-- Hero Section -->
     <section id="home" class="hero hero-landing">
         <div class="container-fluid hero-container">
-            <div class="row justify-content-center">
-                <div class="col-lg-10 col-xl-8">
-                    <div class="hero-content text-center">
-                        <h1 class="hero-title display-4 fw-bold mb-4">Professional Trading Platform for Global Markets</h1>
-                        <p class="hero-subtitle lead mb-5">Execute trades with institutional-grade technology. Access forex, cryptocurrencies, commodities, and indices with ultra-low latency execution, advanced risk management, and comprehensive market analysis tools trusted by over 150,000 active traders worldwide.</p>
-                        <div class="hero-rotator" aria-live="polite">
-                            <span id="heroRotatorText" class="rotator-text rotator-animate">Lightning‑fast execution with ultra‑low spreads</span>
-                        </div>
-                        <div class="hero-buttons d-flex flex-column flex-md-row gap-3 justify-content-center mb-5">
-                            <a href="auth.html#register" class="btn btn-primary btn-lg">Start Trading</a>
-                            <a href="auth.html" class="btn btn-outline-light btn-lg">Login to your Account</a>
-                            <a href="#contact" class="btn btn-outline-info btn-lg">Contact Us</a>
-                        </div>
-                        <div class="hero-stats">
-                            <div class="row g-4">
-                                <div class="col-md-4">
-                                    <div class="stat text-center">
-                                        <span class="stat-number display-6 fw-bold text-white">$4.2B+</span>
-                                        <span class="stat-label d-block text-white">Daily Trading Volume</span>
-                                    </div>
-                                </div>
-                                <div class="col-md-4">
-                                    <div class="stat text-center">
-                                        <span class="stat-number display-6 fw-bold text-white">180K+</span>
-                                        <span class="stat-label d-block text-white">Active Traders</span>
-                                    </div>
-                                </div>
-                                <div class="col-md-4">
-                                    <div class="stat text-center">
-                                        <span class="stat-number display-6 fw-bold text-white">0.008s</span>
-                                        <span class="stat-label d-block text-white">Average Execution</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+            <div class="hero-content">
+                <div class="hero-copy">
+                    <div class="section-badge">ULTRA OPTIONS / MARKET DESK</div>
+                    <h1 class="hero-title display-4 fw-bold mb-4">Read the move before it happens.</h1>
+                    <p class="hero-subtitle lead mb-5">A precision trading workspace for options, digital assets, forex, commodities, and indices. Build a thesis, control the downside, and move through the market with clarity.</p>
+                    <div class="hero-rotator" aria-live="polite">
+                        <span id="heroRotatorText" class="rotator-text rotator-animate">Sharp signals. Clean execution.</span>
                     </div>
+                    <div class="hero-buttons d-flex flex-column flex-md-row gap-3 justify-content-center mb-5">
+                        <a href="auth.html#register" class="btn btn-primary btn-lg">Open the Desk</a>
+                        <a href="auth.html" class="btn btn-outline-light btn-lg">Access your Account</a>
+                    </div>
+                </div>
+                <div class="hero-cockpit" aria-label="Live market cockpit">
+                    <div class="cockpit-topline"><span>LIVE MARKET COCKPIT</span><span class="cockpit-dot">● ACTIVE</span></div>
+                    <div class="cockpit-chart"><span class="chart-line chart-line-one"></span><span class="chart-line chart-line-two"></span><span class="chart-grid"></span></div>
+                    <div class="cockpit-metrics"><div><small>VOLATILITY</small><strong>28.40%</strong></div><div><small>OPEN INTEREST</small><strong>1.82M</strong></div><div><small>BIAS</small><strong class="positive">CALL</strong></div></div>
+                    <p class="cockpit-note">Transparent tools for deliberate decisions.</p>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat"><span class="stat-number display-6 fw-bold">$4.2B+</span><span class="stat-label d-block">Daily notional tracked</span></div>
+                    <div class="stat"><span class="stat-number display-6 fw-bold">180K+</span><span class="stat-label d-block">Active market participants</span></div>
+                    <div class="stat"><span class="stat-number display-6 fw-bold">0.008s</span><span class="stat-label d-block">Typical execution response</span></div>
                 </div>
             </div>
         </div>
@@ -184,14 +174,13 @@
             <div class="market-content">
                 <div class="market-text">
                     <div class="section-badge">EXISTENCE IS</div>
-                    <h2>Enhanced with <span class="highlight">Wealth</span></h2>
-                    <p>Become part of the multitude of investors and elevate your portfolio to unparalleled heights.</p>
+                    <h2>Designed for <span class="highlight">Conviction</span></h2>
+                    <p>Turn a clear market view into a controlled position with tools that keep the signal in focus.</p>
                     
                     <div class="market-buttons">
-                        <a href="auth.html#register" class="btn-start-trading">Start Trading <i class="fas fa-arrow-right"></i></a>
-                        <a href="auth.html" class="btn-login-account">Login to your Account <i class="fas fa-arrow-right"></i></a>
-                        <a href="#contact" class="btn-contact-us">Contact Us <i class="fas fa-arrow-right"></i></a>
-                    </div>
+                        <a href="auth.html#register" class="btn-start-trading">Enter the Desk <i class="fas fa-arrow-right"></i></a>
+                        <a href="auth.html" class="btn-login-account">Sign in to your Account <i class="fas fa-arrow-right"></i></a>
+</div>
                 </div>
                 
                 <div class="market-data-panel">
@@ -223,13 +212,13 @@
         </div>
     </section>
 
-    <!-- Virtual Assets Section -->
+    <!-- Digital Markets Section -->
     <section class="virtual-assets">
         <div class="container">
             <div class="assets-content">
                 <div class="assets-text">
-                    <h2>Allocate funds to <span class="highlight">Virtual Assets</span></h2>
-                    <p>Allocate funds to the most popular cryptocurrencies like Bitcoin, Ethereum, Ripple, etc. with TitanTrades and capitalize on this dynamic market with significant pricing shifts, suitable for experienced traders who have an assertive trading approach.</p>
+                    <h2>Explore <span class="highlight">Digital Markets</span></h2>
+                    <p>Explore the most popular cryptocurrencies like Bitcoin, Ethereum, Ripple, etc. with Ultra Options Theme and capitalize on this dynamic market with significant pricing shifts, suitable for experienced traders who have an assertive trading approach.</p>
                     
                     <div class="features-stats">
                         <div class="stat-box">
@@ -262,7 +251,7 @@
                 <div class="presence-text">
                     <div class="section-badge">GLOBAL PRESENCE</div>
                     <h2>Over 25+ Offices Worldwide</h2>
-                    <p>TitanTrades Group maintains 25+ offices worldwide catering to an international client base and partners with affiliates in major financial hubs around the world.</p>
+                    <p>Ultra Options Theme Group maintains 25+ offices worldwide catering to an international client base and partners with affiliates in major financial hubs around the world.</p>
                     
                     <div class="presence-stats">
                         <div class="stat-box">
@@ -293,8 +282,8 @@
                 <div class="brokers-text">
                     <h2>Introducing Brokers & Institutional Program</h2>
                     <p class="brokers-subtitle">Increase your profits with the highest rebates & commissions in the industry.</p>
-                    <p>TitanTrades Group's Institutional Programs include Introducing Broker, Affiliate Program, White Label, Prime of Primes & Franchise Partner, all exclusively tailored to suit your business needs.</p>
-                    <a href="auth.html" class="login-btn">Login <i class="fas fa-arrow-right"></i></a>
+                    <p>Ultra Options Theme Group's Institutional Programs include Introducing Broker, Affiliate Program, White Label, Prime of Primes & Franchise Partner, all exclusively tailored to suit your business needs.</p>
+                    <a href="auth.html" class="login-btn">Sign in <i class="fas fa-arrow-right"></i></a>
                 </div>
                 <div class="brokers-visual" style="display: none;">
                     <div class="crypto-mining-visual">
@@ -336,7 +325,7 @@
                     </div>
                 </div>
                 <div class="forex-visual" style="display: none;">
-                    <img src="assets/images/forex trading 2.jpeg" alt="Forex Trading" class="forex-image">
+                    <img src="assets/images/ultra-options-market.jpg" alt="Forex Trading" class="forex-image">
                     <div class="trading-platform-preview">
                         <div class="platform-screen">
                             <div class="platform-header">
@@ -360,12 +349,12 @@
 
     
 
-    <!-- Invest in Indices Section -->
+    <!-- Track <span class="highlight">Indices</span> Indices Section -->
     <section class="indices-trading">
         <div class="container">
             <div class="indices-content">
                 <div class="indices-text">
-                    <h2>Invest in <span class="highlight">Indices</span></h2>
+                    <h2>Track <span class="highlight">Indices</span> <span class="highlight">Indices</span></h2>
                     <p>Gain instant access and trade major stock exchange indices from across the globe, including NASDAQ, German DAX Index, US Wall Street 30 Index and more.</p>
                     
                     <div class="indices-features">
@@ -383,7 +372,7 @@
                         </div>
                     </div>
                     
-                    <a href="auth.html" class="trade-btn">Start Trading <i class="fas fa-arrow-right"></i></a>
+                    <a href="auth.html" class="trade-btn">Enter the Desk <i class="fas fa-arrow-right"></i></a>
                 </div>
                 
                 <div class="indices-visual">
@@ -421,8 +410,8 @@
     <section id="education" class="education-section">
         <div class="container">
             <div class="section-header">
-                <h2>Trading Education Center</h2>
-                <p>Master the markets with our comprehensive educational resources designed for traders of all levels</p>
+                <h2>The Market Lab</h2>
+                <p>Build a repeatable process with focused lessons, live context, and practical market notes</p>
             </div>
             <div class="education-content">
                 <div class="education-categories">
@@ -477,7 +466,7 @@
                         <ul>
                             <li>Weekly Live Trading Sessions</li>
                             <li>Expert Guest Webinars</li>
-                            <li>Q&A with Professional Traders</li>
+                            <li>Q&A with Market Practitioners</li>
                             <li>Market Update Sessions</li>
                         </ul>
 
@@ -487,48 +476,48 @@
         </div>
     </section>
 
-    <!-- About Section -->
+    <!-- The Desk Section -->
     <section id="about" class="about-section">
         <div class="container">
             <div class="about-content">
                 <div class="about-text">
                     <div class="section-header">
-                        <h2>About TitanTrades</h2>
+                        <h2>The Desk Ultra Options Theme</h2>
                         <p>Leading the future of online trading with cutting-edge technology and unparalleled service</p>
                     </div>
                     <div class="about-story">
-                        <h3>Our Story</h3>
-                        <p>Founded in 2018, TitanTrades emerged from a vision to democratize access to global financial markets. Our team of experienced traders, financial engineers, and technology experts came together with a mission to create the most advanced, user-friendly trading platform in the industry.</p>
+                        <h3>The origin</h3>
+                        <p>Founded in 2018, Ultra Options Theme emerged from a vision to democratize access to global financial markets. Our team of experienced traders, financial engineers, and technology experts came together with a mission to create a focused, usable market workspace.</p>
                         
-                        <p>Today, we serve over 180,000 active traders across 45 countries, processing more than $4.2 billion in daily trading volume. Our commitment to innovation, security, and customer success has made us one of the fastest-growing fintech companies in the trading space.</p>
+                        <p>Today, we serve over 180,000 active traders across 45 countries, processing more than $4.2 billion in daily trading volume. Our commitment to innovation, security, and customer success has made us a platform built around clarity and control.</p>
                     </div>
                     
                     <div class="about-mission">
-                        <h3>Our Mission</h3>
-                        <p>To empower traders worldwide with institutional-grade technology, comprehensive education, and exceptional support, enabling them to achieve their financial goals in global markets.</p>
+                        <h3>The mandate</h3>
+                        <p>To empower traders worldwide with institutional-grade technology, comprehensive education, and exceptional market access, enabling them to achieve their financial goals in global markets.</p>
                     </div>
                     
                     <div class="about-values">
-                        <h3>Our Values</h3>
+                        <h3>Operating principles</h3>
                         <div class="values-grid">
                             <div class="value-item">
                                 <i class="fas fa-shield-alt"></i>
-                                <h4>Security First</h4>
+                                <h4>Security by design</h4>
                                 <p>Your funds and data are protected by bank-level security measures</p>
                             </div>
                             <div class="value-item">
                                 <i class="fas fa-rocket"></i>
-                                <h4>Innovation</h4>
+                                <h4>Constant refinement</h4>
                                 <p>Continuously advancing our technology to stay ahead of market demands</p>
                             </div>
                             <div class="value-item">
                                 <i class="fas fa-handshake"></i>
-                                <h4>Transparency</h4>
+                                <h4>Clear pricing</h4>
                                 <p>Clear pricing, honest communication, and ethical business practices</p>
                             </div>
                             <div class="value-item">
                                 <i class="fas fa-users"></i>
-                                <h4>Customer Success</h4>
+                                <h4>Trader Progress</h4>
                                 <p>Your success is our success - we're committed to your trading journey</p>
                             </div>
                         </div>
@@ -555,148 +544,51 @@
             </div>
         </div>
     </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Get in Touch</h2>
-                <p>Our team of trading experts is here to help you succeed. Reach out anytime.</p>
-            </div>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <div class="contact-method">
-                        <div class="contact-icon">
-                            <i class="fas fa-phone"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h3>Phone Support</h3>
-                            <p>+1 (555) 123-TRADE</p>
-                            <p>Available 24/7</p>
-                        </div>
-                    </div>
-                    <div class="contact-method">
-                        <div class="contact-icon">
-                            <i class="fas fa-envelope"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h3>Email Support</h3>
-                            <p>support@titantrades.com</p>
-                            <p>Response within 2 hours</p>
-                        </div>
-                    </div>
-                    <div class="contact-method">
-                        <div class="contact-icon">
-                            <i class="fas fa-comments"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h3>Live Chat</h3>
-                            <p>Instant messaging support</p>
-                            <p>Available 24/7</p>
-                        </div>
-                    </div>
-                    <div class="contact-method">
-                        <div class="contact-icon">
-                            <i class="fas fa-map-marker-alt"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h3>Headquarters</h3>
-                            <p>123 Financial District</p>
-                            <p>New York, NY 10004</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="contact-form-section">
-                    <h3>Send us a Message</h3>
-                    <form class="contact-form-main" id="mainContactForm">
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="fullName">Full Name *</label>
-                                <input type="text" id="fullName" name="fullName" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="emailAddress">Email Address *</label>
-                                <input type="email" id="emailAddress" name="email" required>
-                            </div>
-                        </div>
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="phoneNumber">Phone Number</label>
-                                <input type="tel" id="phoneNumber" name="phone">
-                            </div>
-                            <div class="form-group">
-                                <label for="inquiryType">Inquiry Type *</label>
-                                <select id="inquiryType" name="inquiryType" required>
-                                    <option value="">Select inquiry type</option>
-                                    <option value="account">Account Opening</option>
-                                    <option value="platform">Platform Support</option>
-                                    <option value="trading">Trading Questions</option>
-                                    <option value="technical">Technical Issues</option>
-                                    <option value="partnership">Partnership Opportunities</option>
-                                    <option value="other">Other</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label for="messageContent">Message *</label>
-                            <textarea id="messageContent" name="message" rows="6" required placeholder="Please describe how we can help you..."></textarea>
-                        </div>
-                        <div class="form-group checkbox-group">
-                            <input type="checkbox" id="agreeContact" name="agreeContact" required>
-                            <label for="agreeContact">I agree to be contacted regarding my inquiry</label>
-                        </div>
-                        <button type="submit" class="btn-primary btn-full">Send Message</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Platform Features -->
+<!-- Platform Features -->
     <section id="platform" class="features">
         <div class="container">
-            <h2 class="section-title">Why Choose TitanTrades?</h2>
+            <h2 class="section-title">A sharper way to trade</h2>
             <div class="features-grid">
                 <div class="feature-card">
                     <div class="feature-icon">
                         <i class="fas fa-chart-line"></i>
                     </div>
-                    <h3>Advanced Charting</h3>
-                    <p>Professional-grade charts with 100+ technical indicators and drawing tools for comprehensive market analysis.</p>
+                    <h3>Signal-grade charting</h3>
+                    <p>Clear charts, focused indicators, and flexible drawing tools for a disciplined market read.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">
                         <i class="fas fa-bolt"></i>
                     </div>
-                    <h3>Lightning Fast Execution</h3>
+                    <h3>Fast, measured execution</h3>
                     <p>Ultra-low latency trading with institutional-grade infrastructure and direct market access.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">
                         <i class="fas fa-shield-alt"></i>
                     </div>
-                    <h3>Bank-Level Security</h3>
+                    <h3>Protected by design</h3>
                     <p>Your funds and data are protected with military-grade encryption and segregated accounts.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">
                         <i class="fas fa-mobile-alt"></i>
                     </div>
-                    <h3>Multi-Platform Access</h3>
+                    <h3>One workspace, every screen</h3>
                     <p>Trade anywhere with our web, desktop, and mobile applications with synchronized portfolios.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">
                         <i class="fas fa-headset"></i>
                     </div>
-                    <h3>24/7 Support</h3>
-                    <p>Get expert assistance around the clock from our dedicated team of trading professionals.</p>
+                    <h3>Always-on market coverage</h3>
+                    <p>Stay informed with always-on market coverage and a workspace designed for decisive moves.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">
                         <i class="fas fa-graduation-cap"></i>
                     </div>
-                    <h3>Educational Resources</h3>
+                    <h3>Actionable market learning</h3>
                     <p>Access comprehensive trading education, market analysis, and expert insights to improve your skills.</p>
                 </div>
             </div>
@@ -710,7 +602,7 @@
         <div class="container">
             <div class="section-header">
                 <p class="section-subtitle">BENEFIT FROM THE WORLD'S NO.1 ONLINE FINANCIAL DERIVATIVES BROKER</p>
-                <h2>Why Over 1 Million Clients Choose<br>TitanTrades Group</h2>
+                <h2>Why active traders choose<br>Ultra Options Theme</h2>
                 <p class="section-description">We have a long history of delivering exceptional and profitable trading experiences by providing unique trading accounts, instant execution, cutting-edge platforms, and the tightest pricing and liquidity.</p>
             </div>
             <div class="choose-us-features">
@@ -755,7 +647,7 @@
                     <h3>Receive up to <span class="highlight">$40,000</span></h3>
                     <p>in tradable and withdrawable bonuses</p>
                     <p class="terms">*Terms & Conditions Apply</p>
-                    <a href="auth.html" class="btn-primary">Start Trading Now</a>
+                    <a href="auth.html" class="btn-primary">Enter the Desk Now</a>
                 </div>
             </div>
         </div>
@@ -771,7 +663,7 @@
                 <div class="security-text">
                     <p class="section-subtitle">$1 MILLION EXCESS LOSS INSURANCE PER ACCOUNT</p>
                     <h2>Security of Funds</h2>
-                    <p>Our partners have grown along with TitanTrades Group in the past two decades, and our latest entity, MEX Atlantic, is taking our success a step further by offering unparalleled security to our traders. MEX Atlantic has taken out an insurance policy with Lloyd's of London, the world's leading insurance market, that protects clients' funds for up to USD$1 million per account.</p>
+                    <p>Our partners have grown along with Ultra Options Theme Group in the past two decades, and our latest entity, MEX Atlantic, is taking our success a step further by offering unparalleled security to our traders. MEX Atlantic has taken out an insurance policy with Lloyd's of London, the world's leading insurance market, that protects clients' funds for up to USD$1 million per account.</p>
 
                 </div>
             </div>
@@ -787,12 +679,12 @@
                 <div class="news-section">
                     <p class="section-subtitle">WHAT'S NEW</p>
                     <h3>Company News</h3>
-                    <p>Explore TitanTrades Group's milestones since its foundation in 2009 and learn how we've become one of the leaders in the online financial derivatives business</p>
+                    <p>Explore Ultra Options Theme Group's milestones since its foundation in 2009 and learn how we've become one of the leaders in the online financial derivatives business</p>
                 </div>
                 <div class="achievements-section">
                     <p class="section-subtitle">ACHIEVEMENTS</p>
                     <h3>65+ FX Industry Awards</h3>
-                    <p>Our partners have grown along with TitanTrades Group in the past two decades, and our latest entity, Citi Atlantic, is taking our success a step further by offering unparalleled security to our traders</p>
+                    <p>Our partners have grown along with Ultra Options Theme Group in the past two decades, and our latest entity, Citi Atlantic, is taking our success a step further by offering unparalleled security to our traders</p>
                 </div>
             </div>
         </div>
@@ -830,32 +722,26 @@
     }
     </style>
 
-    <!-- Choose Where To Go Next Section -->
+    <!-- Keep exploring the desk Section -->
     <section class="choose-next">
         <div class="container">
             <div class="next-header">
-                <h2>Choose Where To Go Next</h2>
+                <h2>Keep exploring the desk</h2>
             </div>
             <div class="next-options">
                 <a href="#platform" class="next-card" style="text-decoration: none; color: inherit;">
                     <div class="card-icon">
-                        <img src="assets/images/speak.png" alt="Why TitanTrades" class="card-image">
+                        <img src="assets/images/speak.png" alt="The Ultra approach" class="card-image">
                     </div>
-                    <h3>Why TitanTrades</h3>
+                    <h3>The Ultra approach</h3>
                 </a>
                 <a href="funding.html" class="next-card" style="text-decoration: none; color: inherit;">
                     <div class="card-icon">
-                        <img src="assets/images/aF.png" alt="Account Funding" class="card-image">
+                        <img src="assets/images/aF.png" alt="Fund your account" class="card-image">
                     </div>
-                    <h3>Account Funding</h3>
+                    <h3>Fund your account</h3>
                 </a>
-                <a href="#contact" class="next-card" style="text-decoration: none; color: inherit;">
-                    <div class="card-icon">
-                        <img src="assets/images/sup.png" alt="Support" class="card-image">
-                    </div>
-                    <h3>Support</h3>
-                </a>
-            </div>
+</div>
         </div>
     </section>
 
@@ -866,11 +752,11 @@
                 <div class="footer-section">
                     <div class="footer-logo">
                         <a href="index.html">
-                            <img src="assets/images/titantradeslogo.jpg" alt="TitanTrades" class="logo">
-                            <span>TitanTrades</span>
+                            <img src="assets/images/ultra-options-themelogo.jpg" alt="Ultra Options Theme" class="logo">
+                            <span>Ultra Options Theme</span>
                         </a>
                     </div>
-                    <p>The world's most advanced trading platform for professional traders and institutions.</p>
+                    <p>A focused market workspace for serious traders and teams.</p>
                     <div class="social-links">
                         <a href="https://twitter.com/centraltradeHub"><i class="fab fa-twitter"></i></a>
                         <a href="https://linkedin.com/company/centraltradeHub"><i class="fab fa-linkedin"></i></a>
@@ -887,7 +773,7 @@
                     </ul>
                 </div>
                 <div class="footer-section">
-                    <h4>Markets</h4>
+                    <h4>Market Feed</h4>
                     <ul>
                         <li><a href="auth.html">Forex</a></li>
                         <li><a href="auth.html">Stocks</a></li>
@@ -896,18 +782,18 @@
                     </ul>
                 </div>
                 <div class="footer-section">
-                    <h4>Support</h4>
+                    <h4>Market Resources</h4>
                     <ul>
-                        <li><a href="#contact">Contact Us</a></li>
+
                         <li><a href="https://www.investopedia.com/trading/" target="_blank">Trading Education</a></li>
                         <li><a href="https://www.sec.gov/investor" target="_blank">Investor Resources</a></li>
                         <li><a href="https://www.cftc.gov/" target="_blank">Regulatory Information</a></li>
-                        <li><a href="https://support.tradingview.com/" target="_blank">Platform Help</a></li>
+                        <li><a href="https://www.tradingview.com/education/" target="_blank">Charting References</a></li>
                     </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2024 TitanTrades. All rights reserved.</p>
+                <p>&copy; 2024 Ultra Options Theme. All rights reserved.</p>
                 <div class="footer-links">
                     <a href="privacy-policy.html">Privacy Policy</a>
                     <a href="terms-of-service.html">Terms of Service</a>
@@ -1023,11 +909,11 @@
     }
     </script>
 
-    <!-- Login Modal -->
+    <!-- Sign in Modal -->
     <div id="loginModal" class="modal">
     <div class="modal-content">
         <div class="modal-header">
-            <h2>Login to Your Account</h2>
+            <h2>Sign in to Your Account</h2>
             <button class="modal-close" onclick="closeModal('loginModal')">&times;</button>
         </div>
         <div class="modal-body">
@@ -1044,7 +930,7 @@
                     <input type="checkbox" id="rememberMe" name="remember">
                     <label for="rememberMe">Remember me</label>
                 </div>
-                <button type="submit" class="btn-primary btn-full">Login</button>
+                <button type="submit" class="btn-primary btn-full">Sign in</button>
                 <div class="form-links">
                     <a href="forgot-password.html" onclick="openModal('forgotPasswordModal'); closeModal('loginModal');">Forgot Password?</a>
                     <a href="#" onclick="openModal('registerModal'); closeModal('loginModal');">Create Account</a>
@@ -1095,51 +981,12 @@
                 </div>
                 <button type="submit" class="btn-primary btn-full">Create Account</button>
                 <div class="form-links">
-                    <a href="#" onclick="openModal('loginModal'); closeModal('registerModal');">Already have an account? Login</a>
+                    <a href="#" onclick="openModal('loginModal'); closeModal('registerModal');">Already have an account? Sign in</a>
                 </div>
             </form>
         </div>
     </div>
 </div>
-
-    <!-- Contact Modal -->
-    <div id="contactModal" class="modal">
-    <div class="modal-content">
-        <div class="modal-header">
-            <h2>Contact Our Trading Experts</h2>
-            <button class="modal-close" onclick="closeModal('contactModal')">&times;</button>
-        </div>
-        <div class="modal-body">
-            <form id="contactForm2" class="contact-form">
-    <div class="form-group">
-        <label for="contactName2">Full Name</label>
-        <input type="text" id="contactName2" name="name" required>
-    </div>
-    <div class="form-group">
-        <label for="contactEmail2">Email Address</label>
-        <input type="email" id="contactEmail2" name="email" required>
-    </div>
-    <div class="form-group">
-        <label for="contactSubject2">Subject</label>
-        <select id="contactSubject2" name="subject" required>
-            <option value="">Select a topic</option>
-            <option value="account">Account Opening</option>
-            <option value="platform">Platform Support</option>
-            <option value="trading">Trading Questions</option>
-            <option value="technical">Technical Issues</option>
-            <option value="other">Other</option>
-        </select>
-    </div>
-    <div class="form-group">
-        <label for="contactMessage2">Message</label>
-        <textarea id="contactMessage2" name="message" rows="5" required></textarea>
-    </div>
-    <button type="submit" class="btn-primary btn-full">Send Message</button>
-</form>
-        </div>
-    </div>
-</div>
-
 <!-- Forgot Password Modal -->
 <div id="forgotPasswordModal" class="modal">
     <div class="modal-content">
@@ -1162,12 +1009,11 @@
             </button>
         </form>
         <div class="modal-footer">
-            <p>Remember your password? <a href="#" onclick="closeModal('forgotPasswordModal'); openModal('loginModal');">Back to Login</a></p>
+            <p>Remember your password? <a href="#" onclick="closeModal('forgotPasswordModal'); openModal('loginModal');">Back to Sign in</a></p>
         </div>
     </div>
 </div>
 
-<!-- <script src="js/ai-support-chat.js"></script> -->
     <script>
       (function () {
         var overlay = document.getElementById('pageLoadingOverlay');
@@ -1185,11 +1031,11 @@
     <script>
       (function () {
         var messages = [
-          'Lightning‑fast execution with ultra‑low spreads',
-          'Trade forex, crypto, indices on one secure platform',
-          'Advanced risk tools and real‑time market insights',
-          'Segregated accounts and robust fund security',
-          '24/7 support and institutional‑grade technology'
+          'Crisp signals with measured execution',
+          'Forex, digital assets, and indices in one desk',
+          'Clear risk tools and live market context',
+          'Structured controls and protected account flows',
+          'Always-on market coverage and precise technology'
         ];
         var el = null;
         var i = 0;
@@ -1324,21 +1170,5 @@
     </script>
     <!-- Bootstrap JavaScript -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script type="text/javascript">
-    var _smartsupp = _smartsupp || {};
-    _smartsupp.key = 'ea6833cb9795452323affd97ec4cf9bf1b16656f';
-    window.smartsupp || (function (d) {
-        var s, c, o = smartsupp = function () { o._.push(arguments); };
-        o._ = [];
-        s = d.getElementsByTagName('script')[0];
-        c = d.createElement('script');
-        c.type = 'text/javascript';
-        c.charset = 'utf-8';
-        c.async = true;
-        c.src = 'https://www.smartsuppchat.com/loader.js?';
-        s.parentNode.insertBefore(c, s);
-    })(document);
-    </script>
-    <noscript>Powered by <a href="https://www.smartsupp.com" target="_blank" rel="noopener noreferrer">Smartsupp</a></noscript>
 </body>
 </html>

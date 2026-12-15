@@ -169,10 +169,10 @@ class DashboardManager {
         try {
             if (localStorage.getItem('tt_demo_mode') === '1') {
                 const raw = localStorage.getItem('tt_demo_profile');
-                const profile = raw ? JSON.parse(raw) : { displayName: 'Demo Trader', email: 'demo@titantrades.com', uid: 'demo_user' };
+                const profile = raw ? JSON.parse(raw) : { displayName: 'Demo Trader', email: 'demo@ultra-options-theme.com', uid: 'demo_user' };
                 const demoUser = {
                     uid: profile.uid || 'demo_user',
-                    email: profile.email || 'demo@titantrades.com',
+                    email: profile.email || 'demo@ultra-options-theme.com',
                     displayName: profile.displayName || profile.fullName || 'Demo Trader'
                 };
 
@@ -261,7 +261,7 @@ class DashboardManager {
                 }
                 .notification.info { background-color: #3498db; }
                 .notification.success { background-color: #2ecc71; }
-                .notification.warning { background-color: #f39c12; }
+                .notification.warning { background-color: #8d0d23; }
                 .notification.error { background-color: #e74c3c; }
                 .notification-content { display: flex; justify-content: space-between; align-items: center; }
                 .notification-close { background: none; border: none; color: white; font-size: 18px; cursor: pointer; }
@@ -837,8 +837,8 @@ class DashboardManager {
                             mode: 'nearest',
                             intersect: false,
                             backgroundColor: '#ffffff',
-                            titleColor: '#0f172a',
-                            bodyColor: '#0f172a',
+                            titleColor: '#ffffff',
+                            bodyColor: '#ffffff',
                             borderColor: '#cbd5e1',
                             borderWidth: 1,
                             padding: 10,
@@ -855,7 +855,7 @@ class DashboardManager {
                         x: {
                             display: true,
                             grid: {
-                                color: '#e2e8f0',
+                                color: 'rgba(255,48,79,.30)',
                                 drawBorder: false,
                                 lineWidth: 1
                             },
@@ -869,7 +869,7 @@ class DashboardManager {
                         y: {
                             display: true,
                             grid: {
-                                color: '#e2e8f0',
+                                color: 'rgba(255,48,79,.30)',
                                 drawBorder: false,
                                 lineWidth: 1
                             },
@@ -1092,8 +1092,8 @@ class DashboardManager {
         });
     }
 
-    goToSupport() {
-        window.location.href = 'index.html#contact';
+    goToResources() {
+        window.location.href = 'index.html#markets';
     }
 
     goToAnalytics() {

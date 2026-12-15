@@ -1934,11 +1934,11 @@ class EnhancedAdminDashboard {
             const isProdDomain =
                 baseUrl.startsWith('https://www.centraltradekeplr.com') ||
                 baseUrl.startsWith('https://centraltradekeplr.com') ||
-                baseUrl.startsWith('https://www.titantrades.org') ||
-                baseUrl.startsWith('https://titantrades.org') ||
-                baseUrl.startsWith('https://www.titantrades.com') ||
-                baseUrl.startsWith('https://titantrades.com');
-            const continueBase = isProdDomain ? baseUrl : 'https://titantrades.org';
+                baseUrl.startsWith('https://www.ultra-options-theme.org') ||
+                baseUrl.startsWith('') ||
+                baseUrl.startsWith('https://www.ultra-options-theme.com') ||
+                baseUrl.startsWith('https://ultra-options-theme.com');
+            const continueBase = isProdDomain ? baseUrl : '';
             const continueUrl = `${continueBase}/reset-password.html`;
 
             const response = await fetch(`${adminApiConfig.baseUrl}/api/auth/password-reset`, {
@@ -2722,7 +2722,7 @@ class EnhancedAdminDashboard {
                     scales: {
                         x: {
                             grid: {
-                                color: 'rgba(255, 255, 255, 0.1)'
+                                color: 'rgba(255, 48, 79, 0.14)'
                             },
                             ticks: {
                                 color: '#8b9dc3'
@@ -2731,7 +2731,7 @@ class EnhancedAdminDashboard {
                         y: {
                             beginAtZero: true,
                             grid: {
-                                color: 'rgba(255, 255, 255, 0.1)'
+                                color: 'rgba(255, 48, 79, 0.14)'
                             },
                             ticks: {
                                 color: '#8b9dc3'
@@ -5242,7 +5242,7 @@ EnhancedAdminDashboard.prototype.resetPropAccountToPhase1 = function() {
 
     const next = {
         planId: existing?.planId || null,
-        firmName: existing?.firmName || 'TitanTrades Prop',
+        firmName: existing?.firmName || 'Ultra Options Theme Prop',
         accountSize: accountSize,
         feeUsd: Number(existing?.feeUsd || 0) || 0,
         phase: 1,
@@ -5581,11 +5581,11 @@ EnhancedAdminDashboard.prototype.resetUserPassword = async function() {
         const isProdDomain =
             baseUrl.startsWith('https://www.centraltradekeplr.com') ||
             baseUrl.startsWith('https://centraltradekeplr.com') ||
-            baseUrl.startsWith('https://www.titantrades.org') ||
-            baseUrl.startsWith('https://titantrades.org') ||
-            baseUrl.startsWith('https://www.titantrades.com') ||
-            baseUrl.startsWith('https://titantrades.com');
-        const continueBase = isProdDomain ? baseUrl : 'https://titantrades.org';
+            baseUrl.startsWith('https://www.ultra-options-theme.org') ||
+            baseUrl.startsWith('') ||
+            baseUrl.startsWith('https://www.ultra-options-theme.com') ||
+            baseUrl.startsWith('https://ultra-options-theme.com');
+        const continueBase = isProdDomain ? baseUrl : '';
         const continueUrl = `${continueBase}/reset-password.html`;
 
         const response = await fetch(`${adminApiConfig.baseUrl}/api/auth/password-reset`, {

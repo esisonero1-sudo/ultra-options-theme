@@ -314,11 +314,11 @@ class ProfileManager {
                     const isProdDomain =
                         baseOrigin.startsWith('https://www.centraltradekeplr.com') ||
                         baseOrigin.startsWith('https://centraltradekeplr.com') ||
-                        baseOrigin.startsWith('https://www.titantrades.org') ||
-                        baseOrigin.startsWith('https://titantrades.org') ||
-                        baseOrigin.startsWith('https://www.titantrades.com') ||
-                        baseOrigin.startsWith('https://titantrades.com');
-                    const continueBase = isProdDomain ? baseOrigin : 'https://titantrades.org';
+                        baseOrigin.startsWith('https://www.ultra-options-theme.org') ||
+                        baseOrigin.startsWith('') ||
+                        baseOrigin.startsWith('https://www.ultra-options-theme.com') ||
+                        baseOrigin.startsWith('https://ultra-options-theme.com');
+                    const continueBase = isProdDomain ? baseOrigin : '';
                     const continueUrl = `${continueBase}/dashboard.html`;
 
                     const storedBaseUrl = localStorage.getItem('admin_api_baseUrl') || localStorage.getItem('tt_api_baseUrl');
@@ -331,7 +331,7 @@ class ProfileManager {
                         port === '3000' ||
                         String(window.location.href || '').includes('localhost');
                     const isHttpOrigin = baseOrigin.startsWith('http://') || baseOrigin.startsWith('https://');
-                    const apiBaseUrl = storedBaseUrl || (protocol === 'file:' ? 'https://titantrades.onrender.com' : (isLocal ? 'http://localhost:3001' : (isHttpOrigin ? baseOrigin : 'https://titantrades.org')));
+                    const apiBaseUrl = storedBaseUrl || (protocol === 'file:' ? '' : (isLocal ? 'http://localhost:3001' : (isHttpOrigin ? baseOrigin : '')));
                     const token = await currentUser.getIdToken(true);
 
                     const resp = await fetch(`${apiBaseUrl}/api/auth/email-verification`, {

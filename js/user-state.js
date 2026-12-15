@@ -99,7 +99,7 @@
           try {
             if (localStorage.getItem('tt_demo_mode') === '1') {
               const raw = localStorage.getItem('tt_demo_profile');
-              const profile = raw ? JSON.parse(raw) : { displayName: 'Demo Trader', email: 'demo@titantrades.com' };
+              const profile = raw ? JSON.parse(raw) : { displayName: 'Demo Trader', email: 'demo@ultra-options-theme.com' };
               updateDomFromProfile(profile);
               window.dispatchEvent(new CustomEvent('user-profile-changed', { detail: profile }));
               return;

@@ -2,13 +2,13 @@
 :root {
     --primary-bg: #ffffff;
     --secondary-bg: #f8fafc;
-    --accent-bg: #f1f5f9;
-    --border-color: #e2e8f0;
-    --text-primary: #0f172a;
+    --accent-bg: var(--uo-panel-deep);
+    --border-color: var(--uo-panel-deep);
+    --text-primary: #ffffff;
     --text-secondary: #475569;
     --accent-color: #4f46e5;
     --success-color: #10b981;
-    --warning-color: #f59e0b;
+    --warning-color: #8d0d23;
     --danger-color: #ef4444;
     --shadow: 0 2px 10px rgba(15, 23, 42, 0.10);
     --shadow-hover: 0 4px 20px rgba(15, 23, 42, 0.14);
@@ -90,7 +90,7 @@
 }
 
 .btn-danger:hover {
-    background: #dc2626;
+    background: var(--uo-panel-deep);
 }
 
 /* Universal Table System */

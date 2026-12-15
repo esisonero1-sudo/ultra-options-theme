@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TitanTrades - Unified Admin Panel</title>
+    <title>Ultra Options Theme - Unified Control Room</title>
     <link rel="stylesheet" href="css/admin.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -40,13 +40,16 @@
     </style>
     <link rel="stylesheet" href="css/titan-upgrade.css">
     <link rel="stylesheet" href="css/secondary-pages-upgrade.css">
+    <link rel="stylesheet" href="css/ultra-brand.css">
+    <link rel="stylesheet" href="css/ultra-liquid.css">
+    <script src="js/runtime-config.js"></script>
 </head>
 <body class="admin-body">
     <!-- Loading Screen -->
     <div id="loadingScreen" class="loading-screen">
         <div class="loading-content">
             <div class="loading-spinner"></div>
-            <h3>Loading Admin Panel...</h3>
+            <h3>Loading Control Room...</h3>
             <p>Initializing secure connection...</p>
         </div>
     </div>
@@ -60,7 +63,7 @@
                         <i class="fas fa-bars"></i>
                     </button>
                     <i class="fas fa-shield-alt me-2 text-primary"></i>
-                    <span class="fw-bold">TitanTrades Admin</span>
+                    <span class="fw-bold">Ultra Options Theme Admin</span>
                 </div>
                 
                 <div class="navbar-nav ms-auto d-flex flex-row align-items-center">
@@ -109,11 +112,11 @@
         <div class="sidebar-content">
             <nav class="sidebar-nav">
                 <ul class="nav flex-column">
-                    <!-- Dashboard -->
+                    <!-- Trading Desk -->
                     <li class="nav-item">
                         <a class="nav-link active" href="#dashboard" data-section="dashboard">
                             <i class="fas fa-tachometer-alt"></i>
-                            <span>Dashboard</span>
+                            <span>Trading Desk</span>
                         </a>
                     </li>
                     
@@ -258,19 +261,19 @@
 
     <!-- Main Content -->
     <main class="admin-main" id="adminMain">
-        <!-- Dashboard Section -->
+        <!-- Trading Desk Section -->
         <section id="dashboard" class="admin-section active">
             <div class="section-header mb-4">
                 <div class="d-flex justify-content-between align-items-center">
                     <div>
-                        <h1 class="h3 mb-1"><i class="fas fa-tachometer-alt me-2"></i>Dashboard Overview</h1>
+                        <h1 class="h3 mb-1"><i class="fas fa-tachometer-alt me-2"></i>Trading Desk Overview</h1>
                         <p class="text-muted mb-0">Real-time system monitoring and key metrics</p>
                     </div>
                     <div class="d-flex gap-2">
-                        <button class="btn btn-outline-primary" onclick="refreshDashboard()">
+                        <button class="btn btn-outline-primary" onclick="refreshTrading Desk()">
                             <i class="fas fa-sync-alt me-1"></i>Refresh
                         </button>
-                        <button class="btn btn-primary" onclick="exportDashboardData()">
+                        <button class="btn btn-primary" onclick="exportTrading DeskData()">
                             <i class="fas fa-download me-1"></i>Export Data
                         </button>
                     </div>
@@ -629,10 +632,10 @@
                                             <input type="text" class="form-control" id="balanceAdjustReason" placeholder="Reason for adjustment">
                                         </div>
                                         <div class="btn-group w-100">
-                                            <button class="btn btn-success" onclick="adminDashboard.adjustUserBalance('add')">
+                                            <button class="btn btn-success" onclick="adminTrading Desk.adjustUserBalance('add')">
                                                 <i class="fas fa-plus me-1"></i>Add Funds
                                             </button>
-                                            <button class="btn btn-danger" onclick="adminDashboard.adjustUserBalance('subtract')">
+                                            <button class="btn btn-danger" onclick="adminTrading Desk.adjustUserBalance('subtract')">
                                                 <i class="fas fa-minus me-1"></i>Subtract Funds
                                             </button>
                                         </div>
@@ -648,7 +651,7 @@
                                         <div class="input-group mb-2">
                                             <input type="text" class="form-control" id="profitDescription" placeholder="Profit description">
                                         </div>
-                                        <button class="btn btn-info w-100" onclick="adminDashboard.addUserProfit()">
+                                        <button class="btn btn-info w-100" onclick="adminTrading Desk.addUserProfit()">
                                             <i class="fas fa-chart-line me-1"></i>Add Received Profit
                                         </button>
                                     </div>
@@ -663,7 +666,7 @@
                                         <div class="input-group mb-2">
                                             <input type="text" class="form-control" id="depositDescription" placeholder="Deposit Description (e.g., Bank Transfer, Credit Card)">
                                         </div>
-                                        <button class="btn btn-primary w-100" onclick="adminDashboard.addUserDeposit()">
+                                        <button class="btn btn-primary w-100" onclick="adminTrading Desk.addUserDeposit()">
                                             <i class="fas fa-money-bill-wave me-1"></i>Add Deposit
                                         </button>
                                     </div>
@@ -678,7 +681,7 @@
                                         <div class="input-group mb-2">
                                             <input type="text" class="form-control" id="exactBalanceReason" placeholder="Reason for setting exact balance">
                                         </div>
-                                        <button class="btn btn-warning w-100" onclick="adminDashboard.setExactBalance()">
+                                        <button class="btn btn-warning w-100" onclick="adminTrading Desk.setExactBalance()">
                                             <i class="fas fa-equals me-1"></i>Set Exact Balance
                                         </button>
                                     </div>
@@ -736,10 +739,10 @@
                 <div class="card-header d-flex justify-content-between align-items-center">
                     <h5 class="mb-0"><i class="fas fa-users me-2"></i>All Users</h5>
                     <div>
-                        <button class="btn btn-success btn-sm me-2" onclick="adminDashboard.openAddUserModal()">
+                        <button class="btn btn-success btn-sm me-2" onclick="adminTrading Desk.openAddUserModal()">
                             <i class="fas fa-plus me-1"></i>Add User
                         </button>
-                        <button class="btn btn-primary btn-sm" onclick="adminDashboard.loadUsers()">
+                        <button class="btn btn-primary btn-sm" onclick="adminTrading Desk.loadUsers()">
                             <i class="fas fa-refresh me-1"></i>Refresh
                         </button>
                     </div>
@@ -748,10 +751,10 @@
                     <!-- Search and Filter Controls -->
                     <div class="row mb-3">
                         <div class="col-md-4">
-                            <input type="text" class="form-control bg-secondary text-white" id="userSearchInput" placeholder="Search users..." onkeyup="adminDashboard.handleUserSearch(event)">
+                            <input type="text" class="form-control bg-secondary text-white" id="userSearchInput" placeholder="Search users..." onkeyup="adminTrading Desk.handleUserSearch(event)">
                         </div>
                         <div class="col-md-2">
-                            <select class="form-select bg-secondary text-white" id="userStatusFilter" onchange="adminDashboard.filterUsers()">
+                            <select class="form-select bg-secondary text-white" id="userStatusFilter" onchange="adminTrading Desk.filterUsers()">
                                 <option value="">All Status</option>
                                 <option value="active">Active</option>
                                 <option value="inactive">Inactive</option>
@@ -759,7 +762,7 @@
                             </select>
                         </div>
                         <div class="col-md-2">
-                            <select class="form-select bg-secondary text-white" id="userRoleFilter" onchange="adminDashboard.filterUsers()">
+                            <select class="form-select bg-secondary text-white" id="userRoleFilter" onchange="adminTrading Desk.filterUsers()">
                                 <option value="">All Roles</option>
                                 <option value="user">User</option>
                                 <option value="admin">Admin</option>
@@ -897,15 +900,15 @@
                 </div>
             </div>
             
-            <!-- Recent Transactions -->
+            <!-- Recent Activity -->
             <div class="card bg-dark">
                 <div class="card-header d-flex justify-content-between align-items-center">
                     <h5 class="mb-0"><i class="fas fa-history me-2"></i>Transaction History Management</h5>
                     <div>
-                        <button class="btn btn-success btn-sm me-2" onclick="adminDashboard.openAddTransactionModal()">
+                        <button class="btn btn-success btn-sm me-2" onclick="adminTrading Desk.openAddTransactionModal()">
                             <i class="fas fa-plus me-1"></i>Add Transaction
                         </button>
-                        <button class="btn btn-primary btn-sm" onclick="adminDashboard.loadTransactions()">
+                        <button class="btn btn-primary btn-sm" onclick="adminTrading Desk.loadTransactions()">
                             <i class="fas fa-refresh me-1"></i>Refresh
                         </button>
                     </div>
@@ -946,7 +949,7 @@
                             </div>
                         </div>
                         <div class="col-md-2">
-                            <button class="btn btn-outline-primary w-100" onclick="adminDashboard.filterTransactions()">
+                            <button class="btn btn-outline-primary w-100" onclick="adminTrading Desk.filterTransactions()">
                                 <i class="fas fa-filter me-1"></i>Filter
                             </button>
                         </div>
@@ -1307,12 +1310,12 @@
             <!-- Active Trades Table -->
             <div class="card bg-dark">
                 <div class="card-header d-flex justify-content-between align-items-center">
-                    <h5 class="mb-0"><i class="fas fa-list me-2"></i>Trading History Management</h5>
+                    <h5 class="mb-0"><i class="fas fa-list me-2"></i>Execution History Management</h5>
                     <div>
-                        <button class="btn btn-success btn-sm me-2" onclick="adminDashboard.openAddTradeModal()">
+                        <button class="btn btn-success btn-sm me-2" onclick="adminTrading Desk.openAddTradeModal()">
                             <i class="fas fa-plus me-1"></i>Add Trade
                         </button>
-                        <button class="btn btn-primary btn-sm" onclick="adminDashboard.loadTrades()">
+                        <button class="btn btn-primary btn-sm" onclick="adminTrading Desk.loadTrades()">
                             <i class="fas fa-refresh me-1"></i>Refresh
                         </button>
                     </div>
@@ -1343,7 +1346,7 @@
                             <input type="date" class="form-control bg-secondary text-white" id="tradeDateFilter">
                         </div>
                         <div class="col-md-2">
-                            <button class="btn btn-outline-primary w-100" onclick="adminDashboard.filterTrades()">
+                            <button class="btn btn-outline-primary w-100" onclick="adminTrading Desk.filterTrades()">
                                 <i class="fas fa-filter me-1"></i>Filter
                             </button>
                         </div>
@@ -1487,7 +1490,7 @@
                                 <div class="card-body">
                                     <div class="input-group mb-3">
                                         <input type="email" class="form-control" id="passwordUserSearch" placeholder="Enter user email">
-                                        <button class="btn btn-primary" onclick="adminDashboard.searchUserForPassword()">
+                                        <button class="btn btn-primary" onclick="adminTrading Desk.searchUserForPassword()">
                                             <i class="fas fa-search"></i> Search
                                         </button>
                                     </div>
@@ -1509,7 +1512,7 @@
                                 </div>
                                 <div class="card-body">
                                     <div id="passwordActions" class="d-none">
-                                        <button class="btn btn-warning mb-2 w-100" onclick="adminDashboard.resetUserPassword()">
+                                        <button class="btn btn-warning mb-2 w-100" onclick="adminTrading Desk.resetUserPassword()">
                                             <i class="fas fa-redo me-2"></i>Send Password Reset Email
                                         </button>
                                         <div class="input-group mb-2">
@@ -1519,12 +1522,12 @@
                                             </button>
                                         </div>
                                         <div id="resetStatus" class="small text-muted mt-1"></div>
-                                        <button class="btn btn-info mb-2 w-100" onclick="adminDashboard.generateTempPassword()">
+                                        <button class="btn btn-info mb-2 w-100" onclick="adminTrading Desk.generateTempPassword()">
                                             <i class="fas fa-random me-2"></i>Generate Temporary Password
                                         </button>
                                         <div class="input-group mb-2">
                                             <input type="password" class="form-control" id="newPassword" placeholder="New password">
-                                            <button class="btn btn-success" onclick="adminDashboard.setUserPassword()">
+                                            <button class="btn btn-success" onclick="adminTrading Desk.setUserPassword()">
                                                 <i class="fas fa-save"></i> Set
                                             </button>
                                         </div>
@@ -1551,7 +1554,7 @@
                                 <div class="card-body">
                                     <div class="input-group mb-3">
                                         <input type="email" class="form-control" id="accountUserSearch" placeholder="Enter user email">
-                                        <button class="btn btn-primary" onclick="adminDashboard.searchUserForAccount()">
+                                        <button class="btn btn-primary" onclick="adminTrading Desk.searchUserForAccount()">
                                             <i class="fas fa-search"></i> Search
                                         </button>
                                     </div>
@@ -1576,22 +1579,22 @@
                                     <div id="accountActions" class="d-none">
                                         <div class="row g-2">
                                             <div class="col-6">
-                                                <button class="btn btn-success w-100" onclick="adminDashboard.activateUser()">
+                                                <button class="btn btn-success w-100" onclick="adminTrading Desk.activateUser()">
                                                     <i class="fas fa-user-check"></i> Activate
                                                 </button>
                                             </div>
                                             <div class="col-6">
-                                                <button class="btn btn-warning w-100" onclick="adminDashboard.suspendUser()">
+                                                <button class="btn btn-warning w-100" onclick="adminTrading Desk.suspendUser()">
                                                     <i class="fas fa-user-clock"></i> Suspend
                                                 </button>
                                             </div>
                                             <div class="col-6">
-                                                <button class="btn btn-danger w-100" onclick="adminDashboard.blockUser()">
+                                                <button class="btn btn-danger w-100" onclick="adminTrading Desk.blockUser()">
                                                     <i class="fas fa-user-slash"></i> Block
                                                 </button>
                                             </div>
                                             <div class="col-6">
-                                                <button class="btn btn-secondary w-100" onclick="adminDashboard.restrictUser()">
+                                                <button class="btn btn-secondary w-100" onclick="adminTrading Desk.restrictUser()">
                                                     <i class="fas fa-user-lock"></i> Restrict
                                                 </button>
                                             </div>
@@ -1622,7 +1625,7 @@
                                 <div class="card-body">
                                     <div class="input-group mb-3">
                                         <input type="email" class="form-control" id="entitlementsUserSearch" placeholder="Enter user email">
-                                        <button class="btn btn-primary" onclick="adminDashboard.searchUserForEntitlements()">
+                                        <button class="btn btn-primary" onclick="adminTrading Desk.searchUserForEntitlements()">
                                             <i class="fas fa-search"></i> Search
                                         </button>
                                     </div>
@@ -1644,10 +1647,10 @@
                                 </div>
                                 <div class="card-body">
                                     <div id="entitlementsActions" class="d-none">
-                                        <button class="btn btn-outline-info w-100 mb-2" onclick="adminDashboard.reloadEntitlementsJson()">
+                                        <button class="btn btn-outline-info w-100 mb-2" onclick="adminTrading Desk.reloadEntitlementsJson()">
                                             <i class="fas fa-sync-alt me-2"></i>Reload Current Values
                                         </button>
-                                        <button class="btn btn-success w-100 mb-2" onclick="adminDashboard.saveEntitlementsFromJson()">
+                                        <button class="btn btn-success w-100 mb-2" onclick="adminTrading Desk.saveEntitlementsFromJson()">
                                             <i class="fas fa-save me-2"></i>Save Bots & Prop Account
                                         </button>
                                         <div id="entitlementsSaveStatus" class="small text-muted"></div>
@@ -1702,8 +1705,8 @@
                                         </div>
                                         <div class="card-body">
                                             <div class="d-grid gap-2">
-                                                <button class="btn btn-outline-warning" onclick="adminDashboard.deactivateAllBotsInEditor()"><i class="fas fa-pause me-2"></i>Deactivate All Bots</button>
-                                                <button class="btn btn-outline-success" onclick="adminDashboard.activateAllBotsInEditor()"><i class="fas fa-play me-2"></i>Activate All Bots</button>
+                                                <button class="btn btn-outline-warning" onclick="adminTrading Desk.deactivateAllBotsInEditor()"><i class="fas fa-pause me-2"></i>Deactivate All Bots</button>
+                                                <button class="btn btn-outline-success" onclick="adminTrading Desk.activateAllBotsInEditor()"><i class="fas fa-play me-2"></i>Activate All Bots</button>
                                             </div>
                                             <hr class="border-secondary">
                                             <div class="input-group mb-2">
@@ -1751,8 +1754,8 @@
                                                 <input type="text" class="form-control" id="adminBotSymbols" placeholder="EUR/USD, GBP/USD, BTC/USD">
                                             </div>
                                             <div class="d-grid gap-2">
-                                                <button class="btn btn-primary" onclick="adminDashboard.upsertBotFromForm()"><i class="fas fa-plus-circle me-2"></i>Add/Update Bot</button>
-                                                <button class="btn btn-outline-danger" onclick="adminDashboard.removeBotFromEditor()"><i class="fas fa-trash me-2"></i>Remove Bot</button>
+                                                <button class="btn btn-primary" onclick="adminTrading Desk.upsertBotFromForm()"><i class="fas fa-plus-circle me-2"></i>Add/Update Bot</button>
+                                                <button class="btn btn-outline-danger" onclick="adminTrading Desk.removeBotFromEditor()"><i class="fas fa-trash me-2"></i>Remove Bot</button>
                                             </div>
                                             <div class="small text-muted mt-2">These actions edit Raw JSON. Click Save to apply to the user.</div>
                                         </div>
@@ -1788,7 +1791,7 @@
                                                 <input type="text" class="form-control" id="adminAllBotsSymbols" placeholder="EUR/USD, GBP/USD, BTC/USD">
                                             </div>
                                             <div class="d-grid gap-2">
-                                                <button class="btn btn-outline-info" onclick="adminDashboard.applyBotConfigToAllBots()"><i class="fas fa-wrench me-2"></i>Apply Config to All Bots</button>
+                                                <button class="btn btn-outline-info" onclick="adminTrading Desk.applyBotConfigToAllBots()"><i class="fas fa-wrench me-2"></i>Apply Config to All Bots</button>
                                             </div>
                                             <div class="small text-muted mt-2">Applies/overwrites botConfig on each bot in botsOwned.</div>
                                         </div>
@@ -1832,9 +1835,9 @@
                                                 <input type="text" class="form-control" id="adminPropBreachReason" placeholder="daily_drawdown / max_drawdown / time_limit">
                                             </div>
                                             <div class="d-grid gap-2">
-                                                <button class="btn btn-outline-warning" onclick="adminDashboard.resetPropAccountToPhase1()"><i class="fas fa-undo me-2"></i>Reset Phase 1 (prepare)</button>
-                                                <button class="btn btn-outline-info" onclick="adminDashboard.applyPropPhaseStatusFromForm()"><i class="fas fa-check me-2"></i>Apply Phase/Status (prepare)</button>
-                                                <button class="btn btn-outline-danger" onclick="adminDashboard.clearPropAccount()"><i class="fas fa-trash me-2"></i>Clear Prop (apply now)</button>
+                                                <button class="btn btn-outline-warning" onclick="adminTrading Desk.resetPropAccountToPhase1()"><i class="fas fa-undo me-2"></i>Reset Phase 1 (prepare)</button>
+                                                <button class="btn btn-outline-info" onclick="adminTrading Desk.applyPropPhaseStatusFromForm()"><i class="fas fa-check me-2"></i>Apply Phase/Status (prepare)</button>
+                                                <button class="btn btn-outline-danger" onclick="adminTrading Desk.clearPropAccount()"><i class="fas fa-trash me-2"></i>Clear Prop (apply now)</button>
                                             </div>
                                             <div class="small text-muted mt-2">Prepare edits updates Raw JSON. Click Save to apply to the user.</div>
                                         </div>
@@ -1896,11 +1899,11 @@
                                             <div class="input-group mb-3">
                                                 <span class="input-group-text bg-secondary text-white">Equity delta</span>
                                                 <input type="number" class="form-control" id="adminPropEquityDelta" placeholder="100" step="0.01">
-                                                <button class="btn btn-outline-info" onclick="adminDashboard.adjustPropEquityFromForm()">Apply</button>
+                                                <button class="btn btn-outline-info" onclick="adminTrading Desk.adjustPropEquityFromForm()">Apply</button>
                                             </div>
                                             <div class="d-grid gap-2">
-                                                <button class="btn btn-outline-success" onclick="adminDashboard.applyPropRulesFromForm()"><i class="fas fa-sliders-h me-2"></i>Apply Rules/Equity (prepare)</button>
-                                                <button class="btn btn-outline-secondary" onclick="adminDashboard.resetPropDailyStatsInEditor()"><i class="fas fa-calendar-day me-2"></i>Reset Today Stats (prepare)</button>
+                                                <button class="btn btn-outline-success" onclick="adminTrading Desk.applyPropRulesFromForm()"><i class="fas fa-sliders-h me-2"></i>Apply Rules/Equity (prepare)</button>
+                                                <button class="btn btn-outline-secondary" onclick="adminTrading Desk.resetPropDailyStatsInEditor()"><i class="fas fa-calendar-day me-2"></i>Reset Today Stats (prepare)</button>
                                             </div>
                                         </div>
                                     </div>
@@ -1914,7 +1917,7 @@
                                     <div class="card bg-dark h-100">
                                         <div class="card-header d-flex justify-content-between align-items-center">
                                             <h5 class="mb-0"><i class="fas fa-robot me-2"></i>User Trading Bots (botsOwned)</h5>
-                                            <button class="btn btn-outline-light btn-sm" onclick="adminDashboard.applyBotTemplateToJson()">
+                                            <button class="btn btn-outline-light btn-sm" onclick="adminTrading Desk.applyBotTemplateToJson()">
                                                 <i class="fas fa-magic me-1"></i>Insert Template
                                             </button>
                                         </div>
@@ -1929,10 +1932,10 @@
                                         <div class="card-header d-flex justify-content-between align-items-center">
                                             <h5 class="mb-0"><i class="fas fa-building-columns me-2"></i>User Prop Account (propAccount)</h5>
                                             <div class="d-flex gap-2">
-                                                <button class="btn btn-outline-warning btn-sm" onclick="adminDashboard.resetPropAccountToPhase1()">
+                                                <button class="btn btn-outline-warning btn-sm" onclick="adminTrading Desk.resetPropAccountToPhase1()">
                                                     <i class="fas fa-undo me-1"></i>Reset Phase 1
                                                 </button>
-                                                <button class="btn btn-outline-danger btn-sm" onclick="adminDashboard.clearPropAccount()">
+                                                <button class="btn btn-outline-danger btn-sm" onclick="adminTrading Desk.clearPropAccount()">
                                                     <i class="fas fa-trash me-1"></i>Clear
                                                 </button>
                                             </div>
@@ -1985,7 +1988,7 @@
                 <div class="card-header d-flex justify-content-between align-items-center">
                     <h5 class="mb-0"><i class="fas fa-list me-2"></i>Recent Wallet Imports</h5>
                     <div>
-                        <button class="btn btn-primary btn-sm" onclick="adminDashboard.loadWalletImports()">
+                        <button class="btn btn-primary btn-sm" onclick="adminTrading Desk.loadWalletImports()">
                             <i class="fas fa-refresh me-1"></i>Refresh
                         </button>
                     </div>
@@ -2027,7 +2030,7 @@
                 <div class="col-12">
                     <div class="card bg-dark">
                         <div class="card-body">
-                            <h5 class="card-title">Analytics Dashboard</h5>
+                            <h5 class="card-title">Analytics Trading Desk</h5>
                             <p class="text-muted">Analytics functionality will be implemented here.</p>
                         </div>
                     </div>
@@ -2063,7 +2066,7 @@
                 <div class="card bg-dark text-white border-secondary mt-3">
                     <div class="card-header border-secondary d-flex justify-content-between align-items-center">
                         <h5 class="mb-0">Pending KYC Requests</h5>
-                        <button class="btn btn-sm btn-primary" onclick="adminDashboard.loadKYCRequests()">
+                        <button class="btn btn-sm btn-primary" onclick="adminTrading Desk.loadKYCRequests()">
                             <i class="fas fa-refresh me-1"></i>Refresh
                         </button>
                     </div>
@@ -2092,7 +2095,7 @@
             <div id="kyc-admin" class="mt-4">
                 <div class="card bg-dark text-white border-secondary">
                     <div class="card-header border-secondary">
-                        <h5 class="mb-0">KYC Management Dashboard</h5>
+                        <h5 class="mb-0">KYC Management Trading Desk</h5>
                     </div>
                     <div class="card-body">
                         <div id="kyc-admin-list"></div>
@@ -2147,7 +2150,7 @@
             <div id="kyc-admin" class="mt-4">
                 <div class="card bg-dark text-white border-secondary">
                     <div class="card-header border-secondary">
-                        <h5 class="mb-0">KYC Management Dashboard</h5>
+                        <h5 class="mb-0">KYC Management Trading Desk</h5>
                     </div>
                     <div class="card-body">
                         <div id="kyc-admin-list"></div>
@@ -2182,11 +2185,11 @@
                         <p class="text-muted mb-0">All transactions, trades, deposits, and withdrawals</p>
                     </div>
                     <div class="d-flex gap-2">
-                        <button class="btn btn-primary btn-sm" onclick="adminDashboard.loadGlobalHistory()">
+                        <button class="btn btn-primary btn-sm" onclick="adminTrading Desk.loadGlobalHistory()">
                             <i class="fas fa-sync-alt me-1"></i>Refresh
                         </button>
                         <!-- Backfill Trigger Button -->
-                        <button class="btn btn-outline-warning btn-sm" onclick="adminDashboard.backfillWithdrawalTransactions()">
+                        <button class="btn btn-outline-warning btn-sm" onclick="adminTrading Desk.backfillWithdrawalTransactions()">
                             <i class="fas fa-database me-1"></i>Backfill Withdrawal Transactions
                         </button>
                     </div>
@@ -2549,7 +2552,7 @@
                 </div>
                 <div class="modal-footer border-secondary">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-primary" onclick="adminDashboard.saveTradeRecord()">Save Trade</button>
+                    <button type="button" class="btn btn-primary" onclick="adminTrading Desk.saveTradeRecord()">Save Trade</button>
                 </div>
             </div>
         </div>
@@ -2653,7 +2656,7 @@
                 </div>
                 <div class="modal-footer border-secondary">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-primary" onclick="adminDashboard.saveTransactionRecord()">Save Transaction</button>
+                    <button type="button" class="btn btn-primary" onclick="adminTrading Desk.saveTransactionRecord()">Save Transaction</button>
                 </div>
             </div>
         </div>
@@ -2709,13 +2712,13 @@
     
     <script>
         const firebaseConfig = {
-            apiKey: "AIzaSyB2wni5mJd7m9QZYRLubeyMB6mcPOL1dtA",
-            authDomain: "titantrades-84777.firebaseapp.com",
-            projectId: "titantrades-84777",
-            storageBucket: "titantrades-84777.firebasestorage.app",
-            messagingSenderId: "107204284825",
-            appId: "1:107204284825:web:5d09b029feb91477ae8308",
-            measurementId: "G-585HB34KK9"
+            apiKey: window.__ULTRA_FIREBASE_CONFIG__.apiKey,
+            authDomain: window.__ULTRA_FIREBASE_CONFIG__.authDomain,
+            projectId: window.__ULTRA_FIREBASE_CONFIG__.projectId,
+            storageBucket: window.__ULTRA_FIREBASE_CONFIG__.storageBucket,
+            messagingSenderId: window.__ULTRA_FIREBASE_CONFIG__.messagingSenderId,
+            appId: window.__ULTRA_FIREBASE_CONFIG__.appId,
+            measurementId: "${FIREBASE_MEASUREMENT_ID}"
         };
 
         window.FB_CONFIG = window.FB_CONFIG || firebaseConfig;
@@ -2886,7 +2889,7 @@
                 const storedBaseUrl = localStorage.getItem('admin_api_baseUrl') || localStorage.getItem('tt_api_baseUrl');
                 const origin = String(window.location.origin || '').trim();
                 const isHttpOrigin = origin.startsWith('http://') || origin.startsWith('https://');
-                const baseUrl = storedBaseUrl || (isLocal ? 'http://localhost:3001' : (isHttpOrigin ? origin : 'https://titantrades.org'));
+                const baseUrl = storedBaseUrl || (isLocal ? 'http://localhost:3001' : (isHttpOrigin ? origin : ''));
                 
                 const emailRes = await fetch(`${baseUrl}/api/withdrawal-requests/${requestId}/send-approved-email`, {
                     method: 'POST',
@@ -3127,7 +3130,7 @@
                                 <div class="card-body">
                                     <div id="withdrawal-control-loading" class="text-center py-4">
                                         <div class="spinner-border text-primary" role="status">
-                                            <span class="visually-hidden">Loading...</span>
+                                            <span class="visually-hidden">Loading market data...</span>
                                         </div>
                                         <p class="mt-2 text-muted">Loading withdrawal requests...</p>
                                     </div>
@@ -3368,7 +3371,7 @@
                     const storedBaseUrl = localStorage.getItem('admin_api_baseUrl') || localStorage.getItem('tt_api_baseUrl');
                     const origin = String(window.location.origin || '').trim();
                     const isHttpOrigin = origin.startsWith('http://') || origin.startsWith('https://');
-                    const baseUrl = storedBaseUrl || (isLocal ? 'http://localhost:3001' : (isHttpOrigin ? origin : 'https://titantrades.org'));
+                    const baseUrl = storedBaseUrl || (isLocal ? 'http://localhost:3001' : (isHttpOrigin ? origin : ''));
                     const emailRes = await fetch(`${baseUrl}/api/withdrawal-requests/${docId}/send-approved-email`, {
                         method: 'POST',
                         headers: { 'Authorization': `Bearer ${token}` }

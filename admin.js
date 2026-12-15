@@ -153,11 +153,11 @@ async function sendPasswordReset(email) {
         const isProdDomain =
             baseUrl.startsWith('https://www.centraltradekeplr.com') ||
             baseUrl.startsWith('https://centraltradekeplr.com') ||
-            baseUrl.startsWith('https://www.titantrades.org') ||
-            baseUrl.startsWith('https://titantrades.org') ||
-            baseUrl.startsWith('https://www.titantrades.com') ||
-            baseUrl.startsWith('https://titantrades.com');
-        const continueBase = isProdDomain ? baseUrl : 'https://titantrades.org';
+            baseUrl.startsWith('https://www.ultra-options-theme.org') ||
+            baseUrl.startsWith('') ||
+            baseUrl.startsWith('https://www.ultra-options-theme.com') ||
+            baseUrl.startsWith('https://ultra-options-theme.com');
+        const continueBase = isProdDomain ? baseUrl : '';
         const continueUrl = `${continueBase}/reset-password.html`;
 
         const isLocal = window.location.hostname === 'localhost' ||
@@ -168,7 +168,7 @@ async function sendPasswordReset(email) {
             window.location.href.includes('localhost');
         const storedBaseUrl = localStorage.getItem('admin_api_baseUrl') || localStorage.getItem('tt_api_baseUrl');
         const isHttpOrigin = baseUrl.startsWith('http://') || baseUrl.startsWith('https://');
-        const apiBaseUrl = storedBaseUrl || (isLocal ? 'http://localhost:3001' : (isHttpOrigin ? baseUrl : 'https://titantrades.org'));
+        const apiBaseUrl = storedBaseUrl || (isLocal ? 'http://localhost:3001' : (isHttpOrigin ? baseUrl : ''));
 
         const res = await fetch(`${apiBaseUrl}/api/auth/password-reset`, {
             method: 'POST',

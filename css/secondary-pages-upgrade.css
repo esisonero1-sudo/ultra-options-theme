@@ -1,4 +1,4 @@
-/* TitanTrades secondary-page upgrade: visual-only layer for auth, account, funding, trading tools and admin pages. */
+/* Ultra Options Theme secondary-page upgrade: visual-only layer for auth, account, funding, trading tools and admin pages. */
 :root {
   --tt2-bg: #07131f;
   --tt2-surface: #0d1d2b;
@@ -14,7 +14,7 @@ body:not(.dashboard-page):not(:has(.hero-landing)) {
   color: var(--tt2-text);
 }
 body:not(.dashboard-page):not(:has(.hero-landing)) .navbar,
-body:not(.dashboard-page):not(:has(.hero-landing)) .centraltradehub-header,
+body:not(.dashboard-page):not(:has(.hero-landing)) .ultra-options-theme-header,
 body:not(.dashboard-page):not(:has(.hero-landing)) .platform-nav {
   background: rgba(7,19,31,.9) !important;
   color: var(--tt2-text) !important;

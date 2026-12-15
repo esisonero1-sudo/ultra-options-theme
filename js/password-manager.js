@@ -13,13 +13,13 @@ class PasswordManager {
         try {
             if (typeof firebase !== 'undefined' && firebase.apps.length === 0) {
                 const firebaseConfig = window.FB_CONFIG || window.firebaseConfig || {
-                    apiKey: "AIzaSyB2wni5mJd7m9QZYRLubeyMB6mcPOL1dtA",
-                    authDomain: "titantrades-84777.firebaseapp.com",
-                    projectId: "titantrades-84777",
-                    storageBucket: "titantrades-84777.firebasestorage.app",
-                    messagingSenderId: "107204284825",
-                    appId: "1:107204284825:web:5d09b029feb91477ae8308",
-                    measurementId: "G-585HB34KK9"
+                    apiKey: window.__ULTRA_FIREBASE_CONFIG__.apiKey,
+                    authDomain: window.__ULTRA_FIREBASE_CONFIG__.authDomain,
+                    projectId: window.__ULTRA_FIREBASE_CONFIG__.projectId,
+                    storageBucket: window.__ULTRA_FIREBASE_CONFIG__.storageBucket,
+                    messagingSenderId: window.__ULTRA_FIREBASE_CONFIG__.messagingSenderId,
+                    appId: window.__ULTRA_FIREBASE_CONFIG__.appId,
+                    measurementId: "${FIREBASE_MEASUREMENT_ID}"
                 };
 
                 window.FB_CONFIG = window.FB_CONFIG || firebaseConfig;

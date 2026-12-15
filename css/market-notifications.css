@@ -9,8 +9,8 @@
 }
 
 .market-notification {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
+    background: #050506;
+    border: 1px solid var(--uo-panel-deep);
     border-radius: 12px;
     margin-bottom: 10px;
     box-shadow: 0 8px 32px rgba(15, 23, 42, 0.16);
@@ -43,7 +43,7 @@
 
 .notification-content {
     padding: 16px;
-    color: #0f172a;
+    color: #ffffff;
 }
 
 .notification-header {
@@ -82,8 +82,8 @@
 }
 
 .notification-close:hover {
-    background: #f1f5f9;
-    color: #0f172a;
+    background: var(--uo-panel-deep);
+    color: #ffffff;
 }
 
 .notification-body {
@@ -95,7 +95,7 @@
 .market-price {
     font-size: 16px;
     font-weight: 700;
-    color: #0f172a;
+    color: #ffffff;
 }
 
 .market-change {
@@ -103,7 +103,7 @@
     font-weight: 600;
     padding: 4px 8px;
     border-radius: 6px;
-    background: #f1f5f9;
+    background: var(--uo-panel-deep);
 }
 
 .market-change.positive {

@@ -68,9 +68,9 @@
     /* Mobile toggle buttons */
     .mobile-sidebar-toggle {
         display: block;
-        background: #ffffff;
-        color: #0f172a;
-        border: 1px solid #e2e8f0;
+        background: #050506;
+        color: #ffffff;
+        border: 1px solid var(--uo-panel-deep);
         padding: 0.5rem 1rem;
         margin: 0.25rem;
         border-radius: 4px;
@@ -79,7 +79,7 @@
     }
     
     .mobile-sidebar-toggle:hover {
-        background: #f1f5f9;
+        background: var(--uo-panel-deep);
     }
     
     /* Trading interface adjustments */

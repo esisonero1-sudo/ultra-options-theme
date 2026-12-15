@@ -192,7 +192,7 @@ export const adminApiConfig = {
         if (storedBaseUrl) return storedBaseUrl;
 
         const protocol = String(window.location.protocol || '').toLowerCase();
-        if (protocol === 'file:') return 'https://titantrades.onrender.com';
+        if (protocol === 'file:') return '';
 
         const hostname = String(window.location.hostname || '').toLowerCase();
         const port = String(window.location.port || '').trim();
@@ -204,7 +204,7 @@ export const adminApiConfig = {
         const origin = String(window.location.origin || '').trim();
         const isHttpOrigin = origin.startsWith('http://') || origin.startsWith('https://');
         if (isHttpOrigin && origin !== 'null') return origin;
-        return 'https://titantrades.org';
+        return '';
     })(),
     endpoints: {
         deleteUser: '/api/users',

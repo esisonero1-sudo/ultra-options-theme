@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fund Your Account - TitanTrades</title>
+    <title>Add Capital - Ultra Options Theme</title>
     <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
     
     <!-- Bootstrap CSS -->
@@ -18,9 +18,9 @@
             --bg-primary: #ffffff;
             --bg-secondary: #f8fafc;
             --bg-tertiary: #f1f5f9;
-            --text-primary: #0f172a;
+            --text-primary: #ffffff;
             --text-secondary: #475569;
-            --border-color: #e2e8f0;
+            --border-color: rgba(255,48,79,.30);
             --success-color: #28a745;
             --warning-color: #ffc107;
             --danger-color: #dc3545;
@@ -68,7 +68,7 @@
 
         .method-card.selected {
             border-color: var(--primary-color);
-            background: linear-gradient(135deg, rgba(0, 212, 255, 0.14), rgba(255, 255, 255, 0.9));
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.14), rgba(24, 7, 12, .74));
             box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.25);
         }
 
@@ -252,6 +252,9 @@
     </style>
     <link rel="stylesheet" href="css/titan-upgrade.css">
     <link rel="stylesheet" href="css/secondary-pages-upgrade.css">
+    <link rel="stylesheet" href="css/ultra-brand.css">
+    <link rel="stylesheet" href="css/ultra-liquid.css">
+    <script src="js/runtime-config.js"></script>
 </head>
 <body>
     <div class="funding-container">
@@ -261,7 +264,7 @@
                 <div class="col-12">
                     <a href="dashboard.html" class="back-button">
                         <i class="fas fa-arrow-left"></i>
-                        Back to Dashboard
+                        Back to Trading Desk
                     </a>
                 </div>
             </div>
@@ -515,11 +518,11 @@
                                     <div class="row g-3">
                                         <div class="col-md-6">
                                             <label class="form-label"><strong>Bank Name:</strong></label>
-                                            <div class="crypto-address">TitanTrades Bank</div>
+                                            <div class="crypto-address">Ultra Options Theme Bank</div>
                                         </div>
                                         <div class="col-md-6">
                                             <label class="form-label"><strong>Account Name:</strong></label>
-                                            <div class="crypto-address">TitanTrades LLC</div>
+                                            <div class="crypto-address">Ultra Options Theme LLC</div>
                                         </div>
                                         <div class="col-md-6">
                                             <label class="form-label"><strong>Account Number:</strong></label>
@@ -571,24 +574,7 @@
     <script type="module" src="js/firebase-database.js"></script>
     <script type="module" src="js/auth-integration.js"></script>
     <script type="module" src="js/funding-manager.js"></script>
-    <script type="text/javascript">
-    var _smartsupp = _smartsupp || {};
-    _smartsupp.key = 'ea6833cb9795452323affd97ec4cf9bf1b16656f';
-    window.smartsupp || (function (d) {
-        var s, c, o = smartsupp = function () { o._.push(arguments); };
-        o._ = [];
-        s = d.getElementsByTagName('script')[0];
-        c = d.createElement('script');
-        c.type = 'text/javascript';
-        c.charset = 'utf-8';
-        c.async = true;
-        c.src = 'https://www.smartsuppchat.com/loader.js?';
-        s.parentNode.insertBefore(c, s);
-    })(document);
-    </script>
-    <noscript>Powered by <a href="https://www.smartsupp.com" target="_blank" rel="noopener noreferrer">Smartsupp</a></noscript>
-    
-    <script>
+<script>
         // Global variables
         let selectedMethod = null;
         let currentAmount = 0;

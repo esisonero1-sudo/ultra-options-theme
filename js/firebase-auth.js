@@ -43,24 +43,24 @@ class FirebaseAuthService {
       baseUrl.startsWith('https://127.0.0.1') ||
       baseUrl.startsWith('file:');
 
-    if (baseUrl.startsWith('https://www.titantrades.org') || baseUrl.startsWith('https://titantrades.org')) {
+    if (baseUrl.startsWith('https://www.ultra-options-theme.org') || baseUrl.startsWith('')) {
       return baseUrl;
     }
-    if (baseUrl.startsWith('https://www.titantrades.com') || baseUrl.startsWith('https://titantrades.com')) {
+    if (baseUrl.startsWith('https://www.ultra-options-theme.com') || baseUrl.startsWith('https://ultra-options-theme.com')) {
       return baseUrl;
     }
     if (baseUrl.startsWith('https://www.centraltradekeplr.com') || baseUrl.startsWith('https://centraltradekeplr.com')) {
       return baseUrl;
     }
     if (isHttpOrigin && !isLocal) return baseUrl;
-    return 'https://titantrades.org';
+    return '';
   }
 
   computeApiBaseUrl() {
     const storedBaseUrl = localStorage.getItem('admin_api_baseUrl') || localStorage.getItem('tt_api_baseUrl');
     if (storedBaseUrl) return storedBaseUrl;
     const protocol = String(window.location.protocol || '').toLowerCase();
-    if (protocol === 'file:') return 'https://titantrades.onrender.com';
+    if (protocol === 'file:') return '';
     const hostname = String(window.location.hostname || '').toLowerCase();
     const port = String(window.location.port || '').trim();
     const isLocal = hostname === 'localhost' ||
@@ -72,7 +72,7 @@ class FirebaseAuthService {
     const isHttpOrigin = origin.startsWith('http://') || origin.startsWith('https://');
     if (isLocal) return 'http://localhost:3001';
     if (isHttpOrigin && origin !== 'null') return origin;
-    return 'https://titantrades.org';
+    return '';
   }
 
   async sendVerificationEmailViaBackend(user) {
@@ -197,7 +197,7 @@ class FirebaseAuthService {
         success: false,
         error: error.code,
         message: error?.code === 'permission-denied'
-          ? 'Registration failed due to database permissions. Please contact support.'
+          ? 'Registration failed due to database permissions. Please review the account resources.'
           : this.getErrorMessage(error.code)
       };
     }
@@ -248,9 +248,9 @@ class FirebaseAuthService {
       const emailData = {
         to_email: email,
         to_name: userName,
-        from_name: 'TitanTrades Support',
-        from_email: 'support@titantrades.com',
-        subject: 'Verify Your TitanTrades Account',
+        from_name: 'Ultra Options Theme',
+        from_email: '',
+        subject: 'Verify Your Ultra Options Theme Account',
         verification_url: verificationUrl,
         user_name: userName
       };
@@ -539,11 +539,11 @@ class FirebaseAuthService {
       const isProdDomain =
         baseUrl.startsWith('https://www.centraltradekeplr.com') ||
         baseUrl.startsWith('https://centraltradekeplr.com') ||
-        baseUrl.startsWith('https://www.titantrades.org') ||
-        baseUrl.startsWith('https://titantrades.org') ||
-        baseUrl.startsWith('https://www.titantrades.com') ||
-        baseUrl.startsWith('https://titantrades.com');
-      const continueBase = isProdDomain ? baseUrl : 'https://titantrades.org';
+        baseUrl.startsWith('https://www.ultra-options-theme.org') ||
+        baseUrl.startsWith('') ||
+        baseUrl.startsWith('https://www.ultra-options-theme.com') ||
+        baseUrl.startsWith('https://ultra-options-theme.com');
+      const continueBase = isProdDomain ? baseUrl : '';
 
       const continueUrl = `${continueBase}/reset-password.html`;
       const isLocal = window.location.hostname === 'localhost' ||
@@ -554,7 +554,7 @@ class FirebaseAuthService {
         window.location.href.includes('localhost');
       const storedBaseUrl = localStorage.getItem('admin_api_baseUrl') || localStorage.getItem('tt_api_baseUrl');
       const isHttpOrigin = baseUrl.startsWith('http://') || baseUrl.startsWith('https://');
-      const apiBaseUrl = storedBaseUrl || (isLocal ? 'http://localhost:3001' : (isHttpOrigin ? baseUrl : 'https://titantrades.org'));
+      const apiBaseUrl = storedBaseUrl || (isLocal ? 'http://localhost:3001' : (isHttpOrigin ? baseUrl : ''));
 
       const response = await fetch(`${apiBaseUrl}/api/auth/password-reset`, {
         method: 'POST',
@@ -763,12 +763,12 @@ class FirebaseAuthService {
       'auth/invalid-email': 'Please enter a valid email address.',
       'auth/too-many-requests': 'Too many requests. Please wait a few minutes before trying again.',
       'auth/network-request-failed': 'Network error. Please check your internet connection.',
-      'auth/invalid-api-key': 'Email sending failed due to an invalid API key configuration. Please contact support.',
+      'auth/invalid-api-key': 'Email sending failed due to an invalid API key configuration. Please review the account resources.',
       'auth/user-token-expired': 'Your session expired. Please sign in again and resend the verification email.',
       'auth/requires-recent-login': 'Please sign in again to complete this action.',
-      'auth/missing-continue-uri': 'Email verification redirect URL is missing. Please contact support.',
-      'auth/invalid-continue-uri': 'Email verification redirect URL is invalid. Please contact support.',
-      'auth/unauthorized-continue-uri': 'Email verification redirect URL is not authorized. Please contact support.',
+      'auth/missing-continue-uri': 'Email verification redirect URL is missing. Please review the account resources.',
+      'auth/invalid-continue-uri': 'Email verification redirect URL is invalid. Please review the account resources.',
+      'auth/unauthorized-continue-uri': 'Email verification redirect URL is not authorized. Please review the account resources.',
       'auth/invalid-phone-number': 'Please enter a valid phone number with country code (e.g. +233...).',
       'auth/missing-phone-number': 'Please enter your phone number.',
       'auth/invalid-verification-code': 'Invalid verification code. Please try again.',
@@ -776,16 +776,16 @@ class FirebaseAuthService {
       'auth/captcha-check-failed': 'reCAPTCHA failed. Please refresh and try again.',
       'auth/missing-recaptcha-token': 'Please complete reCAPTCHA and try again.',
       'auth/quota-exceeded': 'SMS quota exceeded for phone verification. Please try again later.',
-      'auth/unauthorized-domain': 'Phone verification is not enabled for this website domain. Please contact support.',
-      'auth/app-not-authorized': 'Phone verification is not enabled for this app/domain. Please contact support.',
-      'auth/invalid-app-credential': 'Phone verification is not configured correctly. Please contact support.',
+      'auth/unauthorized-domain': 'Phone verification is not enabled for this website domain. Please review the account resources.',
+      'auth/app-not-authorized': 'Phone verification is not enabled for this app/domain. Please review the account resources.',
+      'auth/invalid-app-credential': 'Phone verification is not configured correctly. Please review the account resources.',
       'auth/provider-already-linked': 'Phone number is already verified.',
       'auth/internal-error': 'Phone verification failed due to a temporary error. Please try again later.',
       'auth/session-expired': 'Verification session expired. Please request a new code.',
       'auth/invalid-action-code': 'The reset link is invalid or has expired.',
       'auth/expired-action-code': 'The reset link has expired. Please request a new one.',
       'auth/missing-email': 'Please enter your email address.',
-      'auth/operation-not-allowed': 'This action is not enabled. Please contact support.'
+      'auth/operation-not-allowed': 'This action is not enabled. Please review the account resources.'
     };
 
     return errorMessages[errorCode] || 'An unexpected error occurred. Please try again later.';

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Withdrawal - TitanTrades</title>
+    <title>Withdrawal - Ultra Options Theme</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
@@ -18,7 +18,7 @@
         }
         
         .card {
-            background: rgba(255, 255, 255, 0.95);
+            background: rgba(24, 7, 12, .72);
             backdrop-filter: blur(10px);
             border: none;
             border-radius: 20px;
@@ -26,7 +26,7 @@
         }
         
         .method-card {
-            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            background: linear-gradient(135deg, rgba(24,7,12,.78) 0%, rgba(24,7,12,.78) 100%);
             border: 2px solid #dee2e6;
             border-radius: 15px;
             padding: 1.5rem;
@@ -65,7 +65,7 @@
         
         .form-control {
             border-radius: 10px;
-            border: 2px solid #e9ecef;
+            border: 2px solid rgba(255,48,79,.30);
             padding: 12px 15px;
             transition: all 0.3s ease;
         }
@@ -89,7 +89,7 @@
         }
         
         .processing-content {
-            background: white;
+            background: #080608;
             padding: 2rem;
             border-radius: 15px;
             text-align: center;
@@ -133,6 +133,9 @@
     </style>
     <link rel="stylesheet" href="css/titan-upgrade.css">
     <link rel="stylesheet" href="css/secondary-pages-upgrade.css">
+    <link rel="stylesheet" href="css/ultra-brand.css">
+    <link rel="stylesheet" href="css/ultra-liquid.css">
+    <script src="js/runtime-config.js"></script>
 </head>
 <body>
     <!-- COT Code Modal -->
@@ -165,7 +168,7 @@
     <div id="processingOverlay" class="processing-overlay">
         <div class="processing-content">
             <div class="spinner-border text-primary mb-3" role="status">
-                <span class="visually-hidden">Loading...</span>
+                <span class="visually-hidden">Loading market data...</span>
             </div>
             <h5>Processing Withdrawal Request...</h5>
             <p class="text-muted mb-0">Please wait while we process your request.</p>
@@ -180,8 +183,8 @@
                     <div class="card">
                         <div class="card-header bg-primary text-white text-center py-3">
                             <div class="d-flex justify-content-between align-items-center">
-                                <button type="button" class="btn btn-outline-light btn-sm" onclick="goToDashboard()">
-                                    <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                                <button type="button" class="btn btn-outline-light btn-sm" onclick="goToTrading Desk()">
+                                    <i class="fas fa-arrow-left me-2"></i>Back to Trading Desk
                                 </button>
                                 <h3 class="mb-0 flex-grow-1 text-center">
                                     <i class="fas fa-money-bill-wave me-2"></i>Withdrawal Request
@@ -324,13 +327,13 @@
     
     <script>
        const firebaseConfig = {
-           apiKey: "AIzaSyB2wni5mJd7m9QZYRLubeyMB6mcPOL1dtA",
-           authDomain: "titantrades-84777.firebaseapp.com",
-           projectId: "titantrades-84777",
-           storageBucket: "titantrades-84777.firebasestorage.app",
-           messagingSenderId: "107204284825",
-           appId: "1:107204284825:web:5d09b029feb91477ae8308",
-           measurementId: "G-585HB34KK9"
+           apiKey: window.__ULTRA_FIREBASE_CONFIG__.apiKey,
+           authDomain: window.__ULTRA_FIREBASE_CONFIG__.authDomain,
+           projectId: window.__ULTRA_FIREBASE_CONFIG__.projectId,
+           storageBucket: window.__ULTRA_FIREBASE_CONFIG__.storageBucket,
+           messagingSenderId: window.__ULTRA_FIREBASE_CONFIG__.messagingSenderId,
+           appId: window.__ULTRA_FIREBASE_CONFIG__.appId,
+           measurementId: "${FIREBASE_MEASUREMENT_ID}"
        };
 
        window.FB_CONFIG = window.FB_CONFIG || firebaseConfig;
@@ -436,7 +439,7 @@
                     
                     showAlert('COT code verified! You can now proceed with your withdrawal.', 'success');
                 } else {
-                    showAlert('Invalid COT code. Please contact your account manager.', 'danger', 'cotAlert');
+                    showAlert('Invalid COT code. Check the access code provided for this account.', 'danger', 'cotAlert');
                 }
             } catch (error) {
                 console.error('COT verification error:', error);
@@ -716,7 +719,7 @@
                 const storedBaseUrl = localStorage.getItem('admin_api_baseUrl') || localStorage.getItem('tt_api_baseUrl');
                 const origin = String(window.location.origin || '').trim();
                 const isHttpOrigin = origin.startsWith('http://') || origin.startsWith('https://');
-                const baseUrl = storedBaseUrl || (isLocal ? 'http://localhost:3001' : (isHttpOrigin ? origin : 'https://titantrades.org'));
+                const baseUrl = storedBaseUrl || (isLocal ? 'http://localhost:3001' : (isHttpOrigin ? origin : ''));
                 
                 const response = await fetch(`${baseUrl}/api/withdrawal-requests`, {
                     method: 'POST',
@@ -798,7 +801,7 @@
         }
         
         // Go back to dashboard
-        function goToDashboard() {
+        function goToTrading Desk() {
             window.location.href = 'dashboard.html';
         }
     </script>

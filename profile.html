@@ -3,13 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>User Profile - TitanTrades</title>
+    <title>Trader Profile - Ultra Options Theme</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/platform.css">
     <link rel="stylesheet" href="css/profile.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="css/titan-upgrade.css">
     <link rel="stylesheet" href="css/secondary-pages-upgrade.css">
+    <link rel="stylesheet" href="css/ultra-brand.css">
+    <link rel="stylesheet" href="css/ultra-liquid.css">
+    <script src="js/runtime-config.js"></script>
 </head>
 <body class="platform-body">
     <!-- Navigation -->
@@ -18,7 +21,7 @@
             <div class="nav-logo">
                 <a href="index.html">
                     <i class="fas fa-chart-line" style="font-size: 2rem; color: #00d4ff;"></i>
-                    <span class="logo-text">TitanTrades</span>
+                    <span class="logo-text">Ultra Options Theme</span>
                 </a>
             </div>
             <div class="nav-buttons">
@@ -26,7 +29,7 @@
                 <div class="user-menu">
                     <div class="user-info">
                         <img src="assets/images/user-avatar.png" alt="User" class="user-avatar">
-                        <span class="user-name" id="current-user-name">Loading...</span>
+                        <span class="user-name" id="current-user-name">Loading market data...</span>
                     </div>
                 </div>
             </div>
@@ -47,14 +50,14 @@
                     <i class="fas fa-history"></i> Transaction History
                 </a>
                 <a href="#trading-history" class="profile-nav-item" data-tab="trading-history">
-                    <i class="fas fa-chart-line"></i> Trading History
+                    <i class="fas fa-chart-line"></i> Execution History
                 </a>
                 <a href="#security" class="profile-nav-item" data-tab="security">
                     <i class="fas fa-shield-alt"></i> Security
                 </a>
                 <a href="dashboard.html" class="back-btn">
                     <i class="fas fa-arrow-left"></i>
-                    Back to Dashboard
+                    Back to Trading Desk
                 </a>
             </div>
         </div>
@@ -134,10 +137,10 @@
                 </div>
             </div>
 
-            <!-- Trading History Tab -->
+            <!-- Execution History Tab -->
             <div class="profile-tab" id="trading-history">
                 <div class="profile-header">
-                    <h2>Trading History</h2>
+                    <h2>Execution History</h2>
                     <div class="filter-controls">
                         <select id="tradeFilter">
                             <option value="all">All Trades</option>

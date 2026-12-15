@@ -161,9 +161,7 @@ class ContentManager {
     
     init() {
         this.setupPlatformTabs();
-        this.setupContactForm();
         this.setupNewsletterForm();
-        this.setupLiveChat();
         this.startMarketUpdates();
     }
     
@@ -191,13 +189,13 @@ class ContentManager {
                 description: 'Access over 20,000 instruments including forex, metals, shares, indices, commodities & cryptocurrencies on award-winning MT4 and MT5 Mobile Platforms with instant nano-second execution.',
                 image: 'assets/images/mt4.webp'
             },
-            'titantrades-advanced': {
-                title: 'TitanTrades <span class="highlight">Advanced Platform</span>',
+            'ultra-options-theme-advanced': {
+                title: 'Ultra Options Theme <span class="highlight">Advanced Platform</span>',
                 description: 'Our proprietary trading platform with advanced charting tools, algorithmic trading capabilities, and institutional-grade execution. Perfect for professional traders.',
                 image: 'assets/images/tradeen.png'
             },
-            'titantrades-plus': {
-                title: 'TitanTrades Plus <span class="highlight">Available Now</span>',
+            'ultra-options-theme-plus': {
+                title: 'Ultra Options Theme Plus <span class="highlight">Available Now</span>',
                 description: 'Next-generation trading platform with AI-powered analytics, social trading features, and advanced risk management tools. Stay tuned for the future of trading.',
                 image: 'assets/images/mt5.webp'
             }
@@ -213,19 +211,6 @@ class ContentManager {
             image.src = platformData.image;
             image.alt = `${platform} Trading Platform`;
         }
-    }
-    
-    setupContactForm() {
-        const contactForms = document.querySelectorAll('.contact-form');
-        contactForms.forEach(form => {
-            form.addEventListener('submit', (e) => {
-                e.preventDefault();
-                
-                if (validateForm(form)) {
-                    this.submitContactForm(new FormData(form));
-                }
-            });
-        });
     }
     
     setupNewsletterForm() {
@@ -245,46 +230,12 @@ class ContentManager {
         });
     }
     
-    setupLiveChat() {
-        const chatButton = document.querySelector('.live-chat-btn');
-        if (chatButton) {
-            chatButton.addEventListener('click', () => {
-                this.openLiveChat();
-            });
-        }
-    }
-    
-    // Remove the import statements from here - they should be at the top
-    async submitContactForm(formData) {
-        try {
-            // Store message in Firebase
-            await addDoc(collection(db, 'contact_messages'), {
-                name: formData.get('name'),
-                email: formData.get('email'),
-                subject: formData.get('subject'),
-                message: formData.get('message'),
-                timestamp: serverTimestamp(),
-                status: 'unread'
-            });
-            
-            showNotification('Thank you for your message! We will get back to you within 24 hours.', 'success');
-        } catch (error) {
-            console.error('Error submitting contact form:', error);
-            showNotification('Failed to send message. Please try again.', 'error');
-        }
-    }
-    
     subscribeNewsletter(email) {
         // Simulate newsletter subscription
         showNotification('Successfully subscribed to our newsletter!', 'success');
         
         // In a real application, you would send this to your backend
         console.log('Newsletter subscription:', email);
-    }
-    
-    openLiveChat() {
-        // Simulate live chat opening
-        showNotification('Live chat is now available! Click here to start chatting.', 'success');
     }
     
     startMarketUpdates() {
@@ -406,7 +357,7 @@ function initLandingRotator() {
             'Buy a trading bot, activate it instantly, and stay in control.',
             'Prop account evaluations with clear drawdown rules and live status.',
             'Trade forex, indices, commodities and crypto with fast execution.',
-            'One dashboard for funding, withdrawals, history, and support.'
+            'One dashboard for funding, withdrawals, history, and market context.'
         );
     }
 

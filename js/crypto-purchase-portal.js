@@ -262,7 +262,7 @@ class CryptoPurchasePortal {
                     <div>Price per ${this.selectedCrypto.symbol}: <strong>$${this.selectedCrypto.price.toLocaleString()}</strong></div>
                     <div>Amount: <strong>$${amount.toFixed(2)}</strong></div>
                     <div>Fee (1%): <strong>$${fee.toFixed(2)}</strong></div>
-                    <div style="border-top: 1px solid rgba(255,255,255,0.2); padding-top: 10px; margin-top: 10px;">
+                    <div style="border-top: 1px solid rgba(255,48,79,.22); padding-top: 10px; margin-top: 10px;">
                         Total: <strong>$${total.toFixed(2)}</strong>
                     </div>
                 </div>

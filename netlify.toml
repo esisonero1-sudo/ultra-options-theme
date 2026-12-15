@@ -1,8 +1,13 @@
 [build]
+  command = "node scripts/build-config.js"
   publish = "."
 
-[[redirects]]
-  from = "/api/*"
-  to = "https://titantrades.onrender.com/api/:splat"
-  status = 200
-  force = true
+# Static multi-page deployment for Netlify.
+# Firebase and API values are supplied as Netlify environment variables;
+# see .env.example and README.md.
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

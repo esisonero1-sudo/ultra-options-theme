@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>User Management - Admin Panel</title>
+    <title>User Management - Control Room</title>
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/admin.css">
     <style>
@@ -11,9 +11,9 @@
             padding: 20px;
             max-width: 1400px;
             margin: 0 auto;
-            background: #ffffff;
-            color: #0f172a;
-            border: 1px solid #e2e8f0;
+            background: #080608;
+            color: #ffffff;
+            border: 1px solid rgba(255,48,79,.30);
             border-radius: 12px;
         }
         
@@ -26,39 +26,39 @@
         
         .search-input, .filter-select {
             padding: 10px;
-            border: 1px solid #e2e8f0;
+            border: 1px solid rgba(255,48,79,.30);
             border-radius: 5px;
             font-size: 14px;
-            background: #ffffff;
-            color: #0f172a;
+            background: #080608;
+            color: #ffffff;
         }
         
         .users-table {
             width: 100%;
             border-collapse: collapse;
-            background: #ffffff;
+            background: #080608;
             border-radius: 8px;
             overflow: hidden;
             box-shadow: 0 2px 10px rgba(15, 23, 42, 0.10);
-            border: 1px solid #e2e8f0;
+            border: 1px solid rgba(255,48,79,.30);
         }
         
         .users-table th,
         .users-table td {
             padding: 12px;
             text-align: left;
-            border-bottom: 1px solid #e2e8f0;
-            color: #0f172a;
+            border-bottom: 1px solid rgba(255,48,79,.30);
+            color: #ffffff;
         }
         
         .users-table th {
-            background: #f1f5f9;
+            background: #080608;
             font-weight: 600;
-            color: #0f172a;
+            color: #ffffff;
         }
         
         .users-table tr:hover {
-            background: #f8fafc;
+            background: #080608;
         }
         
         .action-buttons {
@@ -78,7 +78,7 @@
         
         .btn-primary { background: #007bff; color: white; }
         .btn-success { background: #28a745; color: white; }
-        .btn-warning { background: #ffc107; color: #212529; }
+        .btn-warning { background: #080608; color: #212529; }
         .btn-danger { background: #dc3545; color: white; }
         .btn-info { background: #17a2b8; color: white; }
         .btn-secondary { background: #6c757d; color: white; }
@@ -90,7 +90,7 @@
         
         .user-details-row {
             display: none;
-            background: #f8fafc;
+            background: #080608;
         }
         
         .user-details-row.active {
@@ -99,21 +99,21 @@
         
         .user-details-content {
             padding: 20px;
-            border: 1px solid #e2e8f0;
+            border: 1px solid rgba(255,48,79,.30);
             border-radius: 8px;
-            background: #ffffff;
+            background: #080608;
         }
         
         .profile-section {
             margin-bottom: 30px;
             padding: 20px;
-            background: #ffffff;
+            background: #080608;
             border-radius: 8px;
-            border: 1px solid #e2e8f0;
+            border: 1px solid rgba(255,48,79,.30);
         }
         
         .profile-section h3 {
-            color: #0f172a;
+            color: #ffffff;
             margin-bottom: 15px;
             border-bottom: 2px solid #007bff;
             padding-bottom: 10px;
@@ -126,17 +126,17 @@
         .form-group label {
             display: block;
             margin-bottom: 5px;
-            color: #0f172a;
+            color: #ffffff;
             font-weight: 500;
         }
         
         .form-group input, .form-group select, .form-group textarea {
             width: 100%;
             padding: 10px;
-            border: 1px solid #e2e8f0;
+            border: 1px solid rgba(255,48,79,.30);
             border-radius: 5px;
-            background: #ffffff;
-            color: #0f172a;
+            background: #080608;
+            color: #ffffff;
             font-size: 14px;
         }
         
@@ -159,10 +159,10 @@
         
         .transaction-item {
             padding: 15px;
-            border: 1px solid #e2e8f0;
+            border: 1px solid rgba(255,48,79,.30);
             border-radius: 5px;
             margin-bottom: 10px;
-            background: #ffffff;
+            background: #080608;
         }
         
         .transaction-header {
@@ -182,7 +182,7 @@
         .type-deposit { background: #28a745; color: white; }
         .type-withdrawal { background: #dc3545; color: white; }
         .type-profit { background: #17a2b8; color: white; }
-        .type-trade { background: #ffc107; color: #212529; }
+        .type-trade { background: #080608; color: #212529; }
         
         .trade-history {
             max-height: 400px;
@@ -191,10 +191,10 @@
         
         .trade-item {
             padding: 15px;
-            border: 1px solid #e2e8f0;
+            border: 1px solid rgba(255,48,79,.30);
             border-radius: 5px;
             margin-bottom: 10px;
-            background: #ffffff;
+            background: #080608;
         }
         
         .trade-header {
@@ -213,7 +213,7 @@
         
         .status-active { background: #28a745; color: white; }
         .status-closed { background: #6c757d; color: white; }
-        .status-pending { background: #ffc107; color: #212529; }
+        .status-pending { background: #080608; color: #212529; }
         
         @media (max-width: 768px) {
             .search-controls {
@@ -253,7 +253,7 @@
         
         .details-tabs {
             display: flex;
-            border-bottom: 2px solid #e2e8f0;
+            border-bottom: 2px solid rgba(255,48,79,.30);
             margin-bottom: 20px;
         }
         
@@ -315,10 +315,10 @@
         }
         
         .stat-card {
-            background: #ffffff;
+            background: #080608;
             padding: 15px;
             border-radius: 8px;
-            border: 1px solid #e2e8f0;
+            border: 1px solid rgba(255,48,79,.30);
             text-align: center;
         }
         
@@ -335,10 +335,10 @@
         }
         
         .admin-edit-section {
-            background: #ffffff;
+            background: #080608;
             padding: 20px;
             border-radius: 8px;
-            border: 1px solid #e2e8f0;
+            border: 1px solid rgba(255,48,79,.30);
             margin: 20px 0;
         }
         
@@ -362,9 +362,9 @@
         }
         
         .form-control {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            color: #0f172a;
+            background: #080608;
+            border: 1px solid rgba(255,48,79,.30);
+            color: #ffffff;
             padding: 8px 12px;
             border-radius: 4px;
         }
@@ -376,10 +376,10 @@
         }
         
         .financial-section {
-            background: #ffffff;
+            background: #080608;
             padding: 20px;
             border-radius: 8px;
-            border: 1px solid #e2e8f0;
+            border: 1px solid rgba(255,48,79,.30);
             margin-bottom: 20px;
         }
         
@@ -404,7 +404,7 @@
         }
         
         .trading-history-table th {
-            background: #f8f9fa;
+            background: #080608;
             font-weight: 600;
         }
         
@@ -418,16 +418,16 @@
         
         .pagination button {
             padding: 8px 12px;
-            border: 1px solid #e2e8f0;
-            background: #ffffff;
-            color: #0f172a;
+            border: 1px solid rgba(255,48,79,.30);
+            background: #080608;
+            color: #ffffff;
             cursor: pointer;
             border-radius: 4px;
             transition: all 0.3s ease;
         }
         
         .pagination button:hover {
-            background: #f1f5f9;
+            background: #080608;
             border-color: #007bff;
         }
         
@@ -443,10 +443,10 @@
         }
         
         .form-section {
-            background: #ffffff;
+            background: #080608;
             padding: 20px;
             border-radius: 8px;
-            border: 1px solid #e2e8f0;
+            border: 1px solid rgba(255,48,79,.30);
             margin-bottom: 20px;
         }
         
@@ -479,10 +479,10 @@
         .balance-actions .input-group input {
             flex: 1;
             padding: 8px 12px;
-            border: 1px solid #e2e8f0;
+            border: 1px solid rgba(255,48,79,.30);
             border-radius: 4px;
-            background: #ffffff;
-            color: #0f172a;
+            background: #080608;
+            color: #ffffff;
         }
         
         .balance-actions .input-group button {
@@ -499,10 +499,10 @@
             justify-content: space-between;
             align-items: center;
             padding: 15px;
-            background: #f8fafc;
+            background: #080608;
             border-radius: 6px;
             margin-bottom: 20px;
-            border: 1px solid #e2e8f0;
+            border: 1px solid rgba(255,48,79,.30);
         }
         
         .current-balance label {
@@ -537,7 +537,7 @@
         
         .toast.success { background: #28a745; }
         .toast.error { background: #dc3545; }
-        .toast.warning { background: #ffc107; color: #212529; }
+        .toast.warning { background: #080608; color: #212529; }
         .toast.info { background: #17a2b8; }
         
         .loading {
@@ -547,7 +547,7 @@
         }
         
         .error-message {
-            background: #f8d7da;
+            background: #080608;
             color: #721c24;
             padding: 15px;
             border-radius: 5px;
@@ -563,12 +563,12 @@
             text-transform: uppercase;
         }
         
-        .badge-user { background: #e3f2fd; color: #1976d2; }
-        .badge-admin { background: #fff3e0; color: #f57c00; }
-        .badge-trader { background: #e8f5e8; color: #388e3c; }
-        .badge-active { background: #e8f5e8; color: #388e3c; }
-        .badge-suspended { background: #ffebee; color: #d32f2f; }
-        .badge-pending { background: #fff3e0; color: #f57c00; }
+        .badge-user { background: #080608; color: #1976d2; }
+        .badge-admin { background: #0806083e0; color: #f57c00; }
+        .badge-trader { background: #080608; color: #388e3c; }
+        .badge-active { background: #080608; color: #388e3c; }
+        .badge-suspended { background: #080608; color: #d32f2f; }
+        .badge-pending { background: #0806083e0; color: #f57c00; }
         
         .text-success { color: #28a745; }
         .text-danger { color: #dc3545; }
@@ -595,6 +595,9 @@
     <link rel="shortcut icon" type="image/png" href="/assets/images/IMG_9877.PNG">
     <link rel="stylesheet" href="css/titan-upgrade.css">
     <link rel="stylesheet" href="css/secondary-pages-upgrade.css">
+    <link rel="stylesheet" href="css/ultra-brand.css">
+    <link rel="stylesheet" href="css/ultra-liquid.css">
+    <script src="js/runtime-config.js"></script>
 </head>
 <body>
     <div class="admin-container">

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - TitanTrades</title>
+    <title>Trading Desk - Ultra Options Theme</title>
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/dashboard.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
@@ -46,10 +46,13 @@
     <script type="module" src="js/dashboard.js"></script>
     <link rel="stylesheet" href="css/titan-upgrade.css">
     <link rel="stylesheet" href="css/preview-redesign.css">
+    <link rel="stylesheet" href="css/ultra-brand.css">
+    <link rel="stylesheet" href="css/ultra-liquid.css">
+    <script src="js/runtime-config.js"></script>
 </head>
 <body class="dashboard-page" onload="checkUserState()">
-    <!-- TitanTrades Header -->
-    <header class="centraltradehub-header">
+    <!-- Ultra Options Theme Header -->
+    <header class="ultra-options-theme-header">
         <div class="header-container">
             <!-- Mobile Sidebar Toggle (moved to header) -->
             <div class="mobile-toggle d-md-none">
@@ -59,9 +62,9 @@
             </div>
             <div class="logo-section">
                 <a href="index.html" class="logo-link">
-                        <img src="assets/images/titantradeslogo.jpg" alt="TitanTrades" class="dashboard-logo">
+                        <img src="assets/images/ultra-options-themelogo.jpg" alt="Ultra Options Theme" class="dashboard-logo">
                     <div class="logo-text">
-                        <h1 class="brand-logo">TitanTrades</h1>
+                        <h1 class="brand-logo">Ultra Options Theme</h1>
                         <p class="brand-tagline">Clear markets. Confident decisions.</p>
                     </div>
                 </a>
@@ -74,8 +77,8 @@
                         <span class="kyc-text" id="kycStatusText">KYC</span>
                     </div>
                 </div>
-                <span class="user-email" id="userEmail" data-user-field="email">Loading...</span>
-                <span class="user-name" id="dashboard-user-name" data-user-field="displayName">Loading...</span>
+                <span class="user-email" id="userEmail" data-user-field="email">Loading market data...</span>
+                <span class="user-name" id="dashboard-user-name" data-user-field="displayName">Loading market data...</span>
                 <button class="logout-btn" onclick="logout()">Logout</button>
             </div>
         </div>
@@ -126,11 +129,7 @@
                             <i class="fas fa-chart-bar me-2"></i>
                             <span>Analytics</span>
                         </a>
-                        <a href="index.html#contact" class="nav-item d-flex align-items-center" data-section="support">
-                            <i class="fas fa-question-circle me-2"></i>
-                            <span>Support</span>
-                        </a>
-                    </nav>
+</nav>
                 </div>
             </aside>
         </div>
@@ -225,7 +224,7 @@
                         </button>
                         <button class="buy-crypto-btn" id="buyCryptoBtn" onclick="window.location.href='crypto-purchase-portal.html'">
                             <i class="fas fa-plus"></i>
-                            Buy Crypto
+                            Acquire Digital Assets
                         </button>
                     </div>
                 </div>
@@ -265,7 +264,7 @@
 
         <!-- Welcome Message -->
         <div class="welcome-section">
-            <h2>Welcome back!</h2>
+            <h2>Welcome to the desk!</h2>
             <p>Please enter your details to continue trading.</p>
         </div>
 
@@ -398,12 +397,6 @@
                             View Analytics
                         </button>
                     </div>
-                    <div class="col-12">
-                        <button class="action-btn secondary btn btn-outline-info w-100" onclick="window.location.href='index.html#contact'">
-                            <i class="fas fa-question-circle me-1"></i>
-                            Support
-                        </button>
-                    </div>
                 </div>
             </div>
         </div>
@@ -467,7 +460,7 @@
                         <div class="news-loading d-none" id="newsLoading">
                             <div class="d-flex align-items-center justify-content-center p-4">
                                 <div class="spinner-border spinner-border-sm me-2" role="status">
-                                    <span class="visually-hidden">Loading...</span>
+                                    <span class="visually-hidden">Loading market data...</span>
                                 </div>
                                 <span>Loading latest market news...</span>
                             </div>
@@ -2721,21 +2714,5 @@
         </div>
         </div>
         </div>
-    <script type="text/javascript">
-    var _smartsupp = _smartsupp || {};
-    _smartsupp.key = 'ea6833cb9795452323affd97ec4cf9bf1b16656f';
-    window.smartsupp || (function (d) {
-        var s, c, o = smartsupp = function () { o._.push(arguments); };
-        o._ = [];
-        s = d.getElementsByTagName('script')[0];
-        c = d.createElement('script');
-        c.type = 'text/javascript';
-        c.charset = 'utf-8';
-        c.async = true;
-        c.src = 'https://www.smartsuppchat.com/loader.js?';
-        s.parentNode.insertBefore(c, s);
-    })(document);
-    </script>
-    <noscript>Powered by <a href="https://www.smartsupp.com" target="_blank" rel="noopener noreferrer">Smartsupp</a></noscript>
 </body>
 </html>

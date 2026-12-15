@@ -6,11 +6,11 @@ function computeContinueUrl() {
   const isProdDomain =
     baseUrl.startsWith('https://www.centraltradekeplr.com') ||
     baseUrl.startsWith('https://centraltradekeplr.com') ||
-    baseUrl.startsWith('https://www.titantrades.org') ||
-    baseUrl.startsWith('https://titantrades.org') ||
-    baseUrl.startsWith('https://www.titantrades.com') ||
-    baseUrl.startsWith('https://titantrades.com');
-  const continueBase = isProdDomain ? baseUrl : 'https://titantrades.org';
+    baseUrl.startsWith('https://www.ultra-options-theme.org') ||
+    baseUrl.startsWith('') ||
+    baseUrl.startsWith('https://www.ultra-options-theme.com') ||
+    baseUrl.startsWith('https://ultra-options-theme.com');
+  const continueBase = isProdDomain ? baseUrl : '';
   return `${continueBase}/reset-password.html`;
 }
 
@@ -27,7 +27,7 @@ function computeApiBaseUrl() {
   const origin = String(window.location.origin || '').trim();
   const isHttpOrigin = origin.startsWith('http://') || origin.startsWith('https://');
   if (isHttpOrigin && origin !== 'null') return origin;
-  return 'https://titantrades.org';
+  return '';
 }
 
 function showStatus(message, type = 'info') {

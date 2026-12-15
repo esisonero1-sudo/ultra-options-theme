@@ -31,7 +31,7 @@ function showToast(message, type = 'info', timeout = 3000) {
   const colors = {
     info: '#0ea5e9',
     success: '#22c55e',
-    warning: '#f59e0b',
+    warning: '#8d0d23',
     error: '#ef4444'
   };
   toast.style.background = colors[type] || colors.info;
@@ -96,35 +96,35 @@ const BOT_CATALOG = [
 const PROP_PLANS = [
   {
     planId: 'prop_10k',
-    firmName: 'TitanTrades Prop',
+    firmName: 'Ultra Options Theme Prop',
     accountSize: 10000,
     feeUsd: 155,
     label: '$10,000 Evaluation'
   },
   {
     planId: 'prop_25k',
-    firmName: 'TitanTrades Prop',
+    firmName: 'Ultra Options Theme Prop',
     accountSize: 25000,
     feeUsd: 250,
     label: '$25,000 Evaluation'
   },
   {
     planId: 'prop_50k',
-    firmName: 'TitanTrades Prop',
+    firmName: 'Ultra Options Theme Prop',
     accountSize: 50000,
     feeUsd: 345,
     label: '$50,000 Evaluation'
   },
   {
     planId: 'prop_100k',
-    firmName: 'TitanTrades Prop',
+    firmName: 'Ultra Options Theme Prop',
     accountSize: 100000,
     feeUsd: 540,
     label: '$100,000 Evaluation'
   },
   {
     planId: 'prop_200k',
-    firmName: 'TitanTrades Prop',
+    firmName: 'Ultra Options Theme Prop',
     accountSize: 200000,
     feeUsd: 1080,
     label: '$200,000 Evaluation'
@@ -249,7 +249,7 @@ function renderMarketplace(botsOwnedMap, balance) {
 
     return `
       <div class="col-md-6">
-        <div class="border rounded p-3 h-100" style="border-color:#e2e8f0!important; background:#ffffff;">
+        <div class="border rounded p-3 h-100" style="border-color:rgba(255,48,79,.30)!important; background:rgba(24,7,12,.72);">
           <div class="d-flex justify-content-between align-items-start">
             <div>
               <div class="fw-semibold">${bot.name}</div>
@@ -288,7 +288,7 @@ function renderOwnedBots(botsOwnedMap) {
     .map((bot) => {
       const isActive = !!bot.active;
       return `
-        <div class="border rounded p-3 d-flex align-items-center justify-content-between" style="border-color:#e2e8f0!important; background:#ffffff;">
+        <div class="border rounded p-3 d-flex align-items-center justify-content-between" style="border-color:rgba(255,48,79,.30)!important; background:rgba(24,7,12,.72);">
           <div>
             <div class="fw-semibold">${bot.name || bot.id}</div>
             <div class="small text-secondary">${isActive ? 'Active (runs on the trading platform)' : 'Inactive'}</div>
@@ -335,7 +335,7 @@ function renderPropCurrent(propAccount) {
   const tradingDaysCount = Array.isArray(propAccount.tradingDays) ? propAccount.tradingDays.length : Number(propAccount.tradingDaysCount || 0);
 
   container.innerHTML = `
-    <div class="border rounded p-3" style="border-color:#e2e8f0!important; background:#ffffff;">
+    <div class="border rounded p-3" style="border-color:rgba(255,48,79,.30)!important; background:rgba(24,7,12,.72);">
       <div class="d-flex justify-content-between align-items-start">
         <div>
           <div class="fw-semibold">${propAccount.firmName || 'Prop Account'} • ${formatCurrency(propAccount.accountSize)}</div>
@@ -384,7 +384,7 @@ function renderPropOptions(propAccount) {
     const isCurrent = propAccount?.planId === plan.planId;
     return `
       <div class="col-md-6">
-        <div class="border rounded p-3 h-100" style="border-color:#e2e8f0!important; background:#ffffff;">
+        <div class="border rounded p-3 h-100" style="border-color:rgba(255,48,79,.30)!important; background:rgba(24,7,12,.72);">
           <div class="fw-semibold">${plan.label}</div>
           <div class="small text-secondary">Fee (Refundable): ${formatCurrency(plan.feeUsd)}</div>
           <div class="small text-secondary">Phase 1 target: 10% • Phase 2 target: 5%</div>

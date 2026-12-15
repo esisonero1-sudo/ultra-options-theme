@@ -155,17 +155,17 @@ function getPublicBaseUrl(req) {
   if (configured) return configured.replace(/\/+$/, '');
   const protocol = (req.headers['x-forwarded-proto'] || req.protocol || 'https').toString().split(',')[0].trim();
   const host = (req.headers['x-forwarded-host'] || req.get('host') || '').toString().split(',')[0].trim();
-  if (!host) return 'https://titantrades.org';
+  if (!host) return '';
   return `${protocol}://${host}`.replace(/\/+$/, '');
 }
 
 function getBrandLogoUrl(req) {
-  return process.env.BRAND_LOGO_URL || `${getPublicBaseUrl(req)}/assets/images/titantradeslogo.jpg`;
+  return process.env.BRAND_LOGO_URL || `${getPublicBaseUrl(req)}/assets/images/ultra-options-themelogo.jpg`;
 }
 
 function buildEmailHtml({ req, title, intro, rows, outro }) {
   const logoUrl = getBrandLogoUrl(req);
-  const safeTitle = title || 'TitanTrades';
+  const safeTitle = title || 'Ultra Options Theme';
   const safeIntro = intro || '';
   const safeOutro = outro || '';
   const list = (rows || [])
@@ -173,31 +173,31 @@ function buildEmailHtml({ req, title, intro, rows, outro }) {
     .map(({ label, value }) => `
       <tr>
         <td style="padding:10px 0;color:#64748b;font-size:13px;vertical-align:top;width:140px;">${label}</td>
-        <td style="padding:10px 0;color:#0f172a;font-size:13px;font-weight:600;vertical-align:top;">${value}</td>
+        <td style="padding:10px 0;color:#ffffff;font-size:13px;font-weight:600;vertical-align:top;">${value}</td>
       </tr>
     `)
     .join('');
 
   return `
-  <div style="background:#f8fafc;padding:24px 12px;font-family:Segoe UI,Tahoma,Geneva,Verdana,sans-serif;">
-    <div style="max-width:640px;margin:0 auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;">
-      <div style="padding:18px 20px;background:linear-gradient(135deg,rgba(139,92,246,0.12),rgba(59,130,246,0.06));border-bottom:1px solid #e2e8f0;display:flex;align-items:center;gap:12px;">
-        <img src="${logoUrl}" alt="TitanTrades" style="width:38px;height:38px;border-radius:10px;display:block;object-fit:cover;">
+  <div style="background:rgba(24,7,12,.72);padding:24px 12px;font-family:Segoe UI,Tahoma,Geneva,Verdana,sans-serif;">
+    <div style="max-width:640px;margin:0 auto;background:rgba(24,7,12,.72);border:1px solid rgba(255,48,79,.30);border-radius:14px;overflow:hidden;">
+      <div style="padding:18px 20px;background:linear-gradient(135deg,rgba(139,92,246,0.12),rgba(59,130,246,0.06));border-bottom:1px solid rgba(255,48,79,.30);display:flex;align-items:center;gap:12px;">
+        <img src="${logoUrl}" alt="Ultra Options Theme" style="width:38px;height:38px;border-radius:10px;display:block;object-fit:cover;">
         <div>
-          <div style="font-size:14px;color:#475569;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;">TitanTrades</div>
-          <div style="font-size:18px;color:#0f172a;font-weight:800;margin-top:2px;">${safeTitle}</div>
+          <div style="font-size:14px;color:#475569;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;">Ultra Options Theme</div>
+          <div style="font-size:18px;color:#ffffff;font-weight:800;margin-top:2px;">${safeTitle}</div>
         </div>
       </div>
       <div style="padding:20px;">
-        <div style="color:#0f172a;font-size:14px;line-height:1.55;">${safeIntro}</div>
-        <div style="margin-top:14px;border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px;background:#ffffff;">
+        <div style="color:#ffffff;font-size:14px;line-height:1.55;">${safeIntro}</div>
+        <div style="margin-top:14px;border:1px solid rgba(255,48,79,.30);border-radius:12px;padding:14px 16px;background:rgba(24,7,12,.72);">
           <table style="width:100%;border-collapse:collapse;">
             ${list}
           </table>
         </div>
         <div style="margin-top:14px;color:#475569;font-size:13px;line-height:1.6;">${safeOutro}</div>
-        <div style="margin-top:18px;border-top:1px solid #e2e8f0;padding-top:14px;color:#94a3b8;font-size:12px;line-height:1.5;">
-          This is an automated email from TitanTrades. If you did not request this action, please contact support.
+        <div style="margin-top:18px;border-top:1px solid rgba(255,48,79,.30);padding-top:14px;color:#94a3b8;font-size:12px;line-height:1.5;">
+          This is an automated email from Ultra Options Theme. If you did not request this action, please review the account resources.
         </div>
       </div>
     </div>
@@ -230,9 +230,9 @@ function parseFrom(value) {
   if (match) {
     const name = String(match[1] || '').trim().replace(/^"|"$/g, '');
     const email = String(match[2] || '').trim();
-    return { name: name || 'TitanTrades', email };
+    return { name: name || 'Ultra Options Theme', email };
   }
-  return { name: 'TitanTrades', email: raw || 'noreply@titantrades.org' };
+  return { name: 'Ultra Options Theme', email: raw || 'noreply@ultra-options-theme.org' };
 }
 
 function brevoRequest({ apiKey, payload }) {
@@ -288,7 +288,7 @@ async function sendBrevoEmail({ to, subject, html }) {
     throw err;
   }
 
-  const fromRaw = process.env.EMAIL_FROM || 'TitanTrades <noreply@titantrades.org>';
+  const fromRaw = process.env.EMAIL_FROM || 'Ultra Options Theme <noreply@ultra-options-theme.org>';
   const sender = parseFrom(fromRaw);
 
   const payload = {
@@ -328,7 +328,7 @@ async function sendBrevoEmail({ to, subject, html }) {
 }
 
 async function sendBrandEmail({ to, subject, html }) {
-  const from = process.env.EMAIL_FROM || 'TitanTrades <noreply@titantrades.org>';
+  const from = process.env.EMAIL_FROM || 'Ultra Options Theme <noreply@ultra-options-theme.org>';
   const transporter = createMailerTransport();
   if (transporter) {
     try {
@@ -526,7 +526,7 @@ app.post('/api/auth/password-reset', async (req, res) => {
     const html = buildEmailHtml({
       req,
       title: 'Reset your password',
-      intro: `We received a request to reset the password for your TitanTrades account.`,
+      intro: `We received a request to reset the password for your Ultra Options Theme account.`,
       rows: [
         {
           label: 'Reset link',
@@ -538,7 +538,7 @@ app.post('/api/auth/password-reset', async (req, res) => {
 
     await sendBrandEmail({
       to: email,
-      subject: 'TitanTrades — Password reset request',
+      subject: 'Ultra Options Theme — Password reset request',
       html
     });
 
@@ -555,13 +555,13 @@ app.post('/api/auth/password-reset', async (req, res) => {
 
     if (code === 'email/not-configured') {
       status = 503;
-      message = 'Email service is not configured. Please contact support.';
+      message = 'Email service is not configured. Please review the account resources.';
     } else if (code === 'email/brevo-failed') {
       status = 502;
       message = 'Email service is temporarily unavailable. Please try again later.';
     } else if (lower.includes('key not found') || lower.includes('api-key') || lower.includes('api key')) {
       status = 503;
-      message = 'Email service is not configured. Please contact support.';
+      message = 'Email service is not configured. Please review the account resources.';
     }
 
     return res.status(status).json({ error: message, code: code || undefined });
@@ -623,7 +623,7 @@ app.post('/api/auth/email-verification', verifyUserToken, async (req, res) => {
     const html = buildEmailHtml({
       req,
       title: 'Verify your email address',
-      intro: `Please confirm your email address to unlock deposits, withdrawals, and trading on TitanTrades.`,
+      intro: `Please confirm your email address to unlock deposits, withdrawals, and trading on Ultra Options Theme.`,
       rows: [
         {
           label: 'Verification link',
@@ -635,7 +635,7 @@ app.post('/api/auth/email-verification', verifyUserToken, async (req, res) => {
 
     await sendBrandEmail({
       to: email,
-      subject: 'TitanTrades — Verify your email',
+      subject: 'Ultra Options Theme — Verify your email',
       html
     });
 
@@ -701,12 +701,12 @@ app.post('/api/deposits/notify', verifyUserToken, async (req, res) => {
         ...(address ? [{ label: 'Address', value: address }] : []),
         { label: 'Status', value: 'PENDING VERIFICATION' }
       ],
-      outro: `We will notify you once your deposit has been verified and credited. If you did not make this request, please contact support.`
+      outro: `We will notify you once your deposit has been verified and credited. If you did not make this request, please review the account resources.`
     });
 
     await sendBrandEmail({
       to: email,
-      subject: depositId ? `TitanTrades — Deposit confirmation received (${depositId})` : 'TitanTrades — Deposit confirmation received',
+      subject: depositId ? `Ultra Options Theme — Deposit confirmation received (${depositId})` : 'Ultra Options Theme — Deposit confirmation received',
       html
     });
 
@@ -747,18 +747,18 @@ app.post('/api/deposits/:id/send-approved-email', verifyAdminToken, async (req, 
     const html = buildEmailHtml({
       req,
       title: 'Deposit verified & credited',
-      intro: `Your TitanTrades deposit has been verified and credited to your account.`,
+      intro: `Your Ultra Options Theme deposit has been verified and credited to your account.`,
       rows: [
         { label: 'Deposit ID', value: id },
         { label: 'Amount', value: `${amount || 0} ${currency}` },
         { label: 'Status', value: 'CREDITED' }
       ],
-      outro: `You can view the updated balance in your dashboard. If you did not make this deposit, contact support immediately.`
+      outro: `You can view the updated balance in your dashboard. If you did not make this deposit, review the account resources immediately.`
     });
 
     await sendBrandEmail({
       to: email,
-      subject: `TitanTrades — Deposit verified (${id})`,
+      subject: `Ultra Options Theme — Deposit verified (${id})`,
       html
     });
 
@@ -907,7 +907,7 @@ app.post('/api/admin/users/:userId/send-verification-email', verifyAdminToken, a
     const html = buildEmailHtml({
       req,
       title: 'Verify your email address',
-      intro: `Please confirm your email address to unlock deposits, withdrawals, and trading on TitanTrades.`,
+      intro: `Please confirm your email address to unlock deposits, withdrawals, and trading on Ultra Options Theme.`,
       rows: [
         {
           label: 'Verification link',
@@ -919,7 +919,7 @@ app.post('/api/admin/users/:userId/send-verification-email', verifyAdminToken, a
 
     await sendBrandEmail({
       to: email,
-      subject: 'TitanTrades — Verify your email',
+      subject: 'Ultra Options Theme — Verify your email',
       html
     });
 
@@ -1081,20 +1081,20 @@ app.post('/api/withdrawal-requests', verifyUserToken, async (req, res) => {
     const html = buildEmailHtml({
       req,
       title: 'Withdrawal request received',
-      intro: `We received your TitanTrades withdrawal request. Our team is reviewing it now.`,
+      intro: `We received your Ultra Options Theme withdrawal request. Our team is reviewing it now.`,
       rows: [
         { label: 'Request ID', value: finalRequestId },
         { label: 'Amount', value: new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(parsedAmount) },
         { label: 'Method', value: String(details?.method || '—').toUpperCase() }
       ],
-      outro: `You will receive another email once it has been confirmed. If you have questions, contact support from your TitanTrades dashboard.`
+      outro: `You will receive another email once it has been confirmed. If you have questions, review the account resources from your Ultra Options Theme dashboard.`
     });
 
     let emailSent = false;
     try {
       await sendBrandEmail({
         to: email,
-        subject: `TitanTrades — Withdrawal request received (${finalRequestId})`,
+        subject: `Ultra Options Theme — Withdrawal request received (${finalRequestId})`,
         html
       });
 
@@ -1220,19 +1220,19 @@ app.post('/api/withdrawal-requests/:id/send-approved-email', verifyAdminToken, a
     const html = buildEmailHtml({
       req,
       title: 'Withdrawal confirmed',
-      intro: `Your TitanTrades withdrawal has been confirmed.`,
+      intro: `Your Ultra Options Theme withdrawal has been confirmed.`,
       rows: [
         { label: 'Request ID', value: requestId },
         { label: 'Amount', value: new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(amount) },
         { label: 'Method', value: String(method).toUpperCase() },
         { label: 'Status', value: 'CONFIRMED' }
       ],
-      outro: `If you did not request this withdrawal, contact support immediately.`
+      outro: `If you did not request this withdrawal, review the account resources immediately.`
     });
 
     await sendBrandEmail({
       to: email,
-      subject: `TitanTrades — Withdrawal confirmed (${requestId})`,
+      subject: `Ultra Options Theme — Withdrawal confirmed (${requestId})`,
       html
     });
 
