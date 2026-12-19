@@ -4,6 +4,7 @@ import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/fi
 import {
   collection,
   getDocs,
+  getDoc,
   updateDoc,
   doc,
   query,
@@ -85,21 +86,28 @@ async function renderKycRequests() {
     }
 }
 
-async function setKycStatus(uid, status) {
+async function setKycStatus(requestId, status) {
     try {
-        await updateDoc(doc(db, 'kycRequests', uid), {
+        const requestRef = doc(db, 'kycRequests', requestId);
+        const requestSnap = await getDoc(requestRef);
+        const requestData = requestSnap.exists() ? (requestSnap.data() || {}) : {};
+        const userUid = requestData.uid || requestId;
+
+        await updateDoc(requestRef, {
             status,
             reviewedAt: serverTimestamp(),
             reviewerUid: auth.currentUser?.uid || null
         });
         // Authoritative: users/{uid}.kycStatus (create/merge to ensure it exists)
         await setDoc(
-          doc(db, 'users', uid),
+          doc(db, 'users', userUid),
           { kycStatus: status, kycLastReviewedAt: serverTimestamp() },
           { merge: true }
         );
 
-        await renderKycRequests();
+        const list = document.getElementById('kyc-admin-list');
+        if (list) await renderAdminKyc('kyc-admin-list');
+        else await renderKycRequests();
     } catch (e) {
         console.error('Failed to update KYC status', e);
         alert('Failed to update status. Check your Firestore rules/admin privileges.');
@@ -110,7 +118,9 @@ window.approveKyc = (uid) => setKycStatus(uid, 'approved');
 window.rejectKyc  = (uid) => setKycStatus(uid, 'rejected');
 
 document.addEventListener('DOMContentLoaded', () => {
-    onAuthStateChanged(auth, () => renderKycRequests());
+    onAuthStateChanged(auth, (user) => {
+        if (user) renderAdminKyc('kyc-admin-list');
+    });
 });
 
 

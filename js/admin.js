@@ -38,6 +38,46 @@ import { firebaseConfig } from './firebase-config.js';
 // Add this import for the admin API configuration
 import { adminApiConfig } from './api-config.js';
 
+function safeToDate(value) {
+    if (!value) return null;
+    try {
+        if (typeof value.toDate === 'function') return value.toDate();
+        if (typeof value.seconds === 'number') return new Date(value.seconds * 1000);
+    } catch (e) {}
+    if (value instanceof Date) return Number.isNaN(value.getTime()) ? null : value;
+    const parsed = new Date(value);
+    return Number.isNaN(parsed.getTime()) ? null : parsed;
+}
+
+function formatDateSafe(value, fallback = 'N/A') {
+    const date = safeToDate(value);
+    return date ? date.toLocaleString() : fallback;
+}
+
+// Returns balance fields that keep totalDeposits + totalProfits - totalWithdrawals === targetBalance
+function buildConsistentBalanceFields(userData, targetBalance, extraWithdrawals = 0) {
+    const target = Math.max(0, Number(targetBalance) || 0);
+    const withdrawals = (Number(userData?.totalWithdrawals) || 0) + (Number(extraWithdrawals) || 0);
+    const currentProfits = Number(userData?.totalProfits) || 0;
+    const desired = target + withdrawals;
+    let totalProfits = currentProfits;
+    let totalDeposits;
+    if (desired >= currentProfits) {
+        totalDeposits = desired - currentProfits;
+    } else {
+        totalProfits = desired;
+        totalDeposits = 0;
+    }
+    return {
+        balance: target,
+        walletBalance: target,
+        accountBalance: target,
+        totalDeposits,
+        totalProfits,
+        totalWithdrawals: withdrawals
+    };
+}
+
 class EnhancedAdminDashboard {
     constructor() {
         this.app = getApps().length ? getApp() : initializeApp(firebaseConfig);
@@ -53,6 +93,15 @@ class EnhancedAdminDashboard {
         this.currentPage = 'dashboard';
         this.usersPerPage = 10;
         this.currentUserPage = 1;
+
+        // Selected user / financial table state
+        this.selectedUserId = null;
+        this.selectedUserEmail = '';
+        this.selectedPasswordUser = null;
+        this.selectedAccountUser = null;
+        this.selectedEntitlementsUser = null;
+        this.financialUsers = [];
+        this.hasUserFilter = false;
         
         // Add filtered collections
         this.filteredUsers = [];
@@ -672,8 +721,14 @@ class EnhancedAdminDashboard {
             editUserForm.addEventListener('submit', this.handleEditUser.bind(this));
         }
 
+        // Save button for Edit User modal
+        const saveUserChangesBtn = document.getElementById('saveUserChanges');
+        if (saveUserChangesBtn) {
+            saveUserChangesBtn.addEventListener('click', this.handleEditUser.bind(this));
+        }
+
         // User search
-        const userSearch = document.getElementById('userSearch');
+        const userSearch = document.getElementById('userSearch') || document.getElementById('userSearchInput');
         if (userSearch) {
             userSearch.addEventListener('input', this.handleUserSearch.bind(this));
         }
@@ -754,25 +809,24 @@ class EnhancedAdminDashboard {
         const transactionTypeFilter = document.getElementById('transactionTypeFilter');
         const transactionStatusFilter = document.getElementById('transactionStatusFilter');
         const transactionDateFilter = document.getElementById('transactionDateFilter');
-        
-        if (transactionTypeFilter) {
-            transactionTypeFilter.addEventListener('change', this.filterTransactions.bind(this));
-        }
-        
-        if (transactionStatusFilter) {
-            transactionStatusFilter.addEventListener('change', this.filterTransactions.bind(this));
-        }
-        
-        if (transactionDateFilter) {
-            transactionDateFilter.addEventListener('change', this.filterTransactions.bind(this));
-        }
-        
+        const transactionSearchInput = document.getElementById('transactionSearchInput');
+        const transactionDateFrom = document.getElementById('transactionDateFrom');
+        const transactionDateTo = document.getElementById('transactionDateTo');
+
+        const rerun = () => this.filterTransactions();
+        if (transactionTypeFilter) transactionTypeFilter.addEventListener('change', rerun);
+        if (transactionStatusFilter) transactionStatusFilter.addEventListener('change', rerun);
+        if (transactionDateFilter) transactionDateFilter.addEventListener('change', rerun);
+        if (transactionDateFrom) transactionDateFrom.addEventListener('change', rerun);
+        if (transactionDateTo) transactionDateTo.addEventListener('change', rerun);
+        if (transactionSearchInput) transactionSearchInput.addEventListener('input', rerun);
+
         // Transaction management buttons
         const addTransactionBtn = document.getElementById('addTransactionBtn');
         if (addTransactionBtn) {
             addTransactionBtn.addEventListener('click', this.openAddTransactionModal.bind(this));
         }
-        
+
         // Save transaction form
         const saveTransactionBtn = document.getElementById('saveTransactionBtn');
         if (saveTransactionBtn) {
@@ -817,8 +871,18 @@ class EnhancedAdminDashboard {
                 this.handleWithdrawalApproval(withdrawalId, 'rejected');
             }
         });
+
+        // Refresh withdrawals button
+        const refreshWithdrawalsBtn = document.getElementById('refreshWithdrawalsBtn');
+        if (refreshWithdrawalsBtn) {
+            refreshWithdrawalsBtn.addEventListener('click', async () => {
+                await this.loadWithdrawals();
+                await this.loadGlobalCotCode();
+                this.showNotification('Withdrawals refreshed', 'success');
+            });
+        }
     }
-    
+
     setupCotEventListeners() {
         const updateBtn = document.getElementById('updateGlobalCot');
         const generateBtn = document.getElementById('generateRandomGlobalCot');
@@ -924,7 +988,11 @@ class EnhancedAdminDashboard {
             });
             
             console.log('Users loaded:', this.users);
-            this.renderUsersTable();
+            if (this.hasUserFilter) {
+                this.filterUsers();
+            } else {
+                this.renderUsersTable();
+            }
             this.updateUserStats();
             
         } catch (error) {
@@ -1143,116 +1211,9 @@ class EnhancedAdminDashboard {
     }
     
     async loadUsersSection() {
-        try {
-            console.log('Starting to load users section...'); // Debug log
-            const usersSnapshot = await getDocs(collection(this.db, 'users'));
-            const tbody = document.getElementById('usersTableBody');
-            
-            console.log('Users table body element:', tbody); // Debug log
-            console.log('Users snapshot size:', usersSnapshot.size); // Debug log
-            
-            if (!tbody) {
-                console.error('usersTableBody element not found!');
-                return;
-            }
-            
-            if (usersSnapshot.empty) {
-                tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4">No users found</td></tr>';
-                console.log('No users found in database');
-                return;
-            }
-            
-            let html = '';
-            usersSnapshot.forEach(doc => {
-                const user = doc.data();
-                html += `
-                    <tr>
-                        <td>${user.email || 'N/A'}</td>
-                        <td>${user.displayName || user.firstName + ' ' + user.lastName || 'N/A'}</td>
-                        <td>$${(user.balance || 0).toFixed(2)}</td>
-                        <td><span class="badge bg-${user.isActive ? 'success' : 'danger'}">${user.isActive ? 'Active' : 'Inactive'}</span></td>
-                        <td>${user.createdAt ? new Date(user.createdAt).toLocaleDateString() : 'N/A'}</td>
-                        <td>
-                            <button class="btn btn-sm btn-primary me-1" onclick="adminDashboard.viewUser('${doc.id}')">
-                                <i class="fas fa-eye"></i>
-                            </button>
-                            <button class="btn btn-sm btn-warning me-1" onclick="adminDashboard.editUser('${doc.id}')">
-                                <i class="fas fa-edit"></i>
-                            </button>
-                        </td>
-                    </tr>
-                `;
-            });
-            
-            tbody.innerHTML = html;
-            console.log('Users table populated successfully'); // Debug log
-        } catch (error) {
-            console.error('Error loading users:', error);
-            const tbody = document.getElementById('usersTableBody');
-            if (tbody) {
-                tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-danger">Error loading users</td></tr>';
-            }
-        }
+        return this.loadUsers();
     }
-    
-       loadFinancialData() {
-        // Prevent duplicate loading
-        if (this.isLoadingFinancial) {
-            return;
-        }
-        this.isLoadingFinancial = true;
-        console.log('Loading financial data...');
-        
-        this.executeWithRetry(async () => {
-            if (!this.isOnline) {
-                throw new Error('No network connection');
-            }
 
-            // Load financial transactions
-            const transactionsQuery = query(
-                collection(this.db, 'transactions'),
-                limit(50)
-            );
-            
-            const transactionsSnapshot = await getDocs(transactionsQuery);
-            const transactions = [];
-            
-            transactionsSnapshot.forEach(doc => {
-                transactions.push({ id: doc.id, ...doc.data() });
-            });
-            
-            // Sort transactions by createdAt or timestamp, whichever exists
-            transactions.sort((a, b) => {
-                const aTime = a.createdAt || a.timestamp;
-                const bTime = b.createdAt || b.timestamp;
-                
-                if (!aTime || !bTime) return 0;
-                
-                // Handle both Firestore timestamps and regular dates
-                const aDate = aTime.toDate ? aTime.toDate() : new Date(aTime);
-                const bDate = bTime.toDate ? bTime.toDate() : new Date(bTime);
-                
-                return bDate - aDate; // Descending order
-            });
-            
-            // Update financial dashboard
-            this.updateFinancialStats(transactions);
-            this.renderFinancialTable(transactions);
-            
-            console.log('Financial data loaded successfully');
-        }, 'Financial data loading')
-        .catch(error => {
-            console.error('Failed to load financial data:', error);
-            this.showNotification('Failed to load financial data. Please check your connection.', 'error');
-            
-            // Show offline message or cached data
-            this.showOfflineFinancialData();
-        })
-        .finally(() => {
-            this.isLoadingFinancial = false;
-        });
-    }
-    
     async loadFundingData() {
         if (this.isLoadingFunding) {
             return;
@@ -1311,67 +1272,54 @@ class EnhancedAdminDashboard {
     }
     
     loadUserFinancialSection() {
-        // Prevent duplicate loading
         if (this.isLoadingUserFinancial) {
             return;
         }
         this.isLoadingUserFinancial = true;
         console.log('Loading user financial data...');
-        
-        this.executeWithRetry(async () => {
+
+        return this.executeWithRetry(async () => {
             if (!this.isOnline) {
                 throw new Error('No network connection');
             }
 
-            // Load all users with their financial data
-            const usersQuery = query(
-                collection(this.db, 'users'),
-                orderBy('createdAt', 'desc')
-            );
-            
-            const usersSnapshot = await getDocs(usersQuery);
-            const usersFinancialData = [];
-            
-            for (const userDoc of usersSnapshot.docs) {
-                const userData = userDoc.data();
-                const userId = userDoc.id;
-                
-                // Get user's transaction summary
-                const transactionsQuery = query(
-                    collection(this.db, 'transactions'),
-                    where('uid', '==', userId)
-                );
-                
-                const transactionsSnapshot = await getDocs(transactionsQuery);
-                let totalDeposits = 0;
-                let totalWithdrawals = 0;
-                let transactionCount = 0;
-                
-                transactionsSnapshot.forEach(doc => {
-                    const transaction = doc.data();
-                    transactionCount++;
-                    if (transaction.type === 'deposit' && transaction.status === 'completed') {
-                        totalDeposits += transaction.amount || 0;
-                    } else if (transaction.type === 'withdrawal' && transaction.status === 'completed') {
-                        totalWithdrawals += transaction.amount || 0;
-                    }
-                });
-                
-                usersFinancialData.push({
-                    id: userId,
-                    email: userData.email,
-                    displayName: userData.displayName || 'N/A',
-                    balance: userData.balance || 0,
-                    totalDeposits,
-                    totalWithdrawals,
-                    transactionCount,
-                    lastActivity: userData.lastActivity || userData.createdAt
-                });
+            let snapshot;
+            try {
+                snapshot = await getDocs(query(collection(this.db, 'users'), orderBy('createdAt', 'desc')));
+                if (snapshot.empty) {
+                    snapshot = await getDocs(query(collection(this.db, 'users'), limit(500)));
+                }
+            } catch (orderedError) {
+                snapshot = await getDocs(query(collection(this.db, 'users'), limit(500)));
             }
-            
-            // Render the user financial table
+
+            const usersFinancialData = [];
+            snapshot.forEach(userDoc => {
+                const userData = userDoc.data() || {};
+                usersFinancialData.push({
+                    id: userDoc.id,
+                    email: userData.email || 'N/A',
+                    displayName: userData.displayName || `${userData.firstName || ''} ${userData.lastName || ''}`.trim() || userData.fullName || 'N/A',
+                    balance: Number(userData.walletBalance ?? userData.balance ?? userData.accountBalance) || 0,
+                    totalDeposits: Number(userData.totalDeposits) || 0,
+                    totalProfits: Number(userData.totalProfits) || 0,
+                    totalWithdrawals: Number(userData.totalWithdrawals) || 0,
+                    status: userData.status || userData.accountStatus || 'active',
+                    role: userData.role || 'user',
+                    lastActivity: userData.lastActivity || userData.updatedAt || userData.createdAt
+                });
+            });
+
+            this.financialUsers = usersFinancialData;
             this.renderUserFinancialTable(usersFinancialData);
-            
+
+            if (this.selectedUserId) {
+                const selected = usersFinancialData.find(u => u.id === this.selectedUserId);
+                if (selected) {
+                    this.selectUserForFinancialManagement(selected.id, undefined, undefined, undefined, undefined, undefined, { scroll: false });
+                }
+            }
+
             console.log('User financial data loaded successfully');
         }, 'User financial data loading')
         .catch(error => {
@@ -1382,7 +1330,7 @@ class EnhancedAdminDashboard {
             this.isLoadingUserFinancial = false;
         });
     }
-    
+
     loadUserControlSection() {
         console.log('Loading user control section...');
         // Initialize the user control section
@@ -1420,16 +1368,18 @@ class EnhancedAdminDashboard {
     
     // Initialize password management tab
     initializePasswordManagement() {
-        // Reset the form state
-        document.getElementById('passwordUserSearch').value = '';
-        document.getElementById('newPasswordInput').value = '';
-        
+        // Reset the form state (guard elements that may not exist)
+        const searchInput = document.getElementById('passwordUserSearch');
+        if (searchInput) searchInput.value = '';
+        const newPasswordInput = document.getElementById('newPassword') || document.getElementById('newPasswordInput');
+        if (newPasswordInput) newPasswordInput.value = '';
+
         // Hide user info and actions initially
-        document.getElementById('passwordUserInfo').classList.add('d-none');
-        document.getElementById('passwordActions').classList.add('d-none');
-        document.getElementById('tempPasswordSection').classList.add('d-none');
-        document.getElementById('noPasswordUser').classList.remove('d-none');
-        
+        document.getElementById('passwordUserInfo')?.classList.add('d-none');
+        document.getElementById('passwordActions')?.classList.add('d-none');
+        document.getElementById('tempPasswordSection')?.classList.add('d-none');
+        document.getElementById('noPasswordUser')?.classList.remove('d-none');
+
         // Clear selected user
         this.selectedPasswordUser = null;
     }
@@ -1483,6 +1433,18 @@ class EnhancedAdminDashboard {
         if (restrictBtn) {
             restrictBtn.addEventListener('click', () => this.restrictUser());
         }
+
+        const sendResetBtn = document.getElementById('sendResetBtn');
+        if (sendResetBtn) {
+            sendResetBtn.addEventListener('click', () => {
+                const email = (document.getElementById('resetEmail')?.value || this.selectedPasswordUser?.email || '').trim();
+                if (!email) {
+                    this.showNotification('Please enter the user email', 'warning');
+                    return;
+                }
+                this.handlePasswordReset(this.selectedPasswordUser?.id || null, email);
+            });
+        }
     }
     
     renderUserFinancialTable(usersData) {
@@ -1491,34 +1453,27 @@ class EnhancedAdminDashboard {
             console.error('User financial table body not found');
             return;
         }
-        
-        // Hide loading spinner
-        const loadingSpinner = document.querySelector('#user-financial .loading-spinner');
-        if (loadingSpinner) {
-            loadingSpinner.style.display = 'none';
-        }
-        
-        if (usersData.length === 0) {
-            tableBody.innerHTML = '<tr><td colspan="8" class="text-center">No users found</td></tr>';
+
+        if (!usersData || usersData.length === 0) {
+            tableBody.innerHTML = '<tr><td colspan="6" class="text-center py-4">No users found</td></tr>';
             return;
         }
-        
+
         tableBody.innerHTML = usersData.map(user => {
-            const lastActivity = user.lastActivity ? 
-                (user.lastActivity.toDate ? user.lastActivity.toDate().toLocaleDateString() : 
-                 new Date(user.lastActivity).toLocaleDateString()) : 'Never';
-            
+            const balance = Number(user.balance) || 0;
+            const profits = Number(user.totalProfits) || 0;
+            const status = user.status || 'active';
+            const statusColor = status === 'active' ? 'success' : status === 'suspended' ? 'warning' : (status === 'blocked' || status === 'inactive') ? 'danger' : 'secondary';
+            const safeId = String(user.id || '').replace(/[^a-zA-Z0-9_-]/g, '');
             return `
                 <tr>
-                    <td>${user.email}</td>
-                    <td>${user.displayName}</td>
-                    <td>$${user.balance.toFixed(2)}</td>
-                    <td>$${user.totalDeposits.toFixed(2)}</td>
-                    <td>$${user.totalWithdrawals.toFixed(2)}</td>
-                    <td>${user.transactionCount}</td>
-                    <td>${lastActivity}</td>
+                    <td>${this.escapeHtml(user.email || 'N/A')}</td>
+                    <td>${this.escapeHtml(user.displayName || 'N/A')}</td>
+                    <td>$${balance.toFixed(2)}</td>
+                    <td>$${profits.toFixed(2)}</td>
+                    <td><span class="badge bg-${statusColor}">${this.escapeHtml(String(status))}</span></td>
                     <td>
-                        <button class="btn btn-primary btn-sm" onclick="adminDashboard.selectUserForFinancialManagement('${user.id}', '${user.email}', '${user.displayName}', ${user.balance}, ${user.totalDeposits}, ${user.totalWithdrawals})">
+                        <button class="btn btn-primary btn-sm" onclick="adminDashboard.selectUserForFinancialManagement('${safeId}')">
                             <i class="fas fa-edit me-1"></i>Manage
                         </button>
                     </td>
@@ -1773,70 +1728,157 @@ class EnhancedAdminDashboard {
 
     // User Management Methods
     async handleAddUser(e) {
-        e.preventDefault();
-        
-        try {
-            const formData = new FormData(e.target);
-            const userData = {
-                firstName: formData.get('firstName'),
-                lastName: formData.get('lastName'),
-                email: formData.get('email'),
-                role: formData.get('role'),
-                status: formData.get('status'),
-                balance: parseFloat(formData.get('balance')) || 0,
-                createdAt: serverTimestamp(),
-                createdBy: this.currentUser.uid
-            };
+        if (e && typeof e.preventDefault === 'function') e.preventDefault();
 
-            // Create user in Firebase Auth
+        const form = document.getElementById('addUserForm') || (e && e.target);
+        const readField = (name, fallbackId) => {
+            const byName = form && form.querySelector ? form.querySelector(`[name="${name}"]`) : null;
+            const el = byName || document.getElementById(fallbackId);
+            return el ? String(el.value || '').trim() : '';
+        };
+
+        try {
+            const firstName = readField('firstName', 'addUserFirstName');
+            const lastName = readField('lastName', 'addUserLastName');
+            const email = readField('email', 'addUserEmail');
+            const password = readField('password', 'addUserPassword');
+            const role = readField('role', 'addUserRole') || 'user';
+            const status = readField('status', 'addUserStatus') || 'active';
+            const startingBalance = Math.max(0, parseFloat(readField('balance', 'addUserBalance')) || 0);
+
+            if (!email || !password) {
+                throw new Error('Email and password are required');
+            }
+            if (password.length < 6) {
+                throw new Error('Password must be at least 6 characters');
+            }
+
             const userCredential = await createUserWithEmailAndPassword(
                 this.userMgmtAuth,
-                userData.email,
-                formData.get('password')
+                email,
+                password
             );
+            const newUid = userCredential.user.uid;
 
-            // Add user data to Firestore
-            await setDoc(doc(this.db, 'users', userCredential.user.uid), {
-                ...userData,
-                uid: userCredential.user.uid
+            const timestamp = serverTimestamp();
+            const balanceFields = buildConsistentBalanceFields({ totalDeposits: 0, totalProfits: 0, totalWithdrawals: 0 }, startingBalance);
+
+            await setDoc(doc(this.db, 'users', newUid), {
+                uid: newUid,
+                email,
+                firstName,
+                lastName,
+                displayName: `${firstName} ${lastName}`.trim() || email,
+                role,
+                status,
+                accountStatus: status,
+                isActive: status === 'active',
+                ...balanceFields,
+                kycStatus: 'unverified',
+                emailVerified: false,
+                createdAt: timestamp,
+                updatedAt: timestamp,
+                createdBy: this.currentUser?.uid || null
             });
+
+            await setDoc(doc(this.db, 'accounts', newUid), {
+                ...balanceFields,
+                currency: 'USD',
+                createdAt: timestamp,
+                updatedAt: timestamp,
+                lastAdminUpdate: timestamp
+            }, { merge: true });
+
+            try { await signOut(this.userMgmtAuth); } catch (_) {}
 
             this.showNotification('User created successfully', 'success');
             this.closeModal('addUserModal');
-            e.target.reset();
-            
+            if (form && typeof form.reset === 'function') form.reset();
+            this.loadUsers();
         } catch (error) {
             console.error('Add user error:', error);
-            this.showNotification(error.message, 'error');
+            this.showNotification(error.message || 'Failed to create user', 'error');
         }
     }
 
     async handleEditUser(e) {
-        e.preventDefault();
-        
+        if (e && typeof e.preventDefault === 'function') e.preventDefault();
+
+        const readVal = (id) => {
+            const el = document.getElementById(id);
+            return el ? String(el.value || '').trim() : '';
+        };
+
         try {
-            const formData = new FormData(e.target);
-            const userId = formData.get('userId');
-            
+            const userId = readVal('editUserId');
+            if (!userId) {
+                this.showNotification('No user selected', 'error');
+                return;
+            }
+
+            const userRef = doc(this.db, 'users', userId);
+            const userSnap = await getDoc(userRef);
+            if (!userSnap.exists()) {
+                this.showNotification('User not found', 'error');
+                return;
+            }
+            const userData = userSnap.data() || {};
+
+            const firstName = readVal('editUserFirstName');
+            const lastName = readVal('editUserLastName');
+            const email = readVal('editUserEmail');
+            const role = readVal('editUserRole') || 'user';
+            const status = readVal('editUserStatus') || 'active';
+            const balanceRaw = readVal('editUserBalance');
+
             const updateData = {
-                firstName: formData.get('firstName'),
-                lastName: formData.get('lastName'),
-                email: formData.get('email'),
-                role: formData.get('role'),
-                status: formData.get('status'),
-                balance: parseFloat(formData.get('balance')),
+                firstName,
+                lastName,
+                displayName: `${firstName} ${lastName}`.trim() || userData.displayName || email,
+                email,
+                role,
+                status,
+                accountStatus: status,
+                isActive: status === 'active',
                 updatedAt: serverTimestamp(),
-                updatedBy: this.currentUser.uid
+                updatedBy: this.currentUser?.uid || null
             };
 
-            await updateDoc(doc(this.db, 'users', userId), updateData);
-            
+            const parsedBalance = parseFloat(balanceRaw);
+            if (balanceRaw !== '' && Number.isFinite(parsedBalance)) {
+                Object.assign(updateData, buildConsistentBalanceFields(userData, parsedBalance));
+                updateData.balanceUpdatedAt = serverTimestamp();
+                updateData.lastAdminUpdate = serverTimestamp();
+            }
+
+            await updateDoc(userRef, updateData);
+
+            // Keep the mirrored accounts document in sync for the user dashboard
+            const accountRef = doc(this.db, 'accounts', userId);
+            const accountSnap = await getDoc(accountRef);
+            const merged = { ...userData, ...updateData };
+            const accountPayload = {
+                balance: Number(merged.walletBalance ?? merged.balance ?? 0) || 0,
+                walletBalance: Number(merged.walletBalance ?? merged.balance ?? 0) || 0,
+                accountBalance: Number(merged.accountBalance ?? merged.balance ?? 0) || 0,
+                totalDeposits: Number(merged.totalDeposits) || 0,
+                totalProfits: Number(merged.totalProfits) || 0,
+                totalWithdrawals: Number(merged.totalWithdrawals) || 0,
+                currency: 'USD',
+                updatedAt: serverTimestamp()
+            };
+            if (accountSnap.exists()) {
+                await updateDoc(accountRef, accountPayload);
+            } else {
+                await setDoc(accountRef, { ...accountPayload, createdAt: serverTimestamp(), lastAdminUpdate: serverTimestamp() }, { merge: true });
+            }
+
             this.showNotification('User updated successfully', 'success');
             this.closeModal('editUserModal');
-            
+            this.loadUsers();
         } catch (error) {
             console.error('Edit user error:', error);
-            this.showNotification(error.message, 'error');
+            this.showNotification(error.message || 'Failed to update user', 'error');
         }
     }
 
@@ -1960,25 +2002,27 @@ class EnhancedAdminDashboard {
     }
 
     handleUserSearch(e) {
-        const searchTerm = e.target.value.toLowerCase();
-        this.filteredUsers = this.users.filter(user => 
-            user.firstName?.toLowerCase().includes(searchTerm) ||
-            user.lastName?.toLowerCase().includes(searchTerm) ||
-            user.email?.toLowerCase().includes(searchTerm)
-        );
-        this.renderUsersTable();
+        this.filterUsers();
     }
 
     filterUsers() {
-        const statusFilter = document.getElementById('userStatusFilter').value;
-        const roleFilter = document.getElementById('userRoleFilter').value;
-        
+        const searchInput = document.getElementById('userSearchInput') || document.getElementById('userSearch');
+        const statusFilter = document.getElementById('userStatusFilter')?.value || '';
+        const roleFilter = document.getElementById('userRoleFilter')?.value || '';
+        const searchTerm = (searchInput?.value || '').toLowerCase().trim();
+
+        this.hasUserFilter = !!(searchTerm || statusFilter || roleFilter);
+
         this.filteredUsers = this.users.filter(user => {
-            const statusMatch = !statusFilter || user.status === statusFilter;
-            const roleMatch = !roleFilter || user.role === roleFilter;
-            return statusMatch && roleMatch;
+            const name = `${user.firstName || ''} ${user.lastName || ''} ${user.displayName || ''} ${user.fullName || ''}`.toLowerCase();
+            const email = String(user.email || '').toLowerCase();
+            const searchMatch = !searchTerm || name.includes(searchTerm) || email.includes(searchTerm);
+            const userStatus = user.status || 'active';
+            const statusMatch = !statusFilter || userStatus === statusFilter;
+            const roleMatch = !roleFilter || (user.role || 'user') === roleFilter;
+            return searchMatch && statusMatch && roleMatch;
         });
-        
+
         this.renderUsersTable();
     }
 
@@ -2052,55 +2096,73 @@ class EnhancedAdminDashboard {
             if (!withdrawalDoc.exists()) {
                 throw new Error('Withdrawal not found');
             }
-            
-            const withdrawalData = withdrawalDoc.data();
-            const userId = withdrawalData.userId || withdrawalData.uid;
+
+            const withdrawalData = withdrawalDoc.data() || {};
+            let userId = withdrawalData.userId || withdrawalData.uid || null;
             const amount = parseFloat(withdrawalData.amount) || 0;
+            const userEmail = withdrawalData.userEmail || withdrawalData.email || '';
+
+            if (!userId && userEmail) {
+                userId = await this.getUserUidByEmail(userEmail);
+            }
 
             if (!userId) {
-                console.warn(`Withdrawal ${withdrawalId} missing userId/uid, cannot create transaction.`);
-                this.showNotification('Withdrawal missing user id, cannot log transaction', 'error');
+                this.showNotification('Withdrawal missing user id, cannot process', 'error');
                 return;
             }
 
             await updateDoc(doc(this.db, 'withdrawal-requests', withdrawalId), {
                 status: status,
                 processedAt: serverTimestamp(),
-                processedBy: this.currentUser.uid
+                processedBy: this.currentUser?.uid || 'admin'
             });
 
             if (status === 'approved') {
                 const userRef = doc(this.db, 'users', userId);
-                const userDoc = await getDoc(userRef);
-                if (userDoc.exists()) {
-                    const userData = userDoc.data();
-                    const currentTotalWithdrawals = userData.totalWithdrawals || 0;
-                    const newTotalWithdrawals = currentTotalWithdrawals + amount;
-                    const newBalance = (userData.totalDeposits || 0) + (userData.totalProfits || 0) - newTotalWithdrawals;
+                const userSnap = await getDoc(userRef);
+                if (userSnap.exists()) {
+                    const userData = userSnap.data() || {};
+                    const fieldCandidates = [userData.walletBalance, userData.balance, userData.accountBalance]
+                        .map(Number)
+                        .filter(Number.isFinite);
+                    const totalsUnified = Math.max(0, (Number(userData.totalDeposits) || 0) + (Number(userData.totalProfits) || 0) - (Number(userData.totalWithdrawals) || 0));
+                    const currentBalance = Math.max(0, totalsUnified, ...fieldCandidates);
+                    const targetBalance = Math.max(0, currentBalance - amount);
+                    const balanceFields = buildConsistentBalanceFields(userData, targetBalance, amount);
+                    const timestamp = serverTimestamp();
 
-                    await updateDoc(userRef, {
-                        totalWithdrawals: newTotalWithdrawals,
-                        balance: Math.max(0, newBalance),
-                        balanceUpdatedAt: serverTimestamp(),
-                        updatedAt: serverTimestamp()
+                    const batch = writeBatch(this.db);
+                    batch.update(userRef, {
+                        ...balanceFields,
+                        balanceUpdatedAt: timestamp,
+                        tradingBalanceUpdatedAt: timestamp,
+                        updatedAt: timestamp,
+                        lastAdminUpdate: timestamp
                     });
-
-                    await addDoc(collection(this.db, 'transactions'), {
+                    batch.set(doc(this.db, 'accounts', userId), {
+                        ...balanceFields,
+                        currency: 'USD',
+                        updatedAt: timestamp,
+                        lastAdminUpdate: timestamp
+                    }, { merge: true });
+                    batch.set(doc(collection(this.db, 'transactions')), {
                         uid: userId,
                         userId: userId,
+                        userEmail: userEmail || userData.email || '',
                         type: 'withdrawal',
                         amount: amount,
                         status: 'completed',
-                        description: `Withdrawal approved by admin`,
-                        timestamp: serverTimestamp(),
-                        createdAt: serverTimestamp(),
+                        description: 'Withdrawal approved by admin',
+                        timestamp: timestamp,
+                        createdAt: timestamp,
                         withdrawalId: withdrawalId,
-                        processedBy: this.currentUser.uid
+                        processedBy: this.currentUser?.uid || 'admin'
                     });
+                    await batch.commit();
                 }
 
                 try {
-                    const token = await this.currentUser.getIdToken(true);
+                    const token = await this.getAdminAuthToken();
                     const emailRes = await fetch(`${adminApiConfig.baseUrl}/api/withdrawal-requests/${withdrawalId}/send-approved-email`, {
                         method: 'POST',
                         headers: { 'Authorization': `Bearer ${token}` }
@@ -2116,18 +2178,20 @@ class EnhancedAdminDashboard {
                 await addDoc(collection(this.db, 'transactions'), {
                     uid: userId,
                     userId: userId,
+                    userEmail: userEmail,
                     type: 'withdrawal',
                     amount: amount,
                     status: 'rejected',
-                    description: `Withdrawal declined by admin`,
+                    description: 'Withdrawal declined by admin',
                     timestamp: serverTimestamp(),
                     createdAt: serverTimestamp(),
                     withdrawalId: withdrawalId,
-                    processedBy: this.currentUser.uid
+                    processedBy: this.currentUser?.uid || 'admin'
                 });
             }
 
             this.showNotification(`Withdrawal ${status} successfully`, 'success');
+            await this.loadWithdrawals();
         } catch (error) {
             console.error('Withdrawal approval error:', error);
             this.showNotification(error.message, 'error');
@@ -2233,7 +2297,7 @@ class EnhancedAdminDashboard {
         }
         
         // Use filteredUsers if available, otherwise use all users
-        const usersToRender = this.filteredUsers.length > 0 ? this.filteredUsers : this.users;
+        const usersToRender = this.hasUserFilter ? this.filteredUsers : this.users;
         
         if (usersToRender.length === 0) {
             tableBody.innerHTML = `
@@ -2339,28 +2403,30 @@ class EnhancedAdminDashboard {
     renderTransactionsTable() {
         const tbody = document.getElementById('transactionsTableBody');
         if (!tbody) return;
-        
+
         const transactionsToRender = this.filteredTransactions || this.transactions;
-        
-        if (transactionsToRender.length === 0) {
+
+        if (!transactionsToRender || transactionsToRender.length === 0) {
             tbody.innerHTML = `
                 <tr>
-                    <td colspan="8" class="text-center py-4">
+                    <td colspan="9" class="text-center py-4">
                         <i class="fas fa-exchange-alt me-2"></i>No transactions found
                     </td>
                 </tr>
             `;
             return;
         }
-        
+
         tbody.innerHTML = transactionsToRender.map(transaction => `
             <tr>
-                <td>${transaction.id}</td>
-                <td>${transaction.userEmail || 'N/A'}</td>
-                <td><span class="badge bg-${this.getTransactionTypeColor(transaction.type)}">${transaction.type}</span></td>
-                <td>$${transaction.amount?.toFixed(2) || '0.00'}</td>
-                <td><span class="badge bg-${this.getTransactionStatusColor(transaction.status)}">${transaction.status}</span></td>
-                <td>${transaction.timestamp ? new Date(transaction.timestamp.toDate()).toLocaleString() : 'N/A'}</td>
+                <td>${this.escapeHtml(String(transaction.id || 'N/A'))}</td>
+                <td>${this.escapeHtml(String(transaction.userEmail || transaction.email || 'N/A'))}</td>
+                <td><span class="badge bg-${this.getTransactionTypeColor(transaction.type)}">${this.escapeHtml(String(transaction.type || 'N/A'))}</span></td>
+                <td>$${(Number(transaction.amount) || 0).toFixed(2)}</td>
+                <td>$${(Number(transaction.fee) || 0).toFixed(2)}</td>
+                <td><span class="badge bg-${this.getTransactionStatusColor(transaction.status)}">${this.escapeHtml(String(transaction.status || 'N/A'))}</span></td>
+                <td>${this.escapeHtml(String(transaction.method || 'N/A'))}</td>
+                <td>${formatDateSafe(transaction.timestamp || transaction.createdAt)}</td>
                 <td>
                     <div class="btn-group btn-group-sm">
                         <button class="btn btn-outline-primary" onclick="adminDashboard.viewTransaction('${transaction.id}')" title="View">
@@ -2412,7 +2478,7 @@ class EnhancedAdminDashboard {
                     <td>$${trade.currentPrice?.toFixed(5) || trade.entryPrice?.toFixed(5) || '0.00000'}</td>
                     <td class="${pnlClass}">${pnlSign}$${Math.abs(pnl).toFixed(2)}</td>
                     <td><span class="badge bg-${this.getTradeStatusColor(trade.status)}">${trade.status}</span></td>
-                    <td>${trade.timestamp ? new Date(trade.timestamp.toDate()).toLocaleString() : 'N/A'}</td>
+                    <td>${formatDateSafe(trade.timestamp || trade.createdAt)}</td>
                     <td>
                         <div class="btn-group btn-group-sm">
                             <button class="btn btn-outline-primary" onclick="adminDashboard.viewTrade('${trade.id}')" title="View">
@@ -2434,33 +2500,44 @@ class EnhancedAdminDashboard {
     renderWithdrawalsTable() {
         const tbody = document.getElementById('withdrawalsTableBody');
         if (!tbody) return;
-        
-        tbody.innerHTML = this.withdrawals.map(withdrawal => `
-            <tr>
-                <td>${withdrawal.id}</td>
-                <td>${withdrawal.userEmail || 'N/A'}</td>
-                <td>$${withdrawal.amount?.toFixed(2) || '0.00'}</td>
-                <td>${String(withdrawal.details?.method || withdrawal.method || 'N/A').toUpperCase()}</td>
-                <td><span class="badge bg-${this.getWithdrawalStatusColor(withdrawal.status)}">${withdrawal.status}</span></td>
-                <td>${withdrawal.requestDate ? new Date(withdrawal.requestDate.toDate()).toLocaleString() : 'N/A'}</td>
-                <td>
-                    ${withdrawal.status === 'pending' ? `
-                        <div class="btn-group btn-group-sm">
-                            <button class="btn btn-success approve-withdrawal" data-withdrawal-id="${withdrawal.id}">
-                                <i class="fas fa-check"></i> Approve
+
+        if (!this.withdrawals || this.withdrawals.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="7" class="text-center py-4"><i class="fas fa-info-circle me-2"></i>No withdrawal requests found</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = this.withdrawals.map(withdrawal => {
+            const method = withdrawal.method || withdrawal.withdrawalMethod || withdrawal.details?.method || 'N/A';
+            const address = withdrawal.address || withdrawal.walletAddress || withdrawal.details?.cryptoAddress || withdrawal.details?.accountNumber || 'N/A';
+            const date = formatDateSafe(withdrawal.requestDate || withdrawal.createdAt || withdrawal.timestamp);
+            const status = withdrawal.status || 'pending';
+            return `
+                <tr>
+                    <td>${date}</td>
+                    <td>${this.escapeHtml(String(withdrawal.userEmail || withdrawal.email || 'N/A'))}</td>
+                    <td>$${(Number(withdrawal.amount) || 0).toFixed(2)}</td>
+                    <td>${this.escapeHtml(String(method).toUpperCase())}</td>
+                    <td>${this.escapeHtml(String(address))}</td>
+                    <td><span class="badge bg-${this.getWithdrawalStatusColor(status)}">${this.escapeHtml(String(status))}</span></td>
+                    <td>
+                        ${status === 'pending' ? `
+                            <div class="btn-group btn-group-sm">
+                                <button class="btn btn-success approve-withdrawal" data-withdrawal-id="${withdrawal.id}">
+                                    <i class="fas fa-check"></i> Approve
+                                </button>
+                                <button class="btn btn-danger reject-withdrawal" data-withdrawal-id="${withdrawal.id}">
+                                    <i class="fas fa-times"></i> Reject
+                                </button>
+                            </div>
+                        ` : `
+                            <button class="btn btn-sm btn-outline-primary" onclick="adminDashboard.viewWithdrawal('${withdrawal.id}')">
+                                <i class="fas fa-eye"></i>
                             </button>
-                            <button class="btn btn-danger reject-withdrawal" data-withdrawal-id="${withdrawal.id}">
-                                <i class="fas fa-times"></i> Reject
-                            </button>
-                        </div>
-                    ` : `
-                        <button class="btn btn-sm btn-outline-primary" onclick="adminDashboard.viewWithdrawal('${withdrawal.id}')">
-                            <i class="fas fa-eye"></i>
-                        </button>
-                    `}
-                </td>
-            </tr>
-        `).join('');
+                        `}
+                    </td>
+                </tr>
+            `;
+        }).join('');
     }
 
     // Utility Methods
@@ -2508,33 +2585,37 @@ class EnhancedAdminDashboard {
     }
 
     updateDashboardStats() {
+        const setText = (id, text) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = text;
+        };
+
         // Update user stats
         const totalUsers = this.users.length;
-        const activeUsers = this.users.filter(user => user.status === 'active').length;
+        const activeUsers = this.users.filter(user => (user.status || 'active') === 'active').length;
+        const today = new Date();
         const newUsersToday = this.users.filter(user => {
-            if (!user.createdAt) return false;
-            const today = new Date();
-            const userDate = user.createdAt.toDate();
-            return userDate.toDateString() === today.toDateString();
+            const userDate = safeToDate(user.createdAt);
+            return !!userDate && userDate.toDateString() === today.toDateString();
         }).length;
 
-        document.getElementById('totalUsers').textContent = totalUsers;
-        document.getElementById('activeUsers').textContent = activeUsers;
-        document.getElementById('newUsersToday').textContent = newUsersToday;
+        setText('totalUsers', totalUsers);
+        setText('activeUsers', activeUsers);
+        setText('newUsersToday', newUsersToday);
 
         // Update trading stats
         const activeTrades = this.trades.filter(trade => trade.status === 'active').length;
-        const totalVolume = this.trades.reduce((sum, trade) => sum + (trade.amount || 0), 0);
-        const successRate = this.trades.length > 0 ? 
+        const totalVolume = this.trades.reduce((sum, trade) => sum + (Number(trade.amount) || 0), 0);
+        const successRate = this.trades.length > 0 ?
             (this.trades.filter(trade => trade.status === 'completed').length / this.trades.length * 100).toFixed(1) : 0;
 
-        document.getElementById('activeTrades').textContent = activeTrades;
-        document.getElementById('totalVolume').textContent = `$${totalVolume.toFixed(2)}`;
-        document.getElementById('successRate').textContent = `${successRate}%`;
+        setText('activeTrades', activeTrades);
+        setText('totalVolume', `$${totalVolume.toFixed(2)}`);
+        setText('successRate', `${successRate}%`);
 
         // Update withdrawal stats
         const pendingWithdrawals = this.withdrawals.filter(w => w.status === 'pending').length;
-        document.getElementById('pendingWithdrawals').textContent = pendingWithdrawals;
+        setText('pendingWithdrawals', pendingWithdrawals);
     }
 
     updateUserStats() {
@@ -2574,24 +2655,29 @@ class EnhancedAdminDashboard {
     }
 
     updateTradingStats() {
+        const setText = (id, text) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = text;
+        };
+
         const activeTrades = this.trades.filter(trade => trade.status === 'active').length;
+        const today = new Date();
         const dailyVolume = this.trades
             .filter(trade => {
-                if (!trade.timestamp) return false;
-                const today = new Date();
-                const tradeDate = trade.timestamp.toDate();
-                return tradeDate.toDateString() === today.toDateString();
+                const tradeDate = safeToDate(trade.timestamp || trade.createdAt);
+                return !!tradeDate && tradeDate.toDateString() === today.toDateString();
             })
-            .reduce((sum, trade) => sum + (trade.amount || 0), 0);
-        
+            .reduce((sum, trade) => sum + (Number(trade.amount) || 0), 0);
+
         const successfulTrades = this.trades.filter(trade => trade.status === 'completed').length;
         const successRate = this.trades.length > 0 ? (successfulTrades / this.trades.length * 100).toFixed(1) : 0;
-        const totalCommission = this.trades.reduce((sum, trade) => sum + (trade.commission || 0), 0);
+        const totalCommission = this.trades.reduce((sum, trade) => sum + (Number(trade.commission) || 0), 0);
 
-        document.getElementById('activeTradesCount').textContent = activeTrades;
-        document.getElementById('dailyVolumeAmount').textContent = `$${dailyVolume.toFixed(2)}`;
-        document.getElementById('successRatePercent').textContent = `${successRate}%`;
-        document.getElementById('totalCommissionAmount').textContent = `$${totalCommission.toFixed(2)}`;
+        setText('tradingActiveTradesCount', activeTrades);
+        setText('dailyVolumeAmount', `$${dailyVolume.toFixed(2)}`);
+        setText('successRatePercent', `${successRate}%`);
+        setText('totalCommissionAmount', `$${totalCommission.toFixed(2)}`);
+        setText('activeTradesCount', activeTrades);
     }
 
     updateWithdrawalNotifications(count) {
@@ -3485,9 +3571,14 @@ class EnhancedAdminDashboard {
         try {
             const userDoc = await getDoc(doc(this.db, 'users', userId));
             if (userDoc.exists()) {
-                const userData = userDoc.data();
-                this.populateUserDetailsModal(userData);
+                const userData = userDoc.data() || {};
+                this.selectedUserId = userId;
+                this.currentViewingUserId = userId;
+                this.selectedUserEmail = userData.email || '';
+                this.populateUserDetailsModal(userData, userId);
                 this.openModal('userDetailsModal');
+            } else {
+                this.showNotification('User not found', 'error');
             }
         } catch (error) {
             console.error('View user error:', error);
@@ -3509,30 +3600,40 @@ class EnhancedAdminDashboard {
         }
     }
 
-    populateUserDetailsModal(userData) {
+    populateUserDetailsModal(userData, userId) {
+        const safeUserData = userData || {};
+        const balanceValue = Number(safeUserData.walletBalance ?? safeUserData.balance ?? safeUserData.accountBalance) || 0;
         const elements = {
-            'userDetailName': `${userData.firstName || ''} ${userData.lastName || ''}`.trim() || 'N/A',
-            'userDetailEmail': userData.email || 'N/A',
-            'userDetailRole': userData.role || 'N/A',
-            'userDetailStatus': userData.status || 'N/A',
-            'userDetailBalance': `$${userData.balance?.toFixed(2) || '0.00'}`,
-            'userDetailCreated': userData.createdAt ? 
-                new Date(userData.createdAt.toDate()).toLocaleString() : 'N/A',
-            'currentBalance': `$${userData.balance?.toFixed(2) || '0.00'}`,
-            'totalDeposits': `$${userData.totalDeposits?.toFixed(2) || '0.00'}`,
-            'totalWithdrawals': `$${userData.totalWithdrawals?.toFixed(2) || '0.00'}`
+            'userDetailName': `${safeUserData.firstName || ''} ${safeUserData.lastName || ''}`.trim() || safeUserData.displayName || safeUserData.fullName || 'N/A',
+            'userDetailEmail': safeUserData.email || 'N/A',
+            'userDetailRole': safeUserData.role || 'user',
+            'userDetailStatus': safeUserData.status || safeUserData.accountStatus || 'active',
+            'userDetailBalance': `$${balanceValue.toFixed(2)}`,
+            'userDetailCreated': formatDateSafe(safeUserData.createdAt),
+            'currentBalance': `$${balanceValue.toFixed(2)}`,
+            'userDetailTotalDeposits': `$${(Number(safeUserData.totalDeposits) || 0).toFixed(2)}`,
+            'userDetailTotalWithdrawals': `$${(Number(safeUserData.totalWithdrawals) || 0).toFixed(2)}`
         };
-        
+
         Object.keys(elements).forEach(id => {
             const element = document.getElementById(id);
             if (element) {
                 element.textContent = elements[id];
             }
         });
-        
-        // Store current user ID for balance adjustment
-        this.currentViewingUserId = userData.uid || userData.id;
-        
+
+        // Store the selected user for balance adjustments
+        const uid = userId || this.currentViewingUserId || safeUserData.uid || safeUserData.id;
+        this.selectedUserId = uid;
+        this.currentViewingUserId = uid;
+        this.selectedUserEmail = safeUserData.email || '';
+
+        // Clear adjustment inputs
+        const amountEl = document.getElementById('adjustmentAmount');
+        const reasonEl = document.getElementById('adjustmentReason');
+        if (amountEl) amountEl.value = '';
+        if (reasonEl) reasonEl.value = '';
+
         // Setup balance adjustment event listeners
         this.setupBalanceAdjustmentEvents();
     }
@@ -3540,88 +3641,68 @@ class EnhancedAdminDashboard {
     setupBalanceAdjustmentEvents() {
         const addFundsBtn = document.getElementById('addFundsBtn');
         const subtractFundsBtn = document.getElementById('subtractFundsBtn');
-        
+        const modalInputs = { amountId: 'adjustmentAmount', reasonId: 'adjustmentReason' };
+
         if (addFundsBtn) {
-            addFundsBtn.onclick = () => this.adjustUserBalance('add');
+            addFundsBtn.onclick = () => this.adjustUserBalance('add', modalInputs);
         }
-        
+
         if (subtractFundsBtn) {
-            subtractFundsBtn.onclick = () => this.adjustUserBalance('subtract');
+            subtractFundsBtn.onclick = () => this.adjustUserBalance('subtract', modalInputs);
         }
     }
 
-    async adjustUserBalance(action) {
-        const amountInput = document.getElementById('balanceAdjustAmount');
-        const reasonInput = document.getElementById('balanceAdjustReason');
-        
+    async adjustUserBalance(action, inputIds = {}) {
+        const amountInput = document.getElementById(inputIds.amountId || 'balanceAdjustAmount');
+        const reasonInput = document.getElementById(inputIds.reasonId || 'balanceAdjustReason');
+
         if (!amountInput || !reasonInput) {
             this.showNotification('Error: Input fields not found', 'error');
             return;
         }
-        
+
         const amount = parseFloat(amountInput.value);
         const reason = reasonInput.value.trim();
-        
+
         if (!amount || amount <= 0) {
             this.showNotification('Please enter a valid amount', 'error');
             return;
         }
-        
+
         if (!reason) {
             this.showNotification('Please enter a reason for the adjustment', 'error');
             return;
         }
-        
-        if (!this.selectedUserId) {
+
+        const userId = this.selectedUserId || this.currentViewingUserId;
+        if (!userId) {
             this.showNotification('Please select a user first', 'error');
             return;
         }
-        
+
         try {
             const timestamp = serverTimestamp();
-            
-            // Get current user data
-            const userRef = doc(this.db, 'users', this.selectedUserId);
+            const userRef = doc(this.db, 'users', userId);
             const userDoc = await getDoc(userRef);
-            const userData = userDoc.exists() ? userDoc.data() : {};
-            
-            const currentDeposits = userData.totalDeposits || 0;
-            const currentProfits = userData.totalProfits || 0;
-            const currentBalance = userData.walletBalance || userData.balance || 0;
-            
-            // Calculate new values - UPDATE THE CALCULATION COMPONENTS
-            let newDeposits = currentDeposits;
-            let newProfits = currentProfits;
-            
-            if (action === 'add') {
-                // Add to deposits (this will increase calculated balance)
-                newDeposits = currentDeposits + amount;
-            } else {
-                // Subtract from deposits first, then profits if needed
-                if (currentDeposits >= amount) {
-                    newDeposits = currentDeposits - amount;
-                } else {
-                    // If not enough deposits, subtract remaining from profits
-                    const remaining = amount - currentDeposits;
-                    newDeposits = 0;
-                    newProfits = Math.max(0, currentProfits - remaining);
-                }
+            if (!userDoc.exists()) {
+                this.showNotification('User not found', 'error');
+                return;
             }
-            
-            // Calculate the new total balance using your preferred method
-            const newCalculatedBalance = newDeposits + newProfits;
-            
-            // Use batch write for atomic updates
+            const userData = userDoc.data() || {};
+            const userEmail = userData.email || this.selectedUserEmail || '';
+
+            const fieldCandidates = [userData.walletBalance, userData.balance, userData.accountBalance]
+                .map(Number)
+                .filter(Number.isFinite);
+            const totalsUnified = Math.max(0, (Number(userData.totalDeposits) || 0) + (Number(userData.totalProfits) || 0) - (Number(userData.totalWithdrawals) || 0));
+            const currentBalance = Math.max(0, totalsUnified, ...fieldCandidates);
+            const targetBalance = action === 'add' ? currentBalance + amount : Math.max(0, currentBalance - amount);
+            const balanceFields = buildConsistentBalanceFields(userData, targetBalance);
+
             const batch = writeBatch(this.db);
-            
-            // Update users collection - UPDATE THE COMPONENTS THAT FEED YOUR CALCULATION
+
             batch.update(userRef, {
-                totalDeposits: newDeposits,
-                totalProfits: newProfits,
-                // Also update these for consistency, but your dashboard will use the calculation
-                balance: newCalculatedBalance,
-                walletBalance: newCalculatedBalance,
-                accountBalance: newCalculatedBalance,
+                ...balanceFields,
                 updatedAt: timestamp,
                 balanceUpdatedAt: timestamp,
                 lastAdminUpdate: timestamp,
@@ -3632,43 +3713,19 @@ class EnhancedAdminDashboard {
                     admin: this.currentUser?.email || 'admin'
                 }
             });
-            
-            // Update accounts collection to match
-            const accountRef = doc(this.db, 'accounts', this.selectedUserId);
-            const accountDoc = await getDoc(accountRef);
-            
-            if (accountDoc.exists()) {
-                batch.update(accountRef, {
-                    totalDeposits: newDeposits,
-                    totalProfits: newProfits,
-                    balance: newCalculatedBalance,
-                    walletBalance: newCalculatedBalance,
-                    accountBalance: newCalculatedBalance,
-                    updatedAt: timestamp,
-                    lastAdminUpdate: timestamp,
-                    syncedFromUsers: true
-                });
-            } else {
-                batch.set(accountRef, {
-                    totalDeposits: newDeposits,
-                    totalProfits: newProfits,
-                    balance: newCalculatedBalance,
-                    walletBalance: newCalculatedBalance,
-                    accountBalance: newCalculatedBalance,
-                    currency: 'USD',
-                    createdAt: timestamp,
-                    updatedAt: timestamp,
-                    lastAdminUpdate: timestamp,
-                    syncedFromUsers: true
-                });
-            }
-            
-            // Create transaction record
-            const transactionRef = doc(collection(this.db, 'transactions'));
-            batch.set(transactionRef, {
-                uid: this.selectedUserId,
-                userId: this.selectedUserId,
-                userEmail: this.selectedUserEmail,
+
+            batch.set(doc(this.db, 'accounts', userId), {
+                ...balanceFields,
+                currency: 'USD',
+                updatedAt: timestamp,
+                lastAdminUpdate: timestamp,
+                syncedFromUsers: true
+            }, { merge: true });
+
+            batch.set(doc(collection(this.db, 'transactions')), {
+                uid: userId,
+                userId: userId,
+                userEmail: userEmail,
                 type: action === 'add' ? 'manual_adjustment_add' : 'manual_adjustment_subtract',
                 amount: amount,
                 status: 'completed',
@@ -3680,25 +3737,21 @@ class EnhancedAdminDashboard {
                 adminId: this.currentUser?.uid || 'admin',
                 adminEmail: this.currentUser?.email || 'admin'
             });
-            
-            // Execute all updates atomically
+
             await batch.commit();
-            
+
             this.showNotification(
                 `Balance ${action === 'add' ? 'increased' : 'decreased'} by $${amount.toFixed(2)}`,
                 'success'
             );
-            
-            // Clear the input fields
+
             amountInput.value = '';
             reasonInput.value = '';
-            
-            // Refresh displays
+
             await this.loadUserFinancialSection();
-            if (this.currentViewingUserId === this.selectedUserId) {
-                await this.refreshUserDetails(this.selectedUserId);
+            if (this.currentViewingUserId === userId) {
+                await this.refreshUserDetails(userId);
             }
-            
         } catch (error) {
             console.error('Error adjusting balance:', error);
             this.showNotification('Error adjusting balance: ' + error.message, 'error');
@@ -3946,24 +3999,39 @@ class EnhancedAdminDashboard {
     }
 
     filterTransactions() {
-        const typeFilter = document.getElementById('transactionTypeFilter').value;
-        const statusFilter = document.getElementById('transactionStatusFilter').value;
-        const dateFilter = document.getElementById('transactionDateFilter').value;
-        
+        const val = (id) => {
+            const el = document.getElementById(id);
+            return el ? String(el.value || '').trim() : '';
+        };
+        const typeFilter = val('transactionTypeFilter');
+        const statusFilter = val('transactionStatusFilter');
+        const dateFilter = val('transactionDateFilter');
+        const dateFrom = val('transactionDateFrom');
+        const dateTo = val('transactionDateTo');
+        const searchTerm = val('transactionSearchInput').toLowerCase();
+
         this.filteredTransactions = this.transactions.filter(transaction => {
             const typeMatch = !typeFilter || transaction.type === typeFilter;
             const statusMatch = !statusFilter || transaction.status === statusFilter;
-            
+            const email = String(transaction.userEmail || transaction.email || '').toLowerCase();
+            const searchMatch = !searchTerm || email.includes(searchTerm);
+
             let dateMatch = true;
-            if (dateFilter && transaction.timestamp) {
-                const transactionDate = transaction.timestamp.toDate();
-                const filterDate = new Date(dateFilter);
-                dateMatch = transactionDate.toDateString() === filterDate.toDateString();
+            const txDate = safeToDate(transaction.timestamp || transaction.createdAt);
+            const startOfDay = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+            if (dateFilter && txDate) {
+                dateMatch = txDate.toDateString() === new Date(dateFilter).toDateString();
             }
-            
-            return typeMatch && statusMatch && dateMatch;
+            if (dateFrom && txDate) {
+                dateMatch = dateMatch && txDate.getTime() >= startOfDay(new Date(dateFrom));
+            }
+            if (dateTo && txDate) {
+                dateMatch = dateMatch && txDate.getTime() <= startOfDay(new Date(dateTo)) + 24 * 60 * 60 * 1000 - 1;
+            }
+
+            return typeMatch && statusMatch && searchMatch && dateMatch;
         });
-        
+
         this.renderTransactionsTable();
     }
 }
@@ -4293,22 +4361,39 @@ window.openAdminProfile = function() {
 };
 
 // Add method to select user for financial management
-EnhancedAdminDashboard.prototype.selectUserForFinancialManagement = function(userId, userEmail, displayName, balance, totalDeposits, totalWithdrawals) {
+EnhancedAdminDashboard.prototype.selectUserForFinancialManagement = function(userId, userEmail, displayName, balance, totalDeposits, totalWithdrawals, options = {}) {
+    const record = (this.financialUsers || []).find(u => u.id === userId) || {};
+    const email = userEmail || record.email || '';
+    const name = displayName || record.displayName || 'N/A';
+    const bal = (balance !== undefined && Number.isFinite(Number(balance))) ? Number(balance) : Number(record.balance) || 0;
+    const dep = (totalDeposits !== undefined && Number.isFinite(Number(totalDeposits))) ? Number(totalDeposits) : Number(record.totalDeposits) || 0;
+    const wd = (totalWithdrawals !== undefined && Number.isFinite(Number(totalWithdrawals))) ? Number(totalWithdrawals) : Number(record.totalWithdrawals) || 0;
+    const profits = Number(record.totalProfits) || 0;
+
     // Store the selected user information
     this.selectedUserId = userId;
-    this.selectedUserEmail = userEmail;
-    
+    this.selectedUserEmail = email;
+
+    const setText = (id, text) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+    };
+
     // Update the financial management panel
-    document.getElementById('selectedUserName').textContent = `${displayName} (${userEmail})`;
-    document.getElementById('currentUserBalance').textContent = `$${balance.toFixed(2)}`;
-    document.getElementById('currentUserDeposits').textContent = `$${totalDeposits.toFixed(2)}`;
-    document.getElementById('currentUserWithdrawals').textContent = `$${totalWithdrawals.toFixed(2)}`;
-    
+    setText('selectedUserName', `${name} (${email})`);
+    setText('currentUserBalance', `$${bal.toFixed(2)}`);
+    setText('currentUserProfits', `$${profits.toFixed(2)}`);
+    setText('currentUserDeposits', `$${dep.toFixed(2)}`);
+    setText('currentUserWithdrawals', `$${wd.toFixed(2)}`);
+
     // Show the financial management panel
-    document.getElementById('financialManagementPanel').style.display = 'block';
-    
-    // Scroll to the panel
-    document.getElementById('financialManagementPanel').scrollIntoView({ behavior: 'smooth' });
+    const panel = document.getElementById('financialManagementPanel');
+    if (panel) {
+        panel.style.display = 'block';
+        if (options.scroll !== false) {
+            panel.scrollIntoView({ behavior: 'smooth' });
+        }
+    }
 };
 
 EnhancedAdminDashboard.prototype.addUserProfit = async function() {
@@ -4532,82 +4617,62 @@ EnhancedAdminDashboard.prototype.addUserDeposit = async function() {
 EnhancedAdminDashboard.prototype.setExactBalance = async function() {
     const amountInput = document.getElementById('exactBalanceAmount');
     const reasonInput = document.getElementById('exactBalanceReason');
-    
+
     if (!amountInput || !reasonInput) {
         this.showNotification('Error: Input fields not found', 'error');
         return;
     }
-    
+
     const exactAmount = parseFloat(amountInput.value);
     const reason = reasonInput.value.trim();
-    
-    if (exactAmount < 0) {
+
+    if (!Number.isFinite(exactAmount) || exactAmount < 0) {
         this.showNotification('Please enter a valid amount', 'error');
         return;
     }
-    
+
     if (!reason) {
         this.showNotification('Please enter a reason for setting exact balance', 'error');
         return;
     }
-    
+
     if (!this.selectedUserId) {
         this.showNotification('Please select a user first', 'error');
         return;
     }
-    
+
     try {
         const timestamp = serverTimestamp();
-        
-        // Use batch write for atomic updates
-        const batch = writeBatch(this.db);
-        
-        // Update users collection with exact values
         const userRef = doc(this.db, 'users', this.selectedUserId);
+        const userSnap = await getDoc(userRef);
+        if (!userSnap.exists()) {
+            this.showNotification('User not found', 'error');
+            return;
+        }
+        const userData = userSnap.data() || {};
+        const balanceFields = buildConsistentBalanceFields(userData, exactAmount);
+
+        const batch = writeBatch(this.db);
+
         batch.update(userRef, {
-            balance: exactAmount,
-            walletBalance: exactAmount,
-            accountBalance: exactAmount,
+            ...balanceFields,
             updatedAt: timestamp,
             balanceUpdatedAt: timestamp,
             lastAdminUpdate: timestamp
         });
-        
-        // Update accounts collection
-        const accountRef = doc(this.db, 'accounts', this.selectedUserId);
-        const accountDoc = await getDoc(accountRef);
-        
-        if (accountDoc.exists()) {
-            batch.update(accountRef, {
-                balance: exactAmount,
-                walletBalance: exactAmount,
-                accountBalance: exactAmount,
-                updatedAt: timestamp,
-                lastAdminUpdate: timestamp
-            });
-        } else {
-            const userDoc = await getDoc(userRef);
-            const userData = userDoc.exists() ? userDoc.data() : {};
-            
-            batch.set(accountRef, {
-                balance: exactAmount,
-                walletBalance: exactAmount,
-                accountBalance: exactAmount,
-                totalProfits: userData.totalProfits || 0,
-                totalDeposits: userData.totalDeposits || 0,
-                currency: 'USD',
-                createdAt: timestamp,
-                updatedAt: timestamp,
-                lastAdminUpdate: timestamp
-            });
-        }
-        
-        // Create transaction record
+
+        batch.set(doc(this.db, 'accounts', this.selectedUserId), {
+            ...balanceFields,
+            currency: 'USD',
+            updatedAt: timestamp,
+            lastAdminUpdate: timestamp
+        }, { merge: true });
+
         const transactionRef = doc(collection(this.db, 'transactions'));
         batch.set(transactionRef, {
             uid: this.selectedUserId,
             userId: this.selectedUserId,
-            userEmail: this.selectedUserEmail,
+            userEmail: this.selectedUserEmail || userData.email || '',
             type: 'admin_balance_set',
             amount: exactAmount,
             status: 'completed',
@@ -4618,22 +4683,22 @@ EnhancedAdminDashboard.prototype.setExactBalance = async function() {
             adminId: this.currentUser?.uid || 'admin',
             adminEmail: this.currentUser?.email || 'admin'
         });
-        
-        // Execute all updates atomically
+
         await batch.commit();
-        
+
         this.showNotification(
             `Balance set to exactly $${exactAmount.toFixed(2)}`,
             'success'
         );
-        
-        // Clear input fields
+
         amountInput.value = '';
         reasonInput.value = '';
-        
-        // Refresh user details
-        this.refreshUserDetails();
-        
+
+        await this.loadUserFinancialSection();
+        if (this.currentViewingUserId === this.selectedUserId) {
+            await this.refreshUserDetails(this.selectedUserId);
+        }
+
     } catch (error) {
         console.error('Error setting exact balance:', error);
         this.showNotification('Error setting balance: ' + error.message, 'error');
@@ -5029,7 +5094,8 @@ EnhancedAdminDashboard.prototype.deleteTradeRecord = async function(tradeId) {
 
 // User Account Control Functions - Real working prototype methods
 EnhancedAdminDashboard.prototype.searchUserForPassword = async function() {
-    const email = document.getElementById('passwordUserSearch').value.trim();
+    const emailInput = document.getElementById('passwordUserSearch');
+    const email = (emailInput ? emailInput.value : '').trim();
     if (!email) {
         this.showNotification('Please enter a user email', 'warning');
         return;
@@ -5038,27 +5104,36 @@ EnhancedAdminDashboard.prototype.searchUserForPassword = async function() {
     try {
         const userQuery = query(collection(this.db, 'users'), where('email', '==', email));
         const userSnapshot = await getDocs(userQuery);
-        
+
         if (userSnapshot.empty) {
             this.showNotification('User not found', 'error');
             return;
         }
 
-        const userData = userSnapshot.docs[0].data();
-        const userId = userSnapshot.docs[0].id;
-        
+        const userDoc = userSnapshot.docs[0];
+        const userData = userDoc.data() || {};
+        const userId = userDoc.id;
+
         this.selectedPasswordUser = { id: userId, ...userData };
-        
+
         // Update UI
-        document.getElementById('passwordUserName').textContent = userData.fullName || 'N/A';
-        document.getElementById('passwordUserEmail').textContent = userData.email;
-        document.getElementById('passwordUserStatus').textContent = userData.status || 'active';
-        document.getElementById('passwordUserStatus').className = `badge bg-${this.getStatusColor(userData.status)}`;
-        
-        document.getElementById('passwordUserInfo').classList.remove('d-none');
-        document.getElementById('passwordActions').classList.remove('d-none');
-        document.getElementById('noPasswordUser').classList.add('d-none');
-        
+        const status = userData.status || userData.accountStatus || 'active';
+        const name = userData.fullName || userData.displayName || `${userData.firstName || ''} ${userData.lastName || ''}`.trim() || 'N/A';
+        const setText = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+        setText('passwordUserName', name);
+        setText('passwordUserEmail', userData.email || email);
+        setText('passwordUserStatus', status);
+        setText('passwordUserLastLogin', userData.lastLogin ? formatDateSafe(userData.lastLogin) : 'Never');
+        const statusEl = document.getElementById('passwordUserStatus');
+        if (statusEl) statusEl.className = `badge bg-${this.getStatusColor(status)}`;
+
+        const resetEmailEl = document.getElementById('resetEmail');
+        if (resetEmailEl) resetEmailEl.value = userData.email || email;
+
+        document.getElementById('passwordUserInfo')?.classList.remove('d-none');
+        document.getElementById('passwordActions')?.classList.remove('d-none');
+        document.getElementById('noPasswordUser')?.classList.add('d-none');
+        document.getElementById('tempPasswordSection')?.classList.add('d-none');
     } catch (error) {
         console.error('Error searching user:', error);
         this.showNotification('Error searching for user', 'error');
@@ -5614,8 +5689,31 @@ EnhancedAdminDashboard.prototype.resetUserPassword = async function() {
     }
 };
 
+EnhancedAdminDashboard.prototype.updateUserPasswordViaApi = async function(userId, newPassword) {
+    try {
+        const token = await this.getAdminAuthToken();
+        if (!token) return { ok: false, error: 'Missing admin auth token' };
+        const baseUrl = adminApiConfig.baseUrl || '';
+        const res = await fetch(`${baseUrl}/api/users/${encodeURIComponent(userId)}/password`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({ newPassword })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+            return { ok: false, error: data?.error || res.statusText || 'Password update failed' };
+        }
+        return { ok: true };
+    } catch (error) {
+        return { ok: false, error: error?.message || 'Password update API unreachable' };
+    }
+};
+
 EnhancedAdminDashboard.prototype.generateTempPassword = async function() {
-    if (!this.selectedPasswordUser) {
+    if (!this.selectedPasswordUser?.id) {
         this.showNotification('Please search for a user first', 'warning');
         return;
     }
@@ -5623,29 +5721,42 @@ EnhancedAdminDashboard.prototype.generateTempPassword = async function() {
     try {
         // Generate a random temporary password
         const tempPassword = this.generateRandomPassword(12);
-        
+        const apiResult = await this.updateUserPasswordViaApi(this.selectedPasswordUser.id, tempPassword);
+
         // Update the user document with temporary password flag
         await updateDoc(doc(this.db, 'users', this.selectedPasswordUser.id), {
             tempPassword: tempPassword,
             tempPasswordCreated: serverTimestamp(),
-            requirePasswordChange: true
+            requirePasswordChange: true,
+            updatedAt: serverTimestamp()
         });
-        
+
         // Show the temporary password to admin
-        document.getElementById('tempPasswordDisplay').textContent = tempPassword;
-        document.getElementById('tempPasswordSection').classList.remove('d-none');
-        
-        this.showNotification('Temporary password generated successfully', 'success');
-        
+        const display = document.getElementById('tempPasswordDisplay');
+        if (display) display.textContent = tempPassword;
+        const emailEl = document.getElementById('tempPasswordUserEmail');
+        if (emailEl) emailEl.textContent = this.selectedPasswordUser.email || '';
+        document.getElementById('tempPasswordSection')?.classList.remove('d-none');
+        const newPasswordEl = document.getElementById('newPassword');
+        if (newPasswordEl) newPasswordEl.value = tempPassword;
+
+        this.showNotification(
+            apiResult.ok
+                ? 'Temporary password generated and applied'
+                : `Temporary password generated, but the auth password was not updated: ${apiResult.error}`,
+            apiResult.ok ? 'success' : 'warning'
+        );
+
         // Log the action
         await addDoc(collection(this.db, 'admin_logs'), {
             action: 'temp_password_generated',
             targetUserId: this.selectedPasswordUser.id,
             targetUserEmail: this.selectedPasswordUser.email,
-            adminId: this.currentUser.uid,
-            timestamp: serverTimestamp()
+            adminId: this.currentUser?.uid || null,
+            timestamp: serverTimestamp(),
+            details: { authPasswordUpdated: !!apiResult.ok }
         });
-        
+
     } catch (error) {
         console.error('Error generating temporary password:', error);
         this.showNotification('Error generating temporary password', 'error');
@@ -5653,12 +5764,13 @@ EnhancedAdminDashboard.prototype.generateTempPassword = async function() {
 };
 
 EnhancedAdminDashboard.prototype.setUserPassword = async function() {
-    if (!this.selectedPasswordUser) {
+    if (!this.selectedPasswordUser?.id) {
         this.showNotification('Please search for a user first', 'warning');
         return;
     }
 
-    const newPassword = document.getElementById('newPasswordInput').value.trim();
+    const newPasswordEl = document.getElementById('newPassword') || document.getElementById('newPasswordInput');
+    const newPassword = (newPasswordEl ? newPasswordEl.value : '').trim();
     if (!newPassword) {
         this.showNotification('Please enter a new password', 'warning');
         return;
@@ -5670,28 +5782,32 @@ EnhancedAdminDashboard.prototype.setUserPassword = async function() {
     }
 
     try {
-        // Update the user document with the new password hash
-        // Note: In a real implementation, you'd need to use Firebase Admin SDK server-side
-        // This is a simplified client-side approach
+        const apiResult = await this.updateUserPasswordViaApi(this.selectedPasswordUser.id, newPassword);
+        if (!apiResult.ok) {
+            this.showNotification(`Failed to update password: ${apiResult.error}`, 'error');
+            return;
+        }
+
         await updateDoc(doc(this.db, 'users', this.selectedPasswordUser.id), {
             passwordLastChanged: serverTimestamp(),
-            requirePasswordChange: false
+            requirePasswordChange: true,
+            tempPassword: newPassword,
+            updatedAt: serverTimestamp()
         });
-        
-        // Clear the input
-        document.getElementById('newPasswordInput').value = '';
-        
+
+        if (newPasswordEl) newPasswordEl.value = '';
+
         this.showNotification('Password updated successfully', 'success');
-        
+
         // Log the action
         await addDoc(collection(this.db, 'admin_logs'), {
             action: 'password_set',
             targetUserId: this.selectedPasswordUser.id,
             targetUserEmail: this.selectedPasswordUser.email,
-            adminId: this.currentUser.uid,
+            adminId: this.currentUser?.uid || null,
             timestamp: serverTimestamp()
         });
-        
+
     } catch (error) {
         console.error('Error setting password:', error);
         this.showNotification('Error setting password', 'error');
@@ -6183,5 +6299,213 @@ EnhancedAdminDashboard.prototype.backfillWithdrawalTransactions = async function
         this.showNotification('Backfill failed: ' + error.message, 'error');
     }
 };
+
+EnhancedAdminDashboard.prototype.openAddUserModal = function() {
+    const form = document.getElementById('addUserForm');
+    if (form) form.reset();
+    const balanceInput = document.getElementById('addUserBalance');
+    if (balanceInput) balanceInput.value = '0';
+    this.openModal('addUserModal');
+};
+
+EnhancedAdminDashboard.prototype.searchUsersForFinancial = function() {
+    const input = document.getElementById('userFinancialSearch');
+    const term = (input ? input.value : '').trim().toLowerCase();
+    const master = Array.isArray(this.financialUsers) ? this.financialUsers : [];
+    if (!master.length) {
+        this.loadUserFinancialSection();
+        return;
+    }
+    const filtered = term
+        ? master.filter(u => String(u.email || '').toLowerCase().includes(term) || String(u.displayName || '').toLowerCase().includes(term))
+        : master;
+    this.renderUserFinancialTable(filtered);
+};
+
+EnhancedAdminDashboard.prototype.refreshUserFinancialList = function() {
+    this.isLoadingUserFinancial = false;
+    return this.loadUserFinancialSection();
+};
+
+EnhancedAdminDashboard.prototype.refreshDashboard = async function() {
+    try {
+        await this.loadDashboardData();
+        this.showNotification('Dashboard refreshed', 'success');
+    } catch (error) {
+        console.error('Refresh dashboard error:', error);
+        this.showNotification('Failed to refresh dashboard', 'error');
+    }
+};
+
+EnhancedAdminDashboard.prototype.exportDashboardData = function() {
+    try {
+        const payload = {
+            exportedAt: new Date().toISOString(),
+            exportedBy: this.currentUser?.email || 'admin',
+            stats: {
+                totalUsers: this.users.length,
+                totalTrades: this.trades.length,
+                totalTransactions: this.transactions.length,
+                totalWithdrawals: this.withdrawals.length
+            },
+            users: this.users.map(u => ({
+                id: u.id,
+                email: u.email || '',
+                displayName: u.displayName || `${u.firstName || ''} ${u.lastName || ''}`.trim(),
+                role: u.role || 'user',
+                status: u.status || 'active',
+                balance: Number(u.walletBalance ?? u.balance ?? u.accountBalance) || 0,
+                totalDeposits: Number(u.totalDeposits) || 0,
+                totalProfits: Number(u.totalProfits) || 0,
+                totalWithdrawals: Number(u.totalWithdrawals) || 0
+            })),
+            trades: this.trades,
+            transactions: this.transactions,
+            withdrawals: this.withdrawals
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `ultra-admin-export-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        this.showNotification('Dashboard data exported', 'success');
+    } catch (error) {
+        console.error('Export dashboard error:', error);
+        this.showNotification('Failed to export dashboard data', 'error');
+    }
+};
+
+EnhancedAdminDashboard.prototype.searchUserForAccount = async function() {
+    const emailInput = document.getElementById('accountUserSearch');
+    const email = (emailInput ? emailInput.value : '').trim();
+    if (!email) {
+        this.showNotification('Please enter a user email', 'warning');
+        return;
+    }
+    try {
+        const userQuery = query(collection(this.db, 'users'), where('email', '==', email));
+        const userSnapshot = await getDocs(userQuery);
+        if (userSnapshot.empty) {
+            this.showNotification('User not found', 'error');
+            return;
+        }
+        const userDoc = userSnapshot.docs[0];
+        const userData = userDoc.data() || {};
+        this.selectedAccountUser = { id: userDoc.id, ...userData };
+
+        const status = userData.status || userData.accountStatus || 'active';
+        const name = userData.fullName || userData.displayName || `${userData.firstName || ''} ${userData.lastName || ''}`.trim() || 'N/A';
+        const setText = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+        setText('accountUserName', name);
+        setText('accountUserEmail', userData.email || email);
+        setText('accountUserStatus', status);
+        const statusEl = document.getElementById('accountUserStatus');
+        if (statusEl) statusEl.className = `badge bg-${this.getStatusColor(status)}`;
+        const balance = Number(userData.walletBalance ?? userData.balance ?? userData.accountBalance) || 0;
+        setText('accountUserBalance', balance.toFixed(2));
+        setText('accountUserJoined', formatDateSafe(userData.createdAt));
+
+        document.getElementById('accountUserInfo')?.classList.remove('d-none');
+        document.getElementById('accountActions')?.classList.remove('d-none');
+        document.getElementById('noAccountUser')?.classList.add('d-none');
+    } catch (error) {
+        console.error('Error searching user for account control:', error);
+        this.showNotification('Error searching for user', 'error');
+    }
+};
+
+EnhancedAdminDashboard.prototype.setUserAccountStatus = async function(status, actionLabel) {
+    if (!this.selectedAccountUser?.id) {
+        this.showNotification('Please search for a user first', 'warning');
+        return;
+    }
+    const userId = this.selectedAccountUser.id;
+    try {
+        const reasonInput = document.getElementById('restrictionReason');
+        const reason = reasonInput ? reasonInput.value.trim() : '';
+        const updates = {
+            status: status,
+            accountStatus: status,
+            isActive: status === 'active',
+            statusUpdatedAt: serverTimestamp(),
+            statusUpdatedBy: this.currentUser?.uid || 'admin',
+            updatedAt: serverTimestamp()
+        };
+        if (reason) updates.restrictionReason = reason;
+        if (status === 'active') updates.restrictionReason = reason || '';
+
+        await updateDoc(doc(this.db, 'users', userId), updates);
+        this.selectedAccountUser = { ...this.selectedAccountUser, ...updates, status: status };
+
+        const statusEl = document.getElementById('accountUserStatus');
+        if (statusEl) {
+            statusEl.textContent = status;
+            statusEl.className = `badge bg-${this.getStatusColor(status)}`;
+        }
+
+        // Best-effort: disable/enable the Firebase Auth account through the admin API
+        if (status === 'blocked' || status === 'suspended' || status === 'active') {
+            try {
+                const token = await this.getAdminAuthToken();
+                if (token) {
+                    await fetch(`${adminApiConfig.baseUrl}/api/users/${encodeURIComponent(userId)}/status`, {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${token}`
+                        },
+                        body: JSON.stringify({ disabled: status !== 'active' })
+                    });
+                }
+            } catch (e) {
+                console.warn('Auth status API unavailable (Firestore status still updated):', e);
+            }
+        }
+
+        try {
+            await addDoc(collection(this.db, 'admin_logs'), {
+                action: `account_${actionLabel}`,
+                targetUserId: userId,
+                targetUserEmail: this.selectedAccountUser.email || '',
+                reason: reason || '',
+                adminId: this.currentUser?.uid || null,
+                timestamp: serverTimestamp()
+            });
+        } catch (e) {}
+
+        this.showNotification(`User ${actionLabel} successfully`, 'success');
+        this.loadUsers();
+    } catch (error) {
+        console.error('Error updating account status:', error);
+        this.showNotification('Failed to update account status: ' + (error.message || error), 'error');
+    }
+};
+
+EnhancedAdminDashboard.prototype.activateUser = function() {
+    return this.setUserAccountStatus('active', 'activated');
+};
+
+EnhancedAdminDashboard.prototype.suspendUser = function() {
+    return this.setUserAccountStatus('suspended', 'suspended');
+};
+
+EnhancedAdminDashboard.prototype.blockUser = function() {
+    return this.setUserAccountStatus('blocked', 'blocked');
+};
+
+EnhancedAdminDashboard.prototype.restrictUser = function() {
+    return this.setUserAccountStatus('restricted', 'restricted');
+};
+
+// Global handlers referenced by inline onclick attributes in admin.html
+window.refreshDashboard = () => window.adminDashboard && window.adminDashboard.refreshDashboard();
+window.exportDashboardData = () => window.adminDashboard && window.adminDashboard.exportDashboardData();
+window.openAdminSettings = () => window.adminDashboard && window.adminDashboard.showSection('settings');
+window.searchUsersForFinancial = () => window.adminDashboard && window.adminDashboard.searchUsersForFinancial();
+window.refreshUserFinancialList = () => window.adminDashboard && window.adminDashboard.refreshUserFinancialList();
 
 export default EnhancedAdminDashboard;

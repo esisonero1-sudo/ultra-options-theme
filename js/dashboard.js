@@ -1,6 +1,6 @@
 // Dashboard functionality with real user data
 import { auth, db } from './firebase-config.js';
-import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+import { onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
 import { doc, getDoc, setDoc, onSnapshot, updateDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
 import FirebaseDatabaseService from './firebase-database.js';
 
@@ -348,6 +348,9 @@ class DashboardManager {
             avatarInitialElement.textContent = nameForInitial.charAt(0).toUpperCase();
         }
         
+        // Apply admin-controlled account status restrictions
+        this.applyAccountStatusGuard(userData);
+
         // Update account balance if present in user data
         const balanceFromUser = userData.walletBalance ?? userData.balance;
         if (balanceFromUser !== undefined) {
@@ -359,6 +362,55 @@ class DashboardManager {
             this.accountData.totalWithdrawals = userData.totalWithdrawals ?? this.accountData.totalWithdrawals;
             this.updateAccountSummary();
         }
+    }
+
+    applyAccountStatusGuard(userData) {
+        try {
+            const data = userData || {};
+            const status = String(data.status || data.accountStatus || '').toLowerCase();
+            const restrictedStatuses = ['blocked', 'suspended', 'restricted'];
+            let overlay = document.getElementById('ttAccountStatusOverlay');
+            if (!restrictedStatuses.includes(status)) {
+                if (overlay) overlay.remove();
+                try { document.body.style.overflow = ''; } catch (e) {}
+                return;
+            }
+
+            const titles = { blocked: 'Account Blocked', suspended: 'Account Suspended', restricted: 'Account Restricted' };
+            const defaults = {
+                blocked: 'Your account has been blocked by an administrator.',
+                suspended: 'Your account has been suspended by an administrator.',
+                restricted: 'Your account has been restricted by an administrator.'
+            };
+            const title = titles[status] || 'Account Restricted';
+            const message = data.restrictionReason ? String(data.restrictionReason) : defaults[status];
+
+            if (!overlay) {
+                overlay = document.createElement('div');
+                overlay.id = 'ttAccountStatusOverlay';
+                overlay.style.cssText = 'position:fixed;inset:0;z-index:20000;background:rgba(4,6,12,.94);display:flex;align-items:center;justify-content:center;padding:24px;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;';
+                document.body.appendChild(overlay);
+            }
+
+            overlay.innerHTML = `
+                <div style="max-width:460px;width:100%;background:#111827;border:1px solid rgba(255,48,79,.35);border-radius:14px;padding:28px;color:#fff;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.45);">
+                    <div style="font-size:34px;color:#ef4444;margin-bottom:10px;"><i class="fas fa-user-lock"></i></div>
+                    <h2 id="ttAccountStatusTitle" style="margin:0 0 10px;font-size:22px;"></h2>
+                    <p id="ttAccountStatusMessage" style="margin:0 0 18px;color:#cbd5e1;line-height:1.5;"></p>
+                    <button type="button" id="ttAccountStatusSignout" style="border:0;background:#ef4444;color:#fff;padding:10px 18px;border-radius:8px;font-weight:600;cursor:pointer;">Sign out</button>
+                </div>
+            `;
+            const titleEl = document.getElementById('ttAccountStatusTitle');
+            if (titleEl) titleEl.textContent = title;
+            const msgEl = document.getElementById('ttAccountStatusMessage');
+            if (msgEl) msgEl.textContent = message;
+            const btn = document.getElementById('ttAccountStatusSignout');
+            if (btn) btn.onclick = async () => {
+                try { await signOut(auth); } catch (e) {}
+                window.location.href = 'auth.html';
+            };
+            try { document.body.style.overflow = 'hidden'; } catch (e) {}
+        } catch (e) {}
     }
 
     // New method to setup real-time listeners

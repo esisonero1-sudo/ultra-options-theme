@@ -758,6 +758,7 @@ class FirebaseAuthService {
     const errorMessages = {
       'auth/user-not-found': 'No account found with this email address.',
       'auth/wrong-password': 'Incorrect password.',
+      'auth/user-disabled': 'This account has been disabled by an administrator.',
       'auth/email-already-in-use': 'An account with this email already exists.',
       'auth/weak-password': 'Password should be at least 6 characters.',
       'auth/invalid-email': 'Please enter a valid email address.',

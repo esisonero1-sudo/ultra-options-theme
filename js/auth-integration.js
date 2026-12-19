@@ -126,8 +126,42 @@ class AuthManager {
         this._userProfile = null;
         return;
       }
-      this._userProfile = snap.data() || null;
+      const data = snap.data() || {};
+      this._userProfile = data || null;
       this.ensureVerificationBanner();
+      this.enforceAccountRestriction(data);
+    });
+  }
+
+  getRestrictionFromProfile(data) {
+    if (!data || data.role === 'admin') return null;
+    const status = String(data.status || data.accountStatus || '').toLowerCase();
+    if (status === 'blocked' || status === 'suspended') return status;
+    return null;
+  }
+
+  async getAccountRestriction(user) {
+    if (!user?.uid) return null;
+    try {
+      const snap = await getDoc(doc(db, 'users', user.uid));
+      if (!snap.exists()) return null;
+      return this.getRestrictionFromProfile(snap.data() || {});
+    } catch (e) {
+      return null;
+    }
+  }
+
+  enforceAccountRestriction(data) {
+    const restriction = this.getRestrictionFromProfile(data);
+    if (!restriction || this._statusSignOutInFlight) return;
+    const path = String(window.location?.pathname || '').toLowerCase();
+    if (path.endsWith('auth.html') || path.endsWith('index.html') || path.endsWith('/') || path === '') return;
+    this._statusSignOutInFlight = true;
+    const message = `Your account has been ${restriction} by an administrator.`;
+    this.showMessage(message, 'error');
+    try { sessionStorage.setItem('tt_account_status_message', message); } catch (_) {}
+    Promise.resolve(FirebaseAuthService.signOut()).finally(() => {
+      setTimeout(() => { window.location.href = 'auth.html'; }, 1200);
     });
   }
 
@@ -525,6 +559,13 @@ class AuthManager {
         console.log('AuthManager: Firebase result:', result);
         
         if (result.success) {
+            const restriction = await this.getAccountRestriction(result.user);
+            if (restriction) {
+                await FirebaseAuthService.signOut();
+                this.showMessage(`Your account has been ${restriction} by an administrator.`, 'error');
+                return false;
+            }
+
             this.showMessage('Login successful! Redirecting...', 'success');
             
             // Update internal state
@@ -584,6 +625,13 @@ class AuthManager {
       }
 
       const user = result.user;
+      const restriction = await this.getAccountRestriction(user);
+      if (restriction) {
+        await FirebaseAuthService.signOut();
+        this.showMessage(`Your account has been ${restriction} by an administrator.`, 'error');
+        return false;
+      }
+
       this.currentUser = user;
       this.isLoggedIn = true;
       this.clearDemoMode();
@@ -638,6 +686,13 @@ class AuthManager {
       }
 
       const user = result.user;
+      const restriction = await this.getAccountRestriction(user);
+      if (restriction) {
+        await FirebaseAuthService.signOut();
+        this.showMessage(`Your account has been ${restriction} by an administrator.`, 'error');
+        return false;
+      }
+
       this.currentUser = user;
       this.isLoggedIn = true;
       this.clearDemoMode();
