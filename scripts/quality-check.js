@@ -13,7 +13,8 @@ const requiredStyles = [
   'css/vantage-theme.css',
   'css/vantage-refinement.css',
   'css/vantage-secondary.css',
-  'css/vantage-trading.css',\n  'css/admin-vantage-refinement.css'
+  'css/vantage-trading.css',
+  'css/admin-vantage-refinement.css'
 ];
 const errors = [];
 const check = (condition, message) => { if (!condition) errors.push(message); };
@@ -27,7 +28,8 @@ for (const file of requiredPages) {
   check(/name=["']viewport["']/i.test(html), file + ' is missing a viewport meta tag');
   for (const style of requiredStyles) {
     if (file === 'index.html' || file === 'auth.html') continue;
-    if (style === 'css/vantage-refinement.css' && file !== 'dashboard.html') continue;\n    if (style === 'css/admin-vantage-refinement.css' && file !== 'admin.html') continue;
+    if (style === 'css/vantage-refinement.css' && file !== 'dashboard.html') continue;
+    if (style === 'css/admin-vantage-refinement.css' && file !== 'admin.html') continue;
     if (style === 'css/vantage-secondary.css' && !['account.html','funding.html','withdrawal.html','history.html','profile.html','kyc-portal.html','wallet-portal.html'].includes(file)) continue;
     if (style === 'css/vantage-trading.css' && !['platform.html','trading-bots.html','prop-accounts.html','crypto-purchase-portal.html','forgot-password.html','reset-password.html'].includes(file)) continue;
     check(html.includes(style), file + ' does not load ' + style);
