@@ -3170,3 +3170,186 @@ html:root:root:root body:has(.hero-landing) .footer-section ul li a:hover {
     scroll-behavior: auto !important;
   }
 }
+
+
+/* Final responsive usability pass: desktop, tablet and narrow mobile. */
+html:root:root:root body:has(.hero-landing) {
+  overflow-x: hidden !important;
+}
+
+html:root:root:root body:has(.hero-landing) img,
+html:root:root:root body:has(.hero-landing) video,
+html:root:root:root body:has(.hero-landing) canvas,
+html:root:root:root body:has(.hero-landing) svg {
+  max-width: 100%;
+}
+
+html:root:root:root body:has(.hero-landing) .hero-cockpit,
+html:root:root:root body:has(.hero-landing) .home-hero-visual,
+html:root:root:root body:has(.hero-landing) .hero-content,
+html:root:root:root body:has(.hero-landing) .market-content,
+html:root:root:root body:has(.hero-landing) .presence-content,
+html:root:root:root body:has(.hero-landing) .assets-content,
+html:root:root:root body:has(.hero-landing) .security-content {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+html:root:root:root body:has(.hero-landing) .home-hero-image {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  object-fit: contain !important;
+}
+
+@media (max-width: 991.98px) {
+  html:root:root:root body:has(.hero-landing) .navbar .nav-container {
+    min-height: 76px !important;
+    flex-wrap: wrap !important;
+    padding: 8px 18px !important;
+    gap: 8px 12px !important;
+  }
+
+  html:root:root:root body:has(.hero-landing) .navbar .navbar-brand {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    max-width: calc(100% - 58px) !important;
+  }
+
+  html:root:root:root body:has(.hero-landing) .navbar .navbar-brand img {
+    max-width: min(150px, 32vw) !important;
+    max-height: 34px !important;
+  }
+
+  html:root:root:root body:has(.hero-landing) .navbar .logo-text {
+    font-size: 14px !important;
+    white-space: nowrap !important;
+  }
+
+  html:root:root:root body:has(.hero-landing) .navbar .navbar-toggler {
+    flex: 0 0 44px !important;
+    width: 44px !important;
+    height: 44px !important;
+    margin-left: auto !important;
+  }
+
+  html:root:root:root body:has(.hero-landing) .navbar-collapse {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    max-height: min(70vh, 560px) !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+    padding: 12px 14px 16px !important;
+    border: 1px solid #27272a !important;
+    border-radius: 0 0 12px 12px !important;
+    background: #09090b !important;
+  }
+
+  html:root:root:root body:has(.hero-landing) .navbar .nav-menu {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 2px !important;
+    margin: 0 !important;
+  }
+
+  html:root:root:root body:has(.hero-landing) .navbar .nav-link {
+    display: flex !important;
+    align-items: center !important;
+    min-height: 44px !important;
+    padding: 10px 8px !important;
+  }
+
+  html:root:root:root body:has(.hero-landing) .navbar .nav-buttons {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    width: 100% !important;
+    margin: 10px 0 0 !important;
+  }
+
+  html:root:root:root body:has(.hero-landing) .navbar .nav-buttons .btn {
+    width: 100% !important;
+    min-height: 44px !important;
+    justify-content: center !important;
+  }
+
+  html:root:root:root body:has(.hero-landing) .hero-landing .hero-content {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  html:root:root:root body:has(.hero-landing) .hero-landing .hero-cockpit {
+    width: 100% !important;
+    max-width: 720px !important;
+    margin: 0 auto !important;
+  }
+}
+
+@media (max-width: 767.98px) {
+  html:root:root:root body:has(.hero-landing) .navbar,
+  html:root:root:root body:has(.hero-landing) .navbar .nav-container {
+    min-height: 68px !important;
+  }
+
+  html:root:root:root body:has(.hero-landing) .navbar .nav-container {
+    padding: 6px 12px !important;
+    flex-wrap: wrap !important;
+  }
+
+  html:root:root:root body:has(.hero-landing) .navbar .navbar-brand {
+    max-width: calc(100% - 54px) !important;
+  }
+
+  html:root:root:root body:has(.hero-landing) .navbar .navbar-brand img {
+    max-width: min(112px, 29vw) !important;
+    max-height: 30px !important;
+  }
+
+  html:root:root:root body:has(.hero-landing) .navbar .logo-text {
+    font-size: 12px !important;
+    letter-spacing: -.02em !important;
+  }
+
+  html:root:root:root body:has(.hero-landing) .navbar .navbar-toggler {
+    width: 44px !important;
+    height: 44px !important;
+  }
+
+  html:root:root:root body:has(.hero-landing) .hero-landing .hero-container {
+    padding-right: max(16px, env(safe-area-inset-right)) !important;
+    padding-left: max(16px, env(safe-area-inset-left)) !important;
+  }
+
+  html:root:root:root body:has(.hero-landing) .hero-landing .hero-cockpit {
+    padding: 0 !important;
+  }
+
+  html:root:root:root body:has(.hero-landing) .home-market-image,
+  html:root:root:root body:has(.hero-landing) .presence-visual,
+  html:root:root:root body:has(.hero-landing) .assets-visual,
+  html:root:root:root body:has(.hero-landing) .security-visual {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  html:root:root:root body:has(.hero-landing) .home-insight-card img {
+    height: auto !important;
+    aspect-ratio: 16 / 9 !important;
+  }
+}
+
+@media (max-width: 380px) {
+  html:root:root:root body:has(.hero-landing) .navbar .navbar-brand img {
+    max-width: 88px !important;
+  }
+
+  html:root:root:root body:has(.hero-landing) .navbar .logo-text {
+    font-size: 11px !important;
+  }
+
+  html:root:root:root body:has(.hero-landing) .hero-landing .hero-title {
+    font-size: clamp(2rem, 9.5vw, 2.45rem) !important;
+  }
+}
