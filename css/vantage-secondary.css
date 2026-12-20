@@ -1,0 +1,679 @@
+/* Ultra Options secondary screens — VantageOptions-inspired design system.
+   This file is loaded after legacy stylesheets. It only styles existing page markup;
+   it does not rename form IDs, alter script order, or change application behavior. */
+
+.uo-secondary-page {
+  --uo-vantage-bg: #09090b;
+  --uo-vantage-surface: #111113;
+  --uo-vantage-surface-2: #18181b;
+  --uo-vantage-border: #29292f;
+  --uo-vantage-muted: #a1a1aa;
+  --uo-vantage-text: #f4f4f5;
+  --uo-vantage-red: #c1121f;
+  --uo-vantage-red-hover: #a30f1a;
+  min-width: 320px !important;
+  margin: 0 !important;
+  overflow-x: hidden !important;
+  background: var(--uo-vantage-bg) !important;
+  color: var(--uo-vantage-text) !important;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.uo-secondary-page *,
+.uo-secondary-page *::before,
+.uo-secondary-page *::after { box-sizing: border-box; }
+
+.uo-secondary-page h1,
+.uo-secondary-page h2,
+.uo-secondary-page h3,
+.uo-secondary-page h4,
+.uo-secondary-page h5 { color: #f4f4f5 !important; letter-spacing: -.025em; }
+
+.uo-secondary-page p { color: #a1a1aa; }
+.uo-secondary-page a { color: #fca5a5; text-decoration: none; }
+.uo-secondary-page a:hover { color: #fff; }
+
+.uo-secondary-page input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.uo-secondary-page select,
+.uo-secondary-page textarea {
+  max-width: 100%;
+  min-height: 40px;
+  border: 1px solid #3f3f46 !important;
+  border-radius: 8px !important;
+  background: #09090b !important;
+  color: #f4f4f5 !important;
+  box-shadow: none !important;
+  font: inherit;
+}
+
+.uo-secondary-page input::placeholder,
+.uo-secondary-page textarea::placeholder { color: #71717a !important; opacity: 1; }
+
+.uo-secondary-page input:focus,
+.uo-secondary-page select:focus,
+.uo-secondary-page textarea:focus {
+  border-color: #c1121f !important;
+  outline: 0 !important;
+  box-shadow: 0 0 0 3px rgba(193,18,31,.16) !important;
+}
+
+.uo-secondary-page label,
+.uo-secondary-page .form-label {
+  color: #d4d4d8 !important;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.uo-secondary-page .btn,
+.uo-secondary-page button:not(.tab-btn):not(.profile-nav-item) {
+  border-radius: 8px;
+}
+
+.uo-secondary-page .btn-primary,
+.uo-secondary-page .btn-primary:focus,
+.uo-secondary-page .btn-primary:active,
+.uo-secondary-page .action-button:not(.secondary) {
+  border: 1px solid var(--uo-vantage-red) !important;
+  background: var(--uo-vantage-red) !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+.uo-secondary-page .btn-primary:hover,
+.uo-secondary-page .action-button:not(.secondary):hover {
+  border-color: var(--uo-vantage-red-hover) !important;
+  background: var(--uo-vantage-red-hover) !important;
+}
+.uo-secondary-page .btn-secondary,
+.uo-secondary-page .action-button.secondary {
+  border: 1px solid #3f3f46 !important;
+  background: #27272a !important;
+  color: #e4e4e7 !important;
+}
+
+/* Account settings page */
+.uo-account-page .ultra-options-theme-header {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1000 !important;
+  border-bottom: 1px solid var(--uo-vantage-border) !important;
+  background: rgba(9,9,11,.97) !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(16px);
+}
+.uo-account-page .ultra-options-theme-header .header-container {
+  width: min(100%, 1180px) !important;
+  min-height: 66px !important;
+  margin: 0 auto !important;
+  padding: 10px 22px !important;
+  gap: 14px !important;
+}
+.uo-account-page .dashboard-logo { width: 34px !important; height: 34px !important; object-fit: contain; }
+.uo-account-page .brand-logo { color: #fff !important; font-size: 14px !important; font-weight: 800 !important; }
+.uo-account-page .brand-tagline { margin-top: 2px !important; color: #71717a !important; font-size: 9px !important; }
+.uo-account-page .user-info { gap: 12px; color: #d4d4d8; font-size: 11px; }
+.uo-account-page main.container { max-width: 1080px !important; padding: 24px 16px 44px !important; }
+.uo-account-page main.container > .row > .col-lg-8 { width: 100% !important; max-width: 820px !important; margin: 0 auto !important; }
+.uo-account-page .card {
+  margin-bottom: 14px !important;
+  padding: 18px !important;
+  border: 1px solid var(--uo-vantage-border) !important;
+  border-radius: 12px !important;
+  background: var(--uo-vantage-surface) !important;
+  color: var(--uo-vantage-text) !important;
+  box-shadow: none !important;
+}
+.uo-account-page .card h2 { margin-bottom: 14px !important; font-size: 17px !important; }
+.uo-account-page .card h3 { font-size: 13px !important; }
+.uo-account-page .card .small,
+.uo-account-page .text-secondary { color: #92929d !important; }
+
+/* Funding and withdrawal */
+.uo-funding-page .funding-container,
+.uo-withdrawal-page .withdrawal-container {
+  width: 100% !important;
+  min-height: 100vh;
+  padding: 24px 16px 46px !important;
+  background: radial-gradient(ellipse at 80% 0, rgba(127,29,29,.08), transparent 42%), #09090b !important;
+}
+.uo-funding-page .funding-container > .container,
+.uo-withdrawal-page .withdrawal-container > .container {
+  width: min(100%, 1080px) !important;
+  max-width: 1080px !important;
+  padding: 0 !important;
+}
+.uo-funding-page .back-button,
+.uo-withdrawal-page .back-button,
+.uo-history-page .back-btn,
+.uo-profile-page .profile-container .back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid #35353c;
+  border-radius: 8px;
+  background: #151519;
+  color: #d4d4d8 !important;
+  font-size: 11px;
+  font-weight: 650;
+}
+.uo-funding-page .funding-container h1,
+.uo-withdrawal-page .withdrawal-container h1 {
+  font-size: clamp(22px, 3vw, 29px) !important;
+  font-weight: 800 !important;
+}
+.uo-funding-page .funding-container .lead {
+  max-width: 650px;
+  margin: 0 auto;
+  color: #92929d !important;
+  font-size: 12px !important;
+}
+.uo-funding-page .funding-container .card,
+.uo-withdrawal-page .withdrawal-container .card,
+.uo-kyc-page .kyc-main .card {
+  overflow: hidden;
+  border: 1px solid var(--uo-vantage-border) !important;
+  border-radius: 12px !important;
+  background: var(--uo-vantage-surface) !important;
+  color: var(--uo-vantage-text) !important;
+  box-shadow: none !important;
+}
+.uo-funding-page .funding-container .card-header,
+.uo-withdrawal-page .withdrawal-container .card-header,
+.uo-kyc-page .kyc-main .card-header {
+  padding: 12px 16px !important;
+  border-bottom: 1px solid var(--uo-vantage-border) !important;
+  background: var(--uo-vantage-surface-2) !important;
+  color: #f4f4f5 !important;
+}
+.uo-funding-page .funding-container .card-header h4,
+.uo-withdrawal-page .withdrawal-container .card-header h3,
+.uo-kyc-page .kyc-main .card-header h5 {
+  margin: 0 !important;
+  font-size: 13px !important;
+  font-weight: 750 !important;
+}
+.uo-funding-page .funding-container .card-body,
+.uo-withdrawal-page .withdrawal-container .card-body,
+.uo-kyc-page .kyc-main .card-body { padding: 16px !important; }
+.uo-funding-page .method-card,
+.uo-withdrawal-page .method-card {
+  height: 100%;
+  padding: 14px !important;
+  border: 1px solid #303038 !important;
+  border-radius: 10px !important;
+  background: #141417 !important;
+  color: #e4e4e7 !important;
+  transition: border-color .16s ease, background .16s ease;
+}
+.uo-funding-page .method-card:hover,
+.uo-withdrawal-page .method-card:hover,
+.uo-funding-page .method-card.selected,
+.uo-withdrawal-page .method-card.selected {
+  border-color: rgba(193,18,31,.7) !important;
+  background: rgba(127,29,29,.12) !important;
+}
+.uo-funding-page .method-card h5,
+.uo-withdrawal-page .method-card h5 { margin: 7px 0 !important; font-size: 12px !important; }
+.uo-funding-page .method-card .small,
+.uo-withdrawal-page .method-card .small { color: #92929d !important; font-size: 10px !important; }
+.uo-funding-page .method-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin: 0 auto 8px;
+  border-radius: 9px;
+  background: rgba(193,18,31,.14);
+  color: #f87171;
+}
+.uo-funding-page .quick-amount { min-height: 36px; padding: 6px 11px !important; border: 1px solid #3f3f46 !important; background: #18181b !important; color: #e4e4e7 !important; font-size: 11px; }
+.uo-funding-page .quick-amount.selected { border-color: #c1121f !important; background: rgba(193,18,31,.15) !important; color: #fecaca !important; }
+.uo-funding-page .payment-form { margin-bottom: 14px; }
+.uo-funding-page .text-secondary,
+.uo-funding-page .text-muted { color: #92929d !important; }
+.uo-withdrawal-page #withdrawalPage .row.justify-content-center { margin-left: 0; margin-right: 0; }
+.uo-withdrawal-page #withdrawalPage .col-lg-8 { width: 100%; max-width: 760px; }
+.uo-withdrawal-page .card-header.bg-primary {
+  border-bottom: 1px solid rgba(248,113,113,.25) !important;
+  background: linear-gradient(110deg,#671919,#9f1d25) !important;
+}
+.uo-withdrawal-page .balance-display {
+  margin-bottom: 18px !important;
+  padding: 14px 16px !important;
+  border: 1px solid rgba(193,18,31,.35) !important;
+  border-radius: 10px !important;
+  background: rgba(127,29,29,.12) !important;
+  color: #f4f4f5 !important;
+}
+.uo-withdrawal-page .balance-display h5 { color: #a1a1aa !important; font-size: 11px !important; }
+.uo-withdrawal-page .balance-display h2 { font-size: 23px !important; font-weight: 800 !important; }
+.uo-withdrawal-page .form-text { color: #92929d !important; font-size: 10px !important; }
+
+/* Account history */
+.uo-history-page .history-container {
+  width: min(100%, 1120px) !important;
+  margin: 0 auto !important;
+  padding: 24px 18px 44px !important;
+  color: #f4f4f5 !important;
+}
+.uo-history-page .history-header { margin: 18px 0 16px !important; }
+.uo-history-page .history-header h1 { font-size: clamp(22px, 3vw, 28px) !important; font-weight: 800 !important; }
+.uo-history-page .history-header p { margin: 5px 0 0 !important; color: #92929d !important; font-size: 11px !important; }
+.uo-history-page .history-tabs {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 12px !important;
+  padding: 4px;
+  border: 1px solid #29292f;
+  border-radius: 10px;
+  background: #111113;
+}
+.uo-history-page .history-tabs .tab-btn {
+  flex: 1 1 0;
+  min-height: 38px;
+  padding: 7px 10px !important;
+  border: 1px solid transparent !important;
+  border-radius: 7px !important;
+  background: transparent !important;
+  color: #a1a1aa !important;
+  font-size: 11px !important;
+  font-weight: 650 !important;
+}
+.uo-history-page .history-tabs .tab-btn.active {
+  border-color: rgba(193,18,31,.35) !important;
+  background: rgba(193,18,31,.14) !important;
+  color: #fecaca !important;
+}
+.uo-history-page .history-table,
+.uo-history-page .table-container {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #29292f !important;
+  border-radius: 10px !important;
+  background: #111113 !important;
+}
+.uo-history-page .table-container { overflow-x: auto !important; }
+.uo-history-page table { min-width: 680px; margin: 0 !important; color: #e4e4e7 !important; }
+.uo-history-page .table thead th {
+  padding: 10px 12px !important;
+  border-color: #29292f !important;
+  background: #18181b !important;
+  color: #a1a1aa !important;
+  font-size: 9px !important;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.uo-history-page .table tbody td {
+  padding: 10px 12px !important;
+  border-color: #27272a !important;
+  color: #e4e4e7 !important;
+  font-size: 11px !important;
+}
+.uo-history-page .loading-row,
+.uo-history-page .no-data { color: #92929d !important; }
+
+/* Profile settings */
+.uo-profile-page .navbar {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1000 !important;
+  min-height: 62px;
+  border-bottom: 1px solid #29292f !important;
+  background: rgba(9,9,11,.97) !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(16px);
+}
+.uo-profile-page .nav-container {
+  width: min(100%, 1220px) !important;
+  margin: 0 auto !important;
+  padding: 10px 18px !important;
+}
+.uo-profile-page .nav-logo a { color: #fff !important; }
+.uo-profile-page .nav-logo i { color: #f87171 !important; font-size: 21px !important; }
+.uo-profile-page .logo-text { color: #fff !important; font-size: 13px !important; font-weight: 750; }
+.uo-profile-page .profile-container {
+  display: grid !important;
+  grid-template-columns: 218px minmax(0,1fr) !important;
+  align-items: start;
+  gap: 14px !important;
+  width: min(100%, 1220px) !important;
+  margin: 0 auto !important;
+  padding: 20px 18px 40px !important;
+}
+.uo-profile-page .profile-sidebar,
+.uo-profile-page .profile-main { min-width: 0; }
+.uo-profile-page .profile-nav {
+  position: sticky;
+  top: 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 9px;
+  border: 1px solid #29292f;
+  border-radius: 11px;
+  background: #111113;
+}
+.uo-profile-page .profile-nav-item {
+  display: flex !important;
+  align-items: center;
+  gap: 9px;
+  min-height: 38px;
+  padding: 8px 10px !important;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: #b4b4bc !important;
+  font-size: 11px !important;
+  font-weight: 600;
+  white-space: normal;
+}
+.uo-profile-page .profile-nav-item.active,
+.uo-profile-page .profile-nav-item:hover {
+  border-color: rgba(193,18,31,.25);
+  background: rgba(193,18,31,.13);
+  color: #fecaca !important;
+}
+.uo-profile-page .profile-nav-item i { width: 15px; color: #f87171; }
+.uo-profile-page .profile-nav .back-btn { margin-top: 5px; }
+.uo-profile-page .profile-tab {
+  margin-bottom: 12px;
+  padding: 17px;
+  border: 1px solid #29292f;
+  border-radius: 11px;
+  background: #111113;
+}
+.uo-profile-page .profile-tab:not(.active) { display: none !important; }
+.uo-profile-page .profile-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #29292f;
+}
+.uo-profile-page .profile-header h2 { margin: 0; font-size: 16px !important; }
+.uo-profile-page .profile-form,
+.uo-profile-page .security-form,
+.uo-profile-page .settings-section { min-width: 0; }
+.uo-profile-page .form-row {
+  display: grid !important;
+  grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  gap: 12px !important;
+  margin: 0 0 11px !important;
+}
+.uo-profile-page .form-group { min-width: 0; margin: 0 0 10px !important; }
+.uo-profile-page .form-group label { margin-bottom: 5px !important; color: #a1a1aa !important; font-size: 10px !important; }
+.uo-profile-page .form-group input,
+.uo-profile-page .form-group select { min-height: 39px !important; padding: 8px 10px !important; font-size: 13px !important; }
+.uo-profile-page .settings-section {
+  margin: 0 0 12px;
+  padding: 13px;
+  border: 1px solid #29292f;
+  border-radius: 9px;
+  background: #141417;
+}
+.uo-profile-page .settings-section h3,
+.uo-profile-page .security-section h3 { font-size: 13px !important; }
+.uo-profile-page .setting-item { display: flex; align-items: center; gap: 10px; padding: 7px 0; color: #d4d4d8; font-size: 11px; }
+.uo-profile-page .filter-controls select { min-height: 36px; font-size: 11px; }
+.uo-profile-page .transaction-list,
+.uo-profile-page .trade-list { overflow-x: auto; }
+
+/* Identity verification */
+.uo-kyc-page .kyc-header {
+  border-bottom: 1px solid #29292f !important;
+  background: #09090b !important;
+  box-shadow: none !important;
+}
+.uo-kyc-page .kyc-header .container,
+.uo-kyc-page .kyc-main .container { width: min(100%, 1050px) !important; max-width: 1050px !important; }
+.uo-kyc-page .kyc-header .header-content { min-height: 66px; gap: 14px; }
+.uo-kyc-page .header-title h1 { font-size: 18px !important; }
+.uo-kyc-page .header-title p { color: #92929d !important; font-size: 10px !important; }
+.uo-kyc-page .kyc-main { padding: 20px 0 42px !important; background: #09090b !important; }
+.uo-kyc-page .kyc-status-card,
+.uo-kyc-page .benefits-section,
+.uo-kyc-page .requirements-section,
+.uo-kyc-page .action-section {
+  border: 1px solid #29292f !important;
+  border-radius: 11px !important;
+  background: #111113 !important;
+  box-shadow: none !important;
+}
+.uo-kyc-page .kyc-status-card { padding: 16px !important; }
+.uo-kyc-page .status-info h2 { font-size: 16px !important; }
+.uo-kyc-page .status-info p,
+.uo-kyc-page .benefit-content p,
+.uo-kyc-page .requirement-content p { color: #92929d !important; font-size: 10px !important; }
+.uo-kyc-page .benefits-section,
+.uo-kyc-page .requirements-section,
+.uo-kyc-page .action-section { margin-top: 12px !important; padding: 14px !important; }
+.uo-kyc-page .benefits-section h3,
+.uo-kyc-page .requirements-section h3 { font-size: 14px !important; }
+.uo-kyc-page .benefits-grid { gap: 8px !important; }
+.uo-kyc-page .benefit-item,
+.uo-kyc-page .requirement-item {
+  border: 1px solid #29292f !important;
+  border-radius: 9px !important;
+  background: #141417 !important;
+}
+.uo-kyc-page .requirement-content h4,
+.uo-kyc-page .benefit-content h4 { font-size: 11px !important; }
+.uo-kyc-page .requirements-section .card { border-radius: 9px !important; }
+.uo-kyc-page .requirements-section .text-muted { color: #92929d !important; }
+.uo-kyc-page .modal-content {
+  border: 1px solid #3f3f46 !important;
+  border-radius: 12px !important;
+  background: #111113 !important;
+  color: #f4f4f5 !important;
+}
+.uo-kyc-page .modal-header { border-bottom-color: #29292f !important; }
+.uo-kyc-page .modal-body { color: #d4d4d8 !important; }
+
+/* Wallet portal */
+.uo-wallet-page .wallet-portal-container { min-height: 100vh; background: #09090b !important; }
+.uo-wallet-page .portal-header {
+  border-bottom: 1px solid #29292f !important;
+  background: #09090b !important;
+  box-shadow: none !important;
+}
+.uo-wallet-page .portal-header .header-content {
+  width: min(100%, 1080px) !important;
+  min-height: 72px;
+  margin: 0 auto !important;
+  padding: 12px 18px !important;
+}
+.uo-wallet-page .portal-header h1 { font-size: 20px !important; font-weight: 800 !important; }
+.uo-wallet-page .portal-header p { color: #92929d !important; font-size: 10px !important; }
+.uo-wallet-page .portal-main {
+  width: min(100%, 1080px) !important;
+  margin: 0 auto !important;
+  padding: 22px 18px 42px !important;
+}
+.uo-wallet-page .connection-methods,
+.uo-wallet-page .git-integration,
+.uo-wallet-page .status-card {
+  border: 1px solid #29292f !important;
+  border-radius: 11px !important;
+  background: #111113 !important;
+  box-shadow: none !important;
+}
+.uo-wallet-page .method-tabs {
+  gap: 5px !important;
+  padding: 5px !important;
+  border-bottom: 1px solid #29292f !important;
+}
+.uo-wallet-page .method-tabs .tab-btn {
+  min-height: 36px;
+  padding: 7px 10px !important;
+  border: 1px solid transparent !important;
+  border-radius: 7px !important;
+  background: transparent !important;
+  color: #a1a1aa !important;
+  font-size: 10px !important;
+  font-weight: 650;
+}
+.uo-wallet-page .method-tabs .tab-btn.active {
+  border-color: rgba(193,18,31,.28) !important;
+  background: rgba(193,18,31,.14) !important;
+  color: #fecaca !important;
+}
+.uo-wallet-page .tab-content { padding: 16px !important; }
+.uo-wallet-page .tab-content h3,
+.uo-wallet-page .git-integration h3 { font-size: 14px !important; }
+.uo-wallet-page .tab-content > p,
+.uo-wallet-page .git-integration > p { color: #92929d !important; font-size: 10px !important; }
+.uo-wallet-page .wallet-options { gap: 8px !important; }
+.uo-wallet-page .wallet-option {
+  min-height: 62px;
+  padding: 10px 12px !important;
+  border: 1px solid #303038 !important;
+  border-radius: 9px !important;
+  background: #141417 !important;
+  color: #f4f4f5 !important;
+}
+.uo-wallet-page .wallet-option:hover { border-color: rgba(193,18,31,.7) !important; background: #1a1518 !important; }
+.uo-wallet-page .wallet-info h4 { color: #f4f4f5 !important; font-size: 11px !important; }
+.uo-wallet-page .wallet-info p { color: #92929d !important; font-size: 9px !important; }
+.uo-wallet-page .git-integration { margin-top: 12px !important; padding: 16px !important; }
+.uo-wallet-page .git-form { gap: 10px !important; }
+.uo-wallet-page .form-row { gap: 10px !important; }
+.uo-wallet-page .form-group { min-width: 0; margin-bottom: 10px !important; }
+.uo-wallet-page .form-group label { color: #d4d4d8 !important; font-size: 10px !important; }
+.uo-wallet-page .form-group input,
+.uo-wallet-page .form-group select,
+.uo-wallet-page .form-group textarea { min-height: 40px; padding: 8px 10px !important; font-size: 13px !important; }
+.uo-wallet-page .form-group small { color: #92929d !important; font-size: 9px !important; }
+.uo-wallet-page .security-warning,
+.uo-wallet-page .security-notice {
+  border: 1px solid rgba(245,158,11,.26) !important;
+  border-radius: 9px !important;
+  background: rgba(120,72,12,.12) !important;
+}
+.uo-wallet-page .security-warning h4,
+.uo-wallet-page .security-notice h4 { font-size: 11px !important; }
+.uo-wallet-page .security-warning p,
+.uo-wallet-page .security-notice p { color: #d4d4d8 !important; font-size: 10px !important; }
+.uo-wallet-page .connect-btn,
+.uo-wallet-page .git-form .connect-btn { min-height: 40px; border-radius: 8px !important; }
+
+/* Mobile density: reflow instead of shrinking the whole desktop layout. */
+@media (max-width: 768px) {
+  .uo-account-page .ultra-options-theme-header .header-container {
+    min-height: 58px !important;
+    padding: 8px 12px !important;
+  }
+  .uo-account-page .user-info { gap: 7px; }
+  .uo-account-page .user-info .btn { min-height: 36px; padding: 7px 9px; font-size: 10px; }
+  .uo-account-page main.container { padding: 15px 10px 28px !important; }
+  .uo-account-page .card { padding: 13px !important; border-radius: 10px !important; }
+  .uo-account-page .card h2 { font-size: 15px !important; }
+
+  .uo-funding-page .funding-container,
+  .uo-withdrawal-page .withdrawal-container { padding: 14px 10px 28px !important; }
+  .uo-funding-page .funding-container .row,
+  .uo-withdrawal-page .withdrawal-container .row { --bs-gutter-x: 10px; --bs-gutter-y: 10px; }
+  .uo-funding-page .funding-container .card-body,
+  .uo-withdrawal-page .withdrawal-container .card-body { padding: 12px !important; }
+  .uo-funding-page .funding-container .card-header,
+  .uo-withdrawal-page .withdrawal-container .card-header { padding: 10px 12px !important; }
+  .uo-funding-page .method-card,
+  .uo-withdrawal-page .method-card { padding: 11px !important; }
+  .uo-funding-page .funding-container .col-lg-3,
+  .uo-funding-page .funding-container .col-md-6 { flex: 0 0 50%; width: 50%; }
+  .uo-withdrawal-page #withdrawalPage .card-body { padding: 12px !important; }
+  .uo-withdrawal-page .card-header .d-flex { gap: 8px; }
+  .uo-withdrawal-page .card-header h3 { font-size: 14px !important; }
+  .uo-withdrawal-page .card-header .d-flex > div[style*="width: 140px"] { display: none !important; }
+  .uo-withdrawal-page .balance-display { padding: 11px 12px !important; }
+
+  .uo-history-page .history-container { padding: 14px 10px 28px !important; }
+  .uo-history-page .history-header { margin: 12px 0 !important; }
+  .uo-history-page .history-tabs { gap: 4px; }
+  .uo-history-page .history-tabs .tab-btn { min-height: 38px; padding: 6px 7px !important; font-size: 9px !important; }
+
+  .uo-profile-page .nav-container { padding: 8px 12px !important; }
+  .uo-profile-page .profile-container {
+    grid-template-columns: minmax(0,1fr) !important;
+    gap: 9px !important;
+    padding: 12px 10px 24px !important;
+  }
+  .uo-profile-page .profile-nav {
+    position: static;
+    flex-direction: row;
+    gap: 4px;
+    overflow-x: auto;
+    padding: 6px;
+    white-space: nowrap;
+    scrollbar-width: thin;
+  }
+  .uo-profile-page .profile-nav-item {
+    flex: 0 0 auto;
+    min-height: 35px;
+    padding: 7px 9px !important;
+    font-size: 9px !important;
+  }
+  .uo-profile-page .profile-nav .back-btn { flex: 0 0 auto; min-height: 35px; margin: 0 0 0 4px; font-size: 9px; }
+  .uo-profile-page .profile-tab { padding: 12px !important; border-radius: 10px !important; }
+  .uo-profile-page .profile-header { align-items: flex-start; flex-wrap: wrap; }
+  .uo-profile-page .form-row { grid-template-columns: minmax(0,1fr) !important; gap: 0 !important; }
+
+  .uo-kyc-page .kyc-header .header-content { min-height: 58px; padding: 8px 12px; }
+  .uo-kyc-page .kyc-main { padding: 12px 0 26px !important; }
+  .uo-kyc-page .kyc-status-card { padding: 12px !important; }
+  .uo-kyc-page .benefits-section,
+  .uo-kyc-page .requirements-section,
+  .uo-kyc-page .action-section { margin-top: 9px !important; padding: 11px !important; }
+  .uo-kyc-page .benefits-grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+  .uo-kyc-page .progress-steps { gap: 4px !important; }
+
+  .uo-wallet-page .portal-header .header-content {
+    min-height: 60px;
+    padding: 10px 12px !important;
+  }
+  .uo-wallet-page .portal-header h1 { font-size: 16px !important; }
+  .uo-wallet-page .portal-main { padding: 12px 10px 26px !important; }
+  .uo-wallet-page .tab-content,
+  .uo-wallet-page .git-integration { padding: 12px !important; }
+  .uo-wallet-page .method-tabs { overflow-x: auto; }
+  .uo-wallet-page .method-tabs .tab-btn { flex: 0 0 auto; white-space: nowrap; }
+  .uo-wallet-page .wallet-option { min-height: 56px; padding: 9px !important; }
+  .uo-wallet-page .wallet-option img { width: 32px !important; height: 32px !important; }
+  .uo-wallet-page .form-row { grid-template-columns: minmax(0,1fr) !important; }
+  .uo-wallet-page .status-card { padding: 12px !important; }
+}
+
+@media (max-width: 420px) {
+  .uo-account-page .brand-tagline { display: none !important; }
+  .uo-account-page .brand-logo { font-size: 12px !important; }
+  .uo-account-page .user-info > span { display: none !important; }
+  .uo-funding-page .funding-container,
+  .uo-withdrawal-page .withdrawal-container { padding-left: 8px !important; padding-right: 8px !important; }
+  .uo-funding-page .funding-container .card-body,
+  .uo-withdrawal-page .withdrawal-container .card-body { padding: 10px !important; }
+  .uo-funding-page .method-card { padding: 9px !important; }
+  .uo-funding-page .method-card h5 { font-size: 10px !important; }
+  .uo-funding-page .method-card .small { font-size: 9px !important; }
+  .uo-history-page .history-container { padding-left: 8px !important; padding-right: 8px !important; }
+  .uo-profile-page .profile-container { padding-left: 8px !important; padding-right: 8px !important; }
+  .uo-kyc-page .benefits-grid { grid-template-columns: minmax(0,1fr) !important; }
+  .uo-kyc-page .status-header { gap: 8px !important; }
+  .uo-kyc-page .status-info h2 { font-size: 14px !important; }
+  .uo-wallet-page .portal-main { padding-left: 8px !important; padding-right: 8px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uo-secondary-page *,
+  .uo-secondary-page *::before,
+  .uo-secondary-page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
