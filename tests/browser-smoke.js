@@ -19,7 +19,7 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
     browser = await chromium.launch({ headless: true });
     const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
     const failures = [];
-    page.on('pageerror', (error) => failures.push(error.message));
+    page.on('pageerror', (error) => failures.push({ url: page.url(), stack: error.stack || error.message }));
 
     await page.goto(base + '/auth.html', { waitUntil: 'domcontentloaded', timeout: 45000 });
     await page.locator('body').waitFor();
@@ -64,9 +64,8 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
       }
     }
 
-    const relevantErrors = failures.filter((message) => !/ResizeObserver loop|firebase.*network|Failed to fetch/i.test(message));
-    if (relevantErrors.length) {
-      throw new Error('Browser page errors: ' + relevantErrors.join(' | '));
+    if (failures.length) {
+      throw new Error('Browser page errors: ' + JSON.stringify(failures));
     }
     console.log('Browser smoke checks passed: auth tab interaction, six page loads, and seven mobile viewport overflow checks.');
   } catch (error) {
