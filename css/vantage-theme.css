@@ -1364,3 +1364,530 @@ html:root:root:root body .hero-title .highlight {
     animation-duration: .01ms !important;
   }
 }
+
+
+/* ==========================================================================
+   VantageOptions layout parity
+   Design-only overrides. Existing Ultra Options markup, branding, IDs,
+   route targets, form contracts and JavaScript behavior remain in place.
+   ========================================================================== */
+
+/* User dashboard: Vantage's compact 80px command bar. */
+html:root:root:root body.dashboard-page .ultra-options-theme-header {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1000 !important;
+  height: 80px !important;
+  min-height: 80px !important;
+  padding: 0 !important;
+  background: #000000 !important;
+  border-bottom: 1px solid #27272a !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .28) !important;
+}
+
+html:root:root:root body.dashboard-page .ultra-options-theme-header .header-container {
+  width: 100% !important;
+  max-width: 1280px !important;
+  height: 80px !important;
+  min-height: 80px !important;
+  margin: 0 auto !important;
+  padding: 0 24px !important;
+  gap: 20px !important;
+}
+
+html:root:root:root body.dashboard-page .ultra-options-theme-header .logo-section,
+html:root:root:root body.dashboard-page .ultra-options-theme-header .logo-link {
+  min-width: 0;
+}
+
+html:root:root:root body.dashboard-page .ultra-options-theme-header .dashboard-logo {
+  max-height: 36px !important;
+  width: auto !important;
+  object-fit: contain !important;
+}
+
+html:root:root:root body.dashboard-page .ultra-options-theme-header .brand-logo {
+  font-size: 18px !important;
+  line-height: 1.25 !important;
+  font-weight: 700 !important;
+  letter-spacing: -.025em !important;
+}
+
+html:root:root:root body.dashboard-page .ultra-options-theme-header .brand-tagline {
+  margin-top: 2px !important;
+  font-size: 11px !important;
+  line-height: 1.3 !important;
+  letter-spacing: .015em !important;
+}
+
+html:root:root:root body.dashboard-page .ultra-options-theme-header .user-info {
+  min-width: 0;
+  gap: 14px !important;
+}
+
+html:root:root:root body.dashboard-page .ultra-options-theme-header .user-email,
+html:root:root:root body.dashboard-page .ultra-options-theme-header .user-name {
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+}
+
+html:root:root:root body.dashboard-page .ultra-options-theme-header .logout-btn {
+  min-height: 38px !important;
+  padding: 8px 14px !important;
+  border: 1px solid rgba(193, 18, 31, .5) !important;
+  border-radius: 9px !important;
+  background: #c1121f !important;
+  color: #ffffff !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+}
+
+/* The source product uses a full-height, fixed left navigation rail.
+   The existing Bootstrap collapse remains responsible for the mobile menu. */
+html:root:root:root body.dashboard-page > .container-fluid {
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+
+html:root:root:root body.dashboard-page > .container-fluid > .row {
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+}
+
+@media (min-width: 992px) {
+  html:root:root:root body.dashboard-page .dashboard-sidebar {
+    position: fixed !important;
+    z-index: 40 !important;
+    top: 80px !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    width: 288px !important;
+    max-width: 288px !important;
+    max-height: none !important;
+    height: calc(100vh - 80px) !important;
+    margin: 0 !important;
+    padding: 20px 16px 28px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    border: 0 !important;
+    border-right: 1px solid #27272a !important;
+    border-radius: 0 !important;
+    background: #09090b !important;
+    box-shadow: none !important;
+    scrollbar-width: thin;
+    scrollbar-color: #3f3f46 #09090b;
+  }
+
+  html:root:root:root body.dashboard-page .dashboard-main {
+    position: relative !important;
+    width: calc(100% - 288px) !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 0 0 288px !important;
+    padding: 28px 32px 64px !important;
+    gap: 24px !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+  html:root:root:root body.dashboard-page .dashboard-sidebar {
+    position: fixed !important;
+    z-index: 40 !important;
+    top: 80px !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    width: 240px !important;
+    max-width: 240px !important;
+    max-height: none !important;
+    height: calc(100vh - 80px) !important;
+    margin: 0 !important;
+    padding: 18px 12px 24px !important;
+    overflow-y: auto !important;
+    border: 0 !important;
+    border-right: 1px solid #27272a !important;
+    border-radius: 0 !important;
+    background: #09090b !important;
+    box-shadow: none !important;
+  }
+
+  html:root:root:root body.dashboard-page .dashboard-main {
+    width: calc(100% - 240px) !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 0 0 240px !important;
+    padding: 24px 20px 48px !important;
+  }
+}
+
+/* Match the source navigation's rhythm without changing any destinations. */
+html:root:root:root body.dashboard-page .dashboard-sidebar .sidebar-nav {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+}
+
+html:root:root:root body.dashboard-page .dashboard-sidebar .nav-item {
+  display: flex !important;
+  align-items: center !important;
+  min-height: 42px !important;
+  margin: 0 !important;
+  padding: 10px 12px !important;
+  border: 1px solid transparent !important;
+  border-radius: 9px !important;
+  color: #d4d4d8 !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+  text-decoration: none !important;
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease !important;
+}
+
+html:root:root:root body.dashboard-page .dashboard-sidebar .nav-item i {
+  flex: 0 0 20px;
+  width: 20px !important;
+  margin-right: 10px !important;
+  color: #a1a1aa !important;
+  font-size: 15px !important;
+  text-align: center !important;
+}
+
+html:root:root:root body.dashboard-page .dashboard-sidebar .nav-item.active,
+html:root:root:root body.dashboard-page .dashboard-sidebar .nav-item:hover {
+  border-color: rgba(193, 18, 31, .24) !important;
+  background: #3b1218 !important;
+  color: #fca5a5 !important;
+}
+
+html:root:root:root body.dashboard-page .dashboard-sidebar .nav-item.active i,
+html:root:root:root body.dashboard-page .dashboard-sidebar .nav-item:hover i {
+  color: #f87171 !important;
+}
+
+html:root:root:root body.dashboard-page .dashboard-main .trading-interface,
+html:root:root:root body.dashboard-page .dashboard-main .wallet-section,
+html:root:root:root body.dashboard-page .dashboard-main .market-overview-section,
+html:root:root:root body.dashboard-page .dashboard-main .crypto-portfolio-section,
+html:root:root:root body.dashboard-page .dashboard-main .leaderboard-section,
+html:root:root:root body.dashboard-page .dashboard-main .features-banner {
+  border: 1px solid #27272a !important;
+  border-radius: 16px !important;
+  background: #111113 !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body.dashboard-page .dashboard-main .trading-interface,
+html:root:root:root body.dashboard-page .dashboard-main .wallet-section,
+html:root:root:root body.dashboard-page .dashboard-main .market-overview-section,
+html:root:root:root body.dashboard-page .dashboard-main .crypto-portfolio-section,
+html:root:root:root body.dashboard-page .dashboard-main .leaderboard-section {
+  padding: 22px !important;
+}
+
+html:root:root:root body.dashboard-page .dashboard-main .card,
+html:root:root:root body.dashboard-page .dashboard-main .feature-card,
+html:root:root:root body.dashboard-page .dashboard-main .balance-display {
+  border-radius: 14px !important;
+  border-color: #27272a !important;
+}
+
+/* Admin console: keep its existing dashboard/collections but use the source
+   82px command header, 250px rail, and 28px content rhythm. */
+html:root:root:root body.admin-body .admin-header {
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  left: 0 !important;
+  z-index: 1050 !important;
+  height: 82px !important;
+  min-height: 82px !important;
+  padding: 0 !important;
+  border-bottom: 1px solid #27272a !important;
+  background: #09090b !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body.admin-body .admin-header > .navbar {
+  height: 82px !important;
+  min-height: 82px !important;
+  padding: 0 28px !important;
+}
+
+html:root:root:root body.admin-body .admin-header .container-fluid {
+  min-height: 82px !important;
+  padding-right: 0 !important;
+  padding-left: 0 !important;
+}
+
+html:root:root:root body.admin-body .admin-header .navbar-brand {
+  gap: 8px !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  letter-spacing: -.02em !important;
+}
+
+html:root:root:root body.admin-body .admin-sidebar {
+  position: fixed !important;
+  z-index: 1040 !important;
+  top: 82px !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 250px !important;
+  height: calc(100vh - 82px) !important;
+  padding: 18px 12px 24px !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  border: 0 !important;
+  border-right: 1px solid #27272a !important;
+  border-radius: 0 !important;
+  background: #09090b !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body.admin-body .admin-sidebar .sidebar-content {
+  padding: 0 !important;
+}
+
+html:root:root:root body.admin-body .admin-sidebar .sidebar-nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html:root:root:root body.admin-body .admin-sidebar .sidebar-nav li {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html:root:root:root body.admin-body .admin-sidebar .sidebar-nav .nav-link {
+  display: flex !important;
+  align-items: center !important;
+  min-height: 42px !important;
+  margin: 0 !important;
+  padding: 10px 12px !important;
+  border: 1px solid transparent !important;
+  border-radius: 9px !important;
+  background: transparent !important;
+  color: #d4d4d8 !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+  text-decoration: none !important;
+}
+
+html:root:root:root body.admin-body .admin-sidebar .sidebar-nav .nav-link i {
+  flex: 0 0 20px;
+  width: 20px !important;
+  margin-right: 10px !important;
+  color: #a1a1aa !important;
+  text-align: center !important;
+}
+
+html:root:root:root body.admin-body .admin-sidebar .sidebar-nav .nav-link.active,
+html:root:root:root body.admin-body .admin-sidebar .sidebar-nav .nav-link:hover,
+html:root:root:root body.admin-body .admin-sidebar .sidebar-nav .nav-link:focus-visible {
+  border-color: rgba(193, 18, 31, .24) !important;
+  background: #3b1218 !important;
+  color: #fca5a5 !important;
+}
+
+html:root:root:root body.admin-body .admin-sidebar .sidebar-nav .nav-link.active i,
+html:root:root:root body.admin-body .admin-sidebar .sidebar-nav .nav-link:hover i {
+  color: #f87171 !important;
+}
+
+html:root:root:root body.admin-body .admin-main {
+  width: calc(100% - 250px) !important;
+  min-width: 0 !important;
+  min-height: calc(100vh - 82px) !important;
+  margin: 82px 0 0 250px !important;
+  padding: 28px !important;
+  background: #09090b !important;
+}
+
+html:root:root:root body.admin-body .admin-main .section-header {
+  margin-bottom: 22px !important;
+  gap: 16px !important;
+}
+
+html:root:root:root body.admin-body .admin-main .section-header h1 {
+  margin-bottom: 6px !important;
+  font-size: 24px !important;
+  font-weight: 700 !important;
+}
+
+html:root:root:root body.admin-body .admin-main .section-header p {
+  color: #a1a1aa !important;
+  font-size: 13px !important;
+}
+
+html:root:root:root body.admin-body .admin-main .card,
+html:root:root:root body.admin-body .admin-main .stat-card,
+html:root:root:root body.admin-body .admin-main .chart-container,
+html:root:root:root body.admin-body .admin-main .recent-activity,
+html:root:root:root body.admin-body .admin-main .content-card,
+html:root:root:root body.admin-body .admin-main .table-container,
+html:root:root:root body.admin-body .admin-main .modal-content {
+  border: 1px solid #27272a !important;
+  border-radius: 14px !important;
+  background: #111113 !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body.admin-body .admin-main .table,
+html:root:root:root body.admin-body .admin-main .admin-table {
+  margin-bottom: 0 !important;
+}
+
+html:root:root:root body.admin-body .admin-main .table thead th,
+html:root:root:root body.admin-body .admin-main .admin-table th {
+  padding: 13px 14px !important;
+  border-color: #27272a !important;
+  background: #18181b !important;
+  color: #a1a1aa !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: .07em !important;
+  text-transform: uppercase !important;
+}
+
+html:root:root:root body.admin-body .admin-main .table tbody td,
+html:root:root:root body.admin-body .admin-main .admin-table td {
+  padding: 13px 14px !important;
+  border-color: #27272a !important;
+  color: #e4e4e7 !important;
+  font-size: 13px !important;
+}
+
+html:root:root:root body.admin-body .admin-main .btn-primary,
+html:root:root:root body.admin-body .admin-main .btn-success {
+  border: 1px solid #c1121f !important;
+  border-radius: 9px !important;
+  background: #c1121f !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body.admin-body .admin-main .btn-primary:hover,
+html:root:root:root body.admin-body .admin-main .btn-success:hover {
+  border-color: #a30f1a !important;
+  background: #a30f1a !important;
+}
+
+@media (max-width: 768px) {
+  html:root:root:root body.dashboard-page > .container-fluid {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 12px !important;
+  }
+
+  html:root:root:root body.dashboard-page > .container-fluid > .row {
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+  }
+
+  html:root:root:root body.dashboard-page .ultra-options-theme-header,
+  html:root:root:root body.dashboard-page .ultra-options-theme-header .header-container {
+    height: auto !important;
+    min-height: 72px !important;
+  }
+
+  html:root:root:root body.dashboard-page .ultra-options-theme-header .header-container {
+    padding: 10px 14px !important;
+    gap: 10px !important;
+    flex-wrap: wrap !important;
+  }
+
+  html:root:root:root body.dashboard-page .ultra-options-theme-header .user-info {
+    gap: 8px !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-end !important;
+  }
+
+  html:root:root:root body.dashboard-page .ultra-options-theme-header .user-email {
+    max-width: 42vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  html:root:root:root body.dashboard-page .dashboard-sidebar {
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 0 12px !important;
+    padding: 14px !important;
+    overflow: visible !important;
+    border: 1px solid #27272a !important;
+    border-radius: 14px !important;
+    background: #09090b !important;
+  }
+
+  html:root:root:root body.dashboard-page .dashboard-main {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 12px 0 40px !important;
+    gap: 16px !important;
+  }
+
+  html:root:root:root body.dashboard-page .dashboard-main .trading-interface,
+  html:root:root:root body.dashboard-page .dashboard-main .wallet-section,
+  html:root:root:root body.dashboard-page .dashboard-main .market-overview-section,
+  html:root:root:root body.dashboard-page .dashboard-main .crypto-portfolio-section,
+  html:root:root:root body.dashboard-page .dashboard-main .leaderboard-section {
+    padding: 16px !important;
+    border-radius: 13px !important;
+  }
+
+  html:root:root:root body.admin-body .admin-header,
+  html:root:root:root body.admin-body .admin-header > .navbar,
+  html:root:root:root body.admin-body .admin-header .container-fluid {
+    height: 72px !important;
+    min-height: 72px !important;
+  }
+
+  html:root:root:root body.admin-body .admin-header > .navbar {
+    padding: 0 14px !important;
+  }
+
+  html:root:root:root body.admin-body .admin-sidebar {
+    top: 72px !important;
+    height: calc(100vh - 72px) !important;
+    width: min(280px, 86vw) !important;
+    max-width: min(280px, 86vw) !important;
+    padding: 14px 12px !important;
+  }
+
+  html:root:root:root body.admin-body .admin-main {
+    width: 100% !important;
+    min-height: calc(100vh - 72px) !important;
+    margin: 72px 0 0 !important;
+    padding: 20px 14px !important;
+  }
+
+  html:root:root:root body.admin-body .admin-main .section-header {
+    align-items: flex-start !important;
+    flex-direction: column !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:root:root:root body.dashboard-page .dashboard-sidebar .nav-item,
+  html:root:root:root body.admin-body .admin-sidebar .sidebar-nav .nav-link {
+    transition: none !important;
+  }
+}
