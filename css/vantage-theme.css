@@ -3353,3 +3353,866 @@ html:root:root:root body:has(.hero-landing) .home-hero-image {
     font-size: clamp(2rem, 9.5vw, 2.45rem) !important;
   }
 }
+
+
+/* ==========================================================================
+   Complete Vantage-style user dashboard pass
+   Visual-only overrides: preserve existing dashboard markup, IDs and handlers.
+   ========================================================================== */
+
+html:root:root:root body.dashboard-page {
+  --vo-header-height: 80px;
+  --vo-sidebar-width: 288px;
+  --vo-dashboard-bg: #09090b;
+  --vo-dashboard-panel: #111113;
+  --vo-dashboard-raised: #18181b;
+  --vo-dashboard-border: #27272a;
+  --vo-dashboard-red: #c1121f;
+  --vo-dashboard-red-soft: rgba(193, 18, 31, .14);
+  overflow-x: hidden !important;
+  background: var(--vo-dashboard-bg) !important;
+  color: #f5f5f5 !important;
+}
+
+html:root:root:root body.dashboard-page *,
+html:root:root:root body.dashboard-page *::before,
+html:root:root:root body.dashboard-page *::after {
+  box-sizing: border-box;
+}
+
+/* Top command bar: proportion and spacing follow the Vantage dashboard. */
+html:root:root:root body.dashboard-page .ultra-options-theme-header {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1100 !important;
+  width: 100% !important;
+  height: var(--vo-header-height) !important;
+  min-height: var(--vo-header-height) !important;
+  padding: 0 !important;
+  background: #050506 !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--vo-dashboard-border) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .24) !important;
+}
+
+html:root:root:root body.dashboard-page .ultra-options-theme-header .header-container {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 20px !important;
+  width: 100% !important;
+  max-width: 1440px !important;
+  height: var(--vo-header-height) !important;
+  min-height: var(--vo-header-height) !important;
+  margin: 0 auto !important;
+  padding: 0 30px !important;
+}
+
+html:root:root:root body.dashboard-page .ultra-options-theme-header .logo-section,
+html:root:root:root body.dashboard-page .ultra-options-theme-header .logo-link {
+  display: flex !important;
+  align-items: center !important;
+  min-width: 0 !important;
+  gap: 12px !important;
+  text-decoration: none !important;
+}
+
+html:root:root:root body.dashboard-page .ultra-options-theme-header .dashboard-logo {
+  display: block !important;
+  width: auto !important;
+  max-width: 170px !important;
+  height: 36px !important;
+  max-height: 36px !important;
+  object-fit: contain !important;
+}
+
+html:root:root:root body.dashboard-page .ultra-options-theme-header .logo-text {
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+
+html:root:root:root body.dashboard-page .ultra-options-theme-header .brand-logo {
+  margin: 0 !important;
+  color: #f5f5f5 !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -.025em !important;
+}
+
+html:root:root:root body.dashboard-page .ultra-options-theme-header .brand-tagline {
+  margin: 3px 0 0 !important;
+  color: #a1a1aa !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+}
+
+html:root:root:root body.dashboard-page .ultra-options-theme-header .user-info {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 14px !important;
+  min-width: 0 !important;
+  margin-left: auto !important;
+}
+
+html:root:root:root body.dashboard-page .ultra-options-theme-header .user-email {
+  display: inline-block !important;
+  max-width: 210px !important;
+  overflow: hidden !important;
+  color: #a1a1aa !important;
+  font-size: 12px !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+html:root:root:root body.dashboard-page .ultra-options-theme-header .user-name {
+  color: #f5f5f5 !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+}
+
+html:root:root:root body.dashboard-page .ultra-options-theme-header .kyc-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  min-height: 32px !important;
+  padding: 6px 11px !important;
+  border: 1px solid rgba(193, 18, 31, .35) !important;
+  border-radius: 9px !important;
+  background: rgba(193, 18, 31, .12) !important;
+  color: #fca5a5 !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: .03em !important;
+}
+
+html:root:root:root body.dashboard-page .ultra-options-theme-header .logout-btn {
+  min-height: 36px !important;
+  padding: 8px 13px !important;
+  border: 1px solid #3f3f46 !important;
+  border-radius: 9px !important;
+  background: #18181b !important;
+  color: #f4f4f5 !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body.dashboard-page .ultra-options-theme-header .logout-btn:hover {
+  border-color: rgba(193, 18, 31, .65) !important;
+  background: #241216 !important;
+  color: #fca5a5 !important;
+}
+
+html:root:root:root body.dashboard-page .mobile-toggle .btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 40px !important;
+  height: 40px !important;
+  padding: 0 !important;
+  border: 1px solid var(--vo-dashboard-border) !important;
+  border-radius: 9px !important;
+  background: #111113 !important;
+  color: #f5f5f5 !important;
+}
+
+/* Fixed left navigation, aligned below the header like VantageOptions. */
+html:root:root:root body.dashboard-page > .container-fluid {
+  width: 100% !important;
+  max-width: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+
+html:root:root:root body.dashboard-page > .container-fluid > .row {
+  display: block !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html:root:root:root body.dashboard-page #sidebarMenu.dashboard-sidebar {
+  position: fixed !important;
+  z-index: 1000 !important;
+  top: var(--vo-header-height) !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  display: block !important;
+  width: var(--vo-sidebar-width) !important;
+  max-width: var(--vo-sidebar-width) !important;
+  height: calc(100vh - var(--vo-header-height)) !important;
+  margin: 0 !important;
+  padding: 0 14px !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain !important;
+  border: 0 !important;
+  border-right: 1px solid var(--vo-dashboard-border) !important;
+  border-radius: 0 !important;
+  background: #050506 !important;
+  box-shadow: none !important;
+  scrollbar-color: #3f3f46 #09090b;
+  scrollbar-width: thin;
+}
+
+html:root:root:root body.dashboard-page #sidebarMenu .position-sticky {
+  position: static !important;
+  top: auto !important;
+  min-height: 100% !important;
+  padding: 18px 0 28px !important;
+}
+
+html:root:root:root body.dashboard-page #sidebarMenu .sidebar-nav {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 5px !important;
+  width: 100% !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+html:root:root:root body.dashboard-page #sidebarMenu .sidebar-nav .nav-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  width: 100% !important;
+  min-height: 44px !important;
+  margin: 0 !important;
+  padding: 10px 13px !important;
+  border: 1px solid transparent !important;
+  border-radius: 9px !important;
+  background: transparent !important;
+  color: #d4d4d8 !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+  text-decoration: none !important;
+  transition: background .18s ease, color .18s ease, border-color .18s ease !important;
+}
+
+html:root:root:root body.dashboard-page #sidebarMenu .sidebar-nav .nav-item i {
+  width: 19px !important;
+  min-width: 19px !important;
+  margin: 0 !important;
+  color: #a1a1aa !important;
+  font-size: 15px !important;
+  text-align: center !important;
+}
+
+html:root:root:root body.dashboard-page #sidebarMenu .sidebar-nav .nav-item:hover,
+html:root:root:root body.dashboard-page #sidebarMenu .sidebar-nav .nav-item.active {
+  border-color: rgba(193, 18, 31, .18) !important;
+  background: rgba(193, 18, 31, .14) !important;
+  color: #fca5a5 !important;
+}
+
+html:root:root:root body.dashboard-page #sidebarMenu .sidebar-nav .nav-item:hover i,
+html:root:root:root body.dashboard-page #sidebarMenu .sidebar-nav .nav-item.active i {
+  color: #f87171 !important;
+}
+
+/* Main canvas and dashboard grid. */
+html:root:root:root body.dashboard-page main.dashboard-main {
+  display: block !important;
+  width: calc(100% - var(--vo-sidebar-width)) !important;
+  max-width: 1600px !important;
+  min-height: calc(100vh - var(--vo-header-height)) !important;
+  margin: 0 0 0 var(--vo-sidebar-width) !important;
+  padding: 28px clamp(20px, 3vw, 42px) 76px !important;
+  background: var(--vo-dashboard-bg) !important;
+  color: #f5f5f5 !important;
+}
+
+html:root:root:root body.dashboard-page main.dashboard-main > * {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+html:root:root:root body.dashboard-page .trading-interface {
+  display: grid !important;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.35fr) !important;
+  gap: 18px !important;
+  width: 100% !important;
+  margin: 0 0 22px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body.dashboard-page .trading-interface > .user-profile,
+html:root:root:root body.dashboard-page .trading-interface > .trading-tabs,
+html:root:root:root body.dashboard-page .trading-interface > .market-overview-section {
+  grid-column: 1 / -1 !important;
+}
+
+html:root:root:root body.dashboard-page .trading-interface > .user-profile {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  min-height: 50px !important;
+  margin: 0 0 2px !important;
+  padding: 0 0 15px !important;
+  border-bottom: 1px solid var(--vo-dashboard-border) !important;
+  background: transparent !important;
+}
+
+html:root:root:root body.dashboard-page .trading-interface .profile-avatar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 38px !important;
+  height: 38px !important;
+  flex: 0 0 38px !important;
+  border: 1px solid rgba(193, 18, 31, .35) !important;
+  border-radius: 50% !important;
+  background: rgba(193, 18, 31, .16) !important;
+  color: #fca5a5 !important;
+}
+
+html:root:root:root body.dashboard-page .trading-interface .user-profile .user-name {
+  color: #f5f5f5 !important;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+}
+
+html:root:root:root body.dashboard-page .trading-interface .download-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 38px !important;
+  height: 38px !important;
+  margin-left: auto !important;
+  border: 1px solid var(--vo-dashboard-border) !important;
+  border-radius: 9px !important;
+  background: var(--vo-dashboard-panel) !important;
+  color: #d4d4d8 !important;
+}
+
+html:root:root:root body.dashboard-page .wallet-balance-section {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  min-height: 176px !important;
+  margin: 0 !important;
+  padding: 22px 24px !important;
+  border: 1px solid rgba(193, 18, 31, .3) !important;
+  border-radius: 15px !important;
+  background: linear-gradient(135deg, #171012 0%, #271016 58%, #3b101a 100%) !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body.dashboard-page .wallet-balance-section .balance-title {
+  margin: 0 0 11px !important;
+  color: #d4d4d8 !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: .07em !important;
+  text-transform: uppercase !important;
+}
+
+html:root:root:root body.dashboard-page .wallet-balance-section .balance-amount-large {
+  display: flex !important;
+  align-items: baseline !important;
+  flex-wrap: wrap !important;
+  gap: 9px !important;
+}
+
+html:root:root:root body.dashboard-page .wallet-balance-section .currency-large {
+  color: #fca5a5 !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+html:root:root:root body.dashboard-page .wallet-balance-section .amount-large {
+  color: #fff !important;
+  font-size: clamp(27px, 3vw, 38px) !important;
+  font-weight: 750 !important;
+  letter-spacing: -.04em !important;
+  line-height: 1.15 !important;
+}
+
+html:root:root:root body.dashboard-page .trading-pairs {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  align-content: stretch !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+html:root:root:root body.dashboard-page .trading-pairs .pair-item {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  min-width: 0 !important;
+  min-height: 176px !important;
+  margin: 0 !important;
+  padding: 18px !important;
+  border: 1px solid var(--vo-dashboard-border) !important;
+  border-radius: 15px !important;
+  background: var(--vo-dashboard-panel) !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body.dashboard-page .trading-pairs .pair-name {
+  color: #a1a1aa !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+}
+
+html:root:root:root body.dashboard-page .trading-pairs .pair-price {
+  color: #f5f5f5 !important;
+  font-size: clamp(18px, 2vw, 24px) !important;
+  font-weight: 700 !important;
+  letter-spacing: -.03em !important;
+}
+
+html:root:root:root body.dashboard-page .trading-pairs .pair-change {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+}
+
+html:root:root:root body.dashboard-page .trading-tabs {
+  display: flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  min-width: 0 !important;
+  margin: 3px 0 0 !important;
+  padding: 0 0 5px !important;
+  overflow-x: auto !important;
+  border-bottom: 1px solid var(--vo-dashboard-border) !important;
+  background: transparent !important;
+  scrollbar-width: thin;
+}
+
+html:root:root:root body.dashboard-page .trading-tabs .tab-btn,
+html:root:root:root body.dashboard-page .timeframe-selector .timeframe-btn {
+  flex: 0 0 auto !important;
+  min-height: 36px !important;
+  padding: 8px 13px !important;
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  color: #a1a1aa !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body.dashboard-page .trading-tabs .tab-btn:hover,
+html:root:root:root body.dashboard-page .trading-tabs .tab-btn.active,
+html:root:root:root body.dashboard-page .timeframe-selector .timeframe-btn.active {
+  border-color: rgba(193, 18, 31, .25) !important;
+  background: rgba(193, 18, 31, .15) !important;
+  color: #fca5a5 !important;
+}
+
+html:root:root:root body.dashboard-page .market-overview-section,
+html:root:root:root body.dashboard-page .crypto-portfolio-section,
+html:root:root:root body.dashboard-page .leaderboard-section,
+html:root:root:root body.dashboard-page .wallet-section,
+html:root:root:root body.dashboard-page .activity-section,
+html:root:root:root body.dashboard-page .market-news-section,
+html:root:root:root body.dashboard-page .welcome-section {
+  min-width: 0 !important;
+  margin: 0 0 22px !important;
+  padding: 22px !important;
+  border: 1px solid var(--vo-dashboard-border) !important;
+  border-radius: 15px !important;
+  background: var(--vo-dashboard-panel) !important;
+  color: #f5f5f5 !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body.dashboard-page .market-overview-section {
+  margin-bottom: 0 !important;
+  padding: 22px !important;
+}
+
+html:root:root:root body.dashboard-page .market-overview-section h3,
+html:root:root:root body.dashboard-page .crypto-portfolio-section h3,
+html:root:root:root body.dashboard-page .leaderboard-section h3,
+html:root:root:root body.dashboard-page .wallet-section h3,
+html:root:root:root body.dashboard-page .activity-section h3,
+html:root:root:root body.dashboard-page .market-news-section h3 {
+  margin-top: 0 !important;
+  color: #f5f5f5 !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  letter-spacing: -.02em !important;
+}
+
+html:root:root:root body.dashboard-page .chart-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 14px !important;
+  margin-bottom: 17px !important;
+}
+
+html:root:root:root body.dashboard-page .chart-container {
+  min-height: 300px !important;
+  height: 360px !important;
+  margin: 0 0 15px !important;
+  overflow: hidden !important;
+  border: 1px solid #202024 !important;
+  border-radius: 10px !important;
+  background: #09090b !important;
+}
+
+html:root:root:root body.dashboard-page .lightweight-chart-wrapper {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 280px !important;
+  overflow: hidden !important;
+  border-radius: 10px !important;
+  background: #09090b !important;
+}
+
+html:root:root:root body.dashboard-page .chart-controls {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 9px !important;
+}
+
+html:root:root:root body.dashboard-page .asset-selector,
+html:root:root:root body.dashboard-page .news-filter select {
+  min-height: 36px !important;
+  padding: 7px 11px !important;
+  border: 1px solid #3f3f46 !important;
+  border-radius: 8px !important;
+  background: #18181b !important;
+  color: #f4f4f5 !important;
+  font-size: 12px !important;
+}
+
+html:root:root:root body.dashboard-page .export-btn,
+html:root:root:root body.dashboard-page .refresh-btn,
+html:root:root:root body.dashboard-page .connect-wallet-btn,
+html:root:root:root body.dashboard-page .buy-crypto-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  min-height: 38px !important;
+  padding: 9px 14px !important;
+  border: 1px solid rgba(193, 18, 31, .42) !important;
+  border-radius: 9px !important;
+  background: #8f1420 !important;
+  color: #fff !important;
+  font-size: 12px !important;
+  font-weight: 650 !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+  transition: background .18s ease, border-color .18s ease !important;
+}
+
+html:root:root:root body.dashboard-page .export-btn:hover,
+html:root:root:root body.dashboard-page .connect-wallet-btn:hover,
+html:root:root:root body.dashboard-page .buy-crypto-btn:hover {
+  border-color: #c1121f !important;
+  background: #a30f1a !important;
+  color: #fff !important;
+  transform: none !important;
+}
+
+html:root:root:root body.dashboard-page .crypto-portfolio-section,
+html:root:root:root body.dashboard-page .leaderboard-section,
+html:root:root:root body.dashboard-page .wallet-section,
+html:root:root:root body.dashboard-page .activity-section,
+html:root:root:root body.dashboard-page .market-news-section {
+  margin-top: 22px !important;
+}
+
+html:root:root:root body.dashboard-page .portfolio-header,
+html:root:root:root body.dashboard-page .portfolio-title {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 14px !important;
+}
+
+html:root:root:root body.dashboard-page .portfolio-actions {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+}
+
+html:root:root:root body.dashboard-page .crypto-portfolio-table,
+html:root:root:root body.dashboard-page .activity-list,
+html:root:root:root body.dashboard-page .news-list {
+  color: #e4e4e7 !important;
+}
+
+html:root:root:root body.dashboard-page .portfolio-table-header,
+html:root:root:root body.dashboard-page .activity-item {
+  border-color: var(--vo-dashboard-border) !important;
+}
+
+html:root:root:root body.dashboard-page .portfolio-table-header {
+  background: #18181b !important;
+  color: #a1a1aa !important;
+}
+
+html:root:root:root body.dashboard-page .activity-item {
+  background: transparent !important;
+}
+
+html:root:root:root body.dashboard-page .feature-card,
+html:root:root:root body.dashboard-page .stat-box,
+html:root:root:root body.dashboard-page .stat-card,
+html:root:root:root body.dashboard-page .balance-display {
+  border: 1px solid var(--vo-dashboard-border) !important;
+  border-radius: 12px !important;
+  background: #111113 !important;
+  color: #f5f5f5 !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body.dashboard-page .feature-card:hover,
+html:root:root:root body.dashboard-page .stat-card:hover {
+  border-color: rgba(193, 18, 31, .4) !important;
+  background: #18181b !important;
+  transform: translateY(-1px) !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body.dashboard-page .wallet-header,
+html:root:root:root body.dashboard-page .news-header {
+  gap: 12px !important;
+}
+
+html:root:root:root body.dashboard-page .table,
+html:root:root:root body.dashboard-page table {
+  --bs-table-bg: transparent;
+  --bs-table-color: #e4e4e7;
+  --bs-table-border-color: #27272a;
+  color: #e4e4e7 !important;
+}
+
+html:root:root:root body.dashboard-page .table thead th,
+html:root:root:root body.dashboard-page table thead th {
+  border-color: #3f3f46 !important;
+  background: #18181b !important;
+  color: #a1a1aa !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+}
+
+html:root:root:root body.dashboard-page .table td,
+html:root:root:root body.dashboard-page .table th,
+html:root:root:root body.dashboard-page table td,
+html:root:root:root body.dashboard-page table th {
+  border-color: #27272a !important;
+  padding: 12px !important;
+}
+
+html:root:root:root body.dashboard-page .news-item,
+html:root:root:root body.dashboard-page .activity-item {
+  border-bottom: 1px solid #27272a !important;
+}
+
+/* Keep Bootstrap's mobile collapse behavior while making the drawer match Vantage. */
+@media (min-width: 768px) {
+  html:root:root:root body.dashboard-page #sidebarMenu.dashboard-sidebar,
+  html:root:root:root body.dashboard-page #sidebarMenu.dashboard-sidebar.collapse {
+    display: block !important;
+  }
+
+  html:root:root:root body.dashboard-page .mobile-toggle {
+    display: none !important;
+  }
+}
+
+@media (max-width: 991.98px) {
+  html:root:root:root body.dashboard-page main.dashboard-main {
+    padding: 24px 20px 68px !important;
+  }
+
+  html:root:root:root body.dashboard-page .trading-interface {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) !important;
+  }
+
+  html:root:root:root body.dashboard-page .ultra-options-theme-header .header-container {
+    padding-right: 20px !important;
+    padding-left: 20px !important;
+  }
+
+  html:root:root:root body.dashboard-page .ultra-options-theme-header .user-email {
+    display: none !important;
+  }
+}
+
+@media (max-width: 767.98px) {
+  html:root:root:root body.dashboard-page {
+    --vo-header-height: 72px;
+    --vo-sidebar-width: 0px;
+  }
+
+  html:root:root:root body.dashboard-page .ultra-options-theme-header,
+  html:root:root:root body.dashboard-page .ultra-options-theme-header .header-container {
+    height: 72px !important;
+    min-height: 72px !important;
+  }
+
+  html:root:root:root body.dashboard-page .ultra-options-theme-header .header-container {
+    gap: 10px !important;
+    padding: 0 13px !important;
+  }
+
+  html:root:root:root body.dashboard-page .ultra-options-theme-header .dashboard-logo {
+    max-width: 118px !important;
+    height: 30px !important;
+    max-height: 30px !important;
+  }
+
+  html:root:root:root body.dashboard-page .ultra-options-theme-header .brand-logo {
+    font-size: 14px !important;
+  }
+
+  html:root:root:root body.dashboard-page .ultra-options-theme-header .brand-tagline {
+    display: none !important;
+  }
+
+  html:root:root:root body.dashboard-page .ultra-options-theme-header .user-info {
+    gap: 7px !important;
+  }
+
+  html:root:root:root body.dashboard-page .ultra-options-theme-header .user-name {
+    display: none !important;
+  }
+
+  html:root:root:root body.dashboard-page .ultra-options-theme-header .kyc-badge {
+    min-height: 30px !important;
+    padding: 5px 8px !important;
+    font-size: 10px !important;
+  }
+
+  html:root:root:root body.dashboard-page .ultra-options-theme-header .logout-btn {
+    min-height: 32px !important;
+    padding: 6px 9px !important;
+    font-size: 11px !important;
+  }
+
+  html:root:root:root body.dashboard-page #sidebarMenu.dashboard-sidebar {
+    top: 72px !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: min(288px, calc(100vw - 48px)) !important;
+    max-width: min(288px, calc(100vw - 48px)) !important;
+    height: calc(100vh - 72px) !important;
+    border-right: 1px solid var(--vo-dashboard-border) !important;
+    box-shadow: 16px 0 36px rgba(0, 0, 0, .36) !important;
+  }
+
+  html:root:root:root body.dashboard-page #sidebarMenu.dashboard-sidebar.collapse:not(.show) {
+    display: none !important;
+  }
+
+  html:root:root:root body.dashboard-page #sidebarMenu.dashboard-sidebar.collapse.show,
+  html:root:root:root body.dashboard-page #sidebarMenu.dashboard-sidebar.collapsing {
+    display: block !important;
+  }
+
+  html:root:root:root body.dashboard-page main.dashboard-main {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 20px 14px 60px !important;
+  }
+
+  html:root:root:root body.dashboard-page .trading-interface {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 13px !important;
+  }
+
+  html:root:root:root body.dashboard-page .trading-interface > * {
+    grid-column: 1 !important;
+  }
+
+  html:root:root:root body.dashboard-page .trading-pairs {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  html:root:root:root body.dashboard-page .wallet-balance-section,
+  html:root:root:root body.dashboard-page .trading-pairs .pair-item {
+    min-height: 138px !important;
+  }
+
+  html:root:root:root body.dashboard-page .wallet-balance-section {
+    padding: 18px !important;
+  }
+
+  html:root:root:root body.dashboard-page .market-overview-section,
+  html:root:root:root body.dashboard-page .crypto-portfolio-section,
+  html:root:root:root body.dashboard-page .leaderboard-section,
+  html:root:root:root body.dashboard-page .wallet-section,
+  html:root:root:root body.dashboard-page .activity-section,
+  html:root:root:root body.dashboard-page .market-news-section {
+    padding: 16px !important;
+    margin-bottom: 16px !important;
+  }
+
+  html:root:root:root body.dashboard-page .chart-header,
+  html:root:root:root body.dashboard-page .portfolio-header,
+  html:root:root:root body.dashboard-page .portfolio-title {
+    align-items: flex-start !important;
+    flex-direction: column !important;
+  }
+
+  html:root:root:root body.dashboard-page .chart-controls,
+  html:root:root:root body.dashboard-page .portfolio-actions {
+    width: 100% !important;
+  }
+
+  html:root:root:root body.dashboard-page .chart-controls > *,
+  html:root:root:root body.dashboard-page .portfolio-actions > * {
+    max-width: 100% !important;
+  }
+
+  html:root:root:root body.dashboard-page .chart-container {
+    height: 280px !important;
+    min-height: 240px !important;
+  }
+
+  html:root:root:root body.dashboard-page .lightweight-chart-wrapper {
+    min-height: 230px !important;
+  }
+}
+
+@media (max-width: 420px) {
+  html:root:root:root body.dashboard-page .ultra-options-theme-header .logo-section .logo-text {
+    display: none !important;
+  }
+
+  html:root:root:root body.dashboard-page .trading-pairs {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  html:root:root:root body.dashboard-page .trading-pairs .pair-item {
+    min-height: 110px !important;
+  }
+
+  html:root:root:root body.dashboard-page .timeframe-selector {
+    justify-content: flex-start !important;
+    overflow-x: auto !important;
+  }
+}
