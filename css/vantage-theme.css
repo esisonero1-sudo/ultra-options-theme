@@ -1,0 +1,1366 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap');
+
+/* VantageOptions-style theme for Ultra Options.
+   Loaded last on every page. The html:root:root:root body prefix makes these
+   rules win over the older theme layers without touching their files. */
+
+:root {
+  color-scheme: dark;
+  --vo-bg: #000000;
+  --vo-dash: #09090b;
+  --vo-surface: #111113;
+  --vo-raised: #18181b;
+  --vo-border: #27272a;
+  --vo-border-strong: #3f3f46;
+  --vo-text: #f5f5f5;
+  --vo-subtext: #c4c4c4;
+  --vo-muted: #a1a1aa;
+  --vo-primary: #c1121f;
+  --vo-primary-hover: #a30f1a;
+  --vo-light: #f87171;
+  --vo-light-hover: #fca5a5;
+  --vo-green: #4ade80;
+  --vo-radius: 14px;
+  --vo-font: 'DM Sans', Inter, ui-sans-serif, system-ui, sans-serif;
+  --vo-ui-font: Inter, ui-sans-serif, system-ui, sans-serif;
+
+  /* Map the older theme tokens to the Vantage palette. */
+  --ultra-black: #000000;
+  --ultra-surface: #111113;
+  --ultra-surface-2: #18181b;
+  --ultra-red: #c1121f;
+  --ultra-red-hot: #f87171;
+  --ultra-red-soft: rgba(193, 18, 31, .14);
+  --ultra-line: #27272a;
+  --ultra-ink: #f5f5f5;
+  --ultra-muted: #a1a1aa;
+  --ultra-radius: 14px;
+  --ultra-shadow: none;
+  --uo-bg: #000000;
+  --uo-panel: #111113;
+  --uo-panel-deep: #111113;
+  --uo-panel-red: #2a0f12;
+  --uo-edge: #27272a;
+  --uo-edge-hot: #a30f1a;
+  --uo-red: #c1121f;
+  --uo-red-soft: #f87171;
+  --uo-text: #f5f5f5;
+  --uo-muted: #a1a1aa;
+  --uo-radius: 14px;
+  --preview-canvas: #09090b;
+  --preview-panel: #111113;
+  --preview-panel-2: #18181b;
+  --preview-line: #27272a;
+  --preview-ink: #f5f5f5;
+  --preview-muted: #a1a1aa;
+  --preview-teal: #f87171;
+  --preview-lime: #c1121f;
+  --preview-coral: #f87171;
+  --tt2-bg: #09090b;
+  --tt2-surface: #111113;
+  --tt2-surface-2: #18181b;
+  --tt2-line: #27272a;
+  --tt2-text: #f5f5f5;
+  --tt2-muted: #a1a1aa;
+  --tt2-teal: #f87171;
+  --tt2-lime: #c1121f;
+  --tt-canvas: #09090b;
+  --tt-surface: #111113;
+  --tt-ink: #f5f5f5;
+  --tt-ink-soft: #a1a1aa;
+  --tt-teal: #c1121f;
+  --tt-teal-deep: #a30f1a;
+  --tt-line: #27272a;
+  --tt-sky: #18181b;
+  --primary-color: #c1121f !important;
+  --primary-hover: #a30f1a !important;
+  --primary-gradient: linear-gradient(135deg, #c1121f, #a30f1a) !important;
+  --secondary-color: #f87171 !important;
+  --bg-primary: #000000 !important;
+  --bg-secondary: #111113 !important;
+  --bg-tertiary: #18181b !important;
+  --bg-card: #111113 !important;
+  --bg-sidebar: #0b0b0d !important;
+  --text-primary: #f5f5f5 !important;
+  --text-secondary: #a1a1aa !important;
+  --border-color: #27272a !important;
+}
+
+/* ===== Base ===== */
+html:root:root:root {
+  background: var(--vo-bg) !important;
+}
+
+html:root:root:root body {
+  background: var(--vo-bg) !important;
+  background-image: none !important;
+  color: var(--vo-text) !important;
+  font-family: var(--vo-font) !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+html:root:root:root body::before {
+  content: none !important;
+  display: none !important;
+}
+
+html:root:root:root body.dashboard-page,
+html:root:root:root body.admin-body,
+html:root:root:root body.platform-body,
+html:root:root:root body:has(.admin-header),
+html:root:root:root body:has(.dashboard-main) {
+  background: var(--vo-dash) !important;
+  font-family: var(--vo-ui-font) !important;
+}
+
+html:root:root:root body main,
+html:root:root:root body section,
+html:root:root:root body article,
+html:root:root:root body aside,
+html:root:root:root body header,
+html:root:root:root body footer,
+html:root:root:root body .main-content,
+html:root:root:root body .page-container,
+html:root:root:root body .content-container,
+html:root:root:root body .dashboard-main,
+html:root:root:root body .admin-main {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* ===== Typography ===== */
+html:root:root:root body h1,
+html:root:root:root body h2,
+html:root:root:root body h3,
+html:root:root:root body h4,
+html:root:root:root body h5,
+html:root:root:root body h6 {
+  color: var(--vo-text) !important;
+  letter-spacing: -.025em;
+}
+
+html:root:root:root body p,
+html:root:root:root body li,
+html:root:root:root body small,
+html:root:root:root body .text-muted,
+html:root:root:root body .muted,
+html:root:root:root body .text-secondary,
+html:root:root:root body .description,
+html:root:root:root body .form-text,
+html:root:root:root body .stat-label,
+html:root:root:root body .stat-description,
+html:root:root:root body .brand-tagline,
+html:root:root:root body .section-description,
+html:root:root:root body .balance-title,
+html:root:root:root body .balance-subtitle,
+html:root:root:root body .user-email,
+html:root:root:root body .no-trade-text,
+html:root:root:root body .status-text {
+  color: var(--vo-muted) !important;
+}
+
+html:root:root:root body a {
+  color: var(--vo-light) !important;
+}
+
+html:root:root:root body a:hover {
+  color: var(--vo-light-hover) !important;
+}
+
+html:root:root:root body .highlight,
+html:root:root:root body .accent,
+html:root:root:root body .text-primary,
+html:root:root:root body .stat-value,
+html:root:root:root body .price {
+  color: var(--vo-light) !important;
+}
+
+html:root:root:root body .positive,
+html:root:root:root body .text-success {
+  color: var(--vo-green) !important;
+}
+
+html:root:root:root body .negative,
+html:root:root:root body .text-danger,
+html:root:root:root body .danger {
+  color: var(--vo-light) !important;
+}
+
+/* ===== Top navigation ===== */
+html:root:root:root body .navbar,
+html:root:root:root body .navbar.navbar-dark,
+html:root:root:root body .navbar.fixed-top,
+html:root:root:root body .header-container,
+html:root:root:root body .platform-nav,
+html:root:root:root body .centraltradehub-header,
+html:root:root:root body header.fixed-top,
+html:root:root:root body .ultra-options-theme-header,
+html:root:root:root body .auth-header.navbar,
+html:root:root:root body .admin-header {
+  background: var(--vo-bg) !important;
+  background-image: none !important;
+  color: var(--vo-text) !important;
+  border-color: var(--vo-border) !important;
+  border-bottom: 1px solid var(--vo-border) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html:root:root:root body .ultra-options-theme-header,
+html:root:root:root body .auth-header.navbar,
+html:root:root:root body .admin-header {
+  background: var(--vo-dash) !important;
+}
+
+html:root:root:root body .navbar .logo-text,
+html:root:root:root body .navbar .navbar-brand,
+html:root:root:root body .navbar-brand,
+html:root:root:root body .logo-text,
+html:root:root:root body .brand-logo,
+html:root:root:root body .brand-text,
+html:root:root:root body .admin-logo,
+html:root:root:root body .admin-logo span,
+html:root:root:root body .navbar a:not(.btn),
+html:root:root:root body .nav-link,
+html:root:root:root body .navbar .nav-link,
+html:root:root:root body .navbar.navbar-dark .nav-link,
+html:root:root:root body .nav-left,
+html:root:root:root body .nav-right,
+html:root:root:root body .user-name {
+  color: var(--vo-text) !important;
+  text-shadow: none !important;
+}
+
+html:root:root:root body .navbar .nav-link.active,
+html:root:root:root body .navbar .nav-link:hover,
+html:root:root:root body .navbar a:not(.btn):hover,
+html:root:root:root body .nav-link:hover {
+  color: var(--vo-light) !important;
+}
+
+html:root:root:root body .navbar .nav-link.active {
+  color: var(--vo-text) !important;
+}
+
+html:root:root:root body .navbar-toggler,
+html:root:root:root body .hamburger,
+html:root:root:root body .sidebar-toggle {
+  border-color: var(--vo-border) !important;
+  color: var(--vo-text) !important;
+}
+
+html:root:root:root body .navbar-toggler .bar {
+  background: var(--vo-text) !important;
+}
+
+html:root:root:root body .brand-tagline {
+  color: var(--vo-muted) !important;
+}
+
+/* ===== Sidebars ===== */
+html:root:root:root body .dashboard-sidebar,
+html:root:root:root body .admin-sidebar,
+html:root:root:root body .sidebar,
+html:root:root:root body .left-sidebar,
+html:root:root:root body .right-sidebar,
+html:root:root:root body .profile-sidebar,
+html:root:root:root body .sidebar-content,
+html:root:root:root body .sidebar-nav {
+  background: #0b0b0d !important;
+  background-image: none !important;
+  color: var(--vo-text) !important;
+  border-color: var(--vo-border) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html:root:root:root body .dashboard-sidebar .nav-item,
+html:root:root:root body .dashboard-sidebar .nav-link,
+html:root:root:root body .admin-sidebar .nav-item,
+html:root:root:root body .admin-sidebar .nav-link,
+html:root:root:root body .sidebar .nav-link,
+html:root:root:root body .sidebar a,
+html:root:root:root body .sidebar-nav a,
+html:root:root:root body .profile-nav-item {
+  color: #d4d4d8 !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  border-radius: 9px !important;
+}
+
+html:root:root:root body .dashboard-sidebar .nav-item.active,
+html:root:root:root body .dashboard-sidebar .nav-item:hover,
+html:root:root:root body .dashboard-sidebar .nav-link.active,
+html:root:root:root body .dashboard-sidebar .nav-link:hover,
+html:root:root:root body .admin-sidebar .nav-link.active,
+html:root:root:root body .admin-sidebar .nav-link:hover,
+html:root:root:root body .admin-sidebar .nav-link:focus-visible,
+html:root:root:root body .sidebar .nav-link.active,
+html:root:root:root body .sidebar .nav-link:hover,
+html:root:root:root body .sidebar a:hover,
+html:root:root:root body .sidebar-nav a.active,
+html:root:root:root body .sidebar-nav a:hover,
+html:root:root:root body .profile-nav-item.active,
+html:root:root:root body .profile-nav-item:hover {
+  background: #3b1218 !important;
+  color: var(--vo-light-hover) !important;
+  border-color: transparent !important;
+}
+
+/* ===== Cards, panels and surfaces ===== */
+html:root:root:root body .card,
+html:root:root:root body .feature-card,
+html:root:root:root body .stat-card,
+html:root:root:root body .stat-box,
+html:root:root:root body .metric-card,
+html:root:root:root body .panel,
+html:root:root:root body .glass-card,
+html:root:root:root body .education-card,
+html:root:root:root body .next-card,
+html:root:root:root body .auth-card,
+html:root:root:root body .wallet-section,
+html:root:root:root body .wallet-balance-section,
+html:root:root:root body .market-overview-section,
+html:root:root:root body .crypto-portfolio-section,
+html:root:root:root body .leaderboard-section,
+html:root:root:root body .activity-section,
+html:root:root:root body .market-news-section,
+html:root:root:root body .features-banner,
+html:root:root:root body .order-panel,
+html:root:root:root body .positions-panel,
+html:root:root:root body .history-panel,
+html:root:root:root body .price-info-panel,
+html:root:root:root body .admin-section,
+html:root:root:root body .admin-card,
+html:root:root:root body .user-info-card,
+html:root:root:root body .users-table-container,
+html:root:root:root body .method-card,
+html:root:root:root body .modal-content,
+html:root:root:root body .dropdown-menu,
+html:root:root:root body .profile-container,
+html:root:root:root body .search-controls,
+html:root:root:root body .trading-chart,
+html:root:root:root body .chart-container,
+html:root:root:root body .chart-card,
+html:root:root:root body .market-content,
+html:root:root:root body .assets-content,
+html:root:root:root body .presence-content,
+html:root:root:root body .news-section,
+html:root:root:root body .achievements-section,
+html:root:root:root body .trading-interface,
+html:root:root:root body .profile-card,
+html:root:root:root body .settings-card,
+html:root:root:root body .funding-card,
+html:root:root:root body .withdrawal-card,
+html:root:root:root body .kyc-card,
+html:root:root:root body .content-card,
+html:root:root:root body .security-card,
+html:root:root:root body .news-card,
+html:root:root:root body .choose-card,
+html:root:root:root body .summary-card,
+html:root:root:root body .market-card,
+html:root:root:root body .history-card,
+html:root:root:root body .plan-card,
+html:root:root:root body .signal-card,
+html:root:root:root body .section-card,
+html:root:root:root body .form-card,
+html:root:root:root body .table-container,
+html:root:root:root body .market-data-panel,
+html:root:root:root body .pair-item,
+html:root:root:root body .hero-cockpit,
+html:root:root:root body .list-group,
+html:root:root:root body .accordion-item,
+html:root:root:root body .offcanvas,
+html:root:root:root body .toast,
+html:root:root:root body .popover,
+html:root:root:root body [class*="-card"],
+html:root:root:root body [class*="-panel"] {
+  background: var(--vo-surface) !important;
+  background-image: none !important;
+  color: var(--vo-text) !important;
+  border: 1px solid var(--vo-border) !important;
+  border-radius: var(--vo-radius) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html:root:root:root body [class*="-card"]::before,
+html:root:root:root body [class*="-panel"]::before {
+  content: none !important;
+  display: none !important;
+}
+
+html:root:root:root body .card:hover,
+html:root:root:root body .feature-card:hover,
+html:root:root:root body .stat-card:hover,
+html:root:root:root body .stat-box:hover,
+html:root:root:root body .metric-card:hover,
+html:root:root:root body .panel:hover,
+html:root:root:root body .admin-card:hover,
+html:root:root:root body .summary-card:hover,
+html:root:root:root body .market-card:hover,
+html:root:root:root body .history-card:hover,
+html:root:root:root body .plan-card:hover,
+html:root:root:root body .signal-card:hover,
+html:root:root:root body [class*="-card"]:hover,
+html:root:root:root body [class*="-panel"]:hover {
+  background: var(--vo-surface) !important;
+  border-color: var(--vo-border-strong) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+html:root:root:root body .card-body {
+  background: transparent !important;
+  color: inherit !important;
+}
+
+html:root:root:root body .card-header,
+html:root:root:root body .card-footer,
+html:root:root:root body .chart-header,
+html:root:root:root body .section-header,
+html:root:root:root body .portfolio-header,
+html:root:root:root body .wallet-header,
+html:root:root:root body .leaderboard-header,
+html:root:root:root body .news-header,
+html:root:root:root body .modal-header,
+html:root:root:root body .modal-footer {
+  background: transparent !important;
+  color: var(--vo-text) !important;
+  border-color: var(--vo-border) !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body .modal {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* ===== Buttons ===== */
+html:root:root:root body button,
+html:root:root:root body .btn,
+html:root:root:root body .btn-secondary,
+html:root:root:root body .btn-outline,
+html:root:root:root body .btn-outline-secondary,
+html:root:root:root body .btn-outline-light,
+html:root:root:root body .btn-outline-info,
+html:root:root:root body .btn-outline-primary,
+html:root:root:root body .btn-login-account,
+html:root:root:root body .action-button.secondary,
+html:root:root:root body .button-secondary,
+html:root:root:root body .auth-btn.secondary,
+html:root:root:root body .auth-tab,
+html:root:root:root body .social-btn,
+html:root:root:root body .connect-wallet-btn,
+html:root:root:root body .logout-btn,
+html:root:root:root body .btn-logout,
+html:root:root:root body .timeframe-btn,
+html:root:root:root body .tab-btn,
+html:root:root:root body .tool-btn,
+html:root:root:root body .asset-selector,
+html:root:root:root body .nav-buttons a:not(.btn-primary) {
+  background: var(--vo-raised) !important;
+  background-image: none !important;
+  border: 1px solid var(--vo-border) !important;
+  color: var(--vo-text) !important;
+  -webkit-text-fill-color: var(--vo-text) !important;
+  border-radius: 9px !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body button:hover,
+html:root:root:root body .btn:hover,
+html:root:root:root body .btn-secondary:hover,
+html:root:root:root body .btn-outline:hover,
+html:root:root:root body .btn-outline-secondary:hover,
+html:root:root:root body .btn-outline-light:hover,
+html:root:root:root body .btn-outline-info:hover,
+html:root:root:root body .btn-outline-primary:hover,
+html:root:root:root body .btn-login-account:hover,
+html:root:root:root body .action-button.secondary:hover,
+html:root:root:root body .button-secondary:hover,
+html:root:root:root body .auth-btn.secondary:hover,
+html:root:root:root body .auth-tab:hover,
+html:root:root:root body .social-btn:hover,
+html:root:root:root body .connect-wallet-btn:hover,
+html:root:root:root body .logout-btn:hover,
+html:root:root:root body .btn-logout:hover,
+html:root:root:root body .timeframe-btn:hover,
+html:root:root:root body .tab-btn:hover,
+html:root:root:root body .tool-btn:hover,
+html:root:root:root body .asset-selector:hover,
+html:root:root:root body .nav-buttons a:not(.btn-primary):hover {
+  background: #1f1f23 !important;
+  border-color: var(--vo-border-strong) !important;
+  color: var(--vo-light-hover) !important;
+  -webkit-text-fill-color: var(--vo-light-hover) !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+html:root:root:root body .btn-primary,
+html:root:root:root body .btn-register,
+html:root:root:root body .btn-accent,
+html:root:root:root body .btn-success,
+html:root:root:root body .button-primary,
+html:root:root:root body .action-button:not(.secondary),
+html:root:root:root body .auth-btn,
+html:root:root:root body .auth-btn.primary,
+html:root:root:root body .auth-tab.active,
+html:root:root:root body .trade-btn,
+html:root:root:root body .login-btn,
+html:root:root:root body .buy-crypto-btn,
+html:root:root:root body .btn-start-trading,
+html:root:root:root body .btn-funding,
+html:root:root:root body .place-order-btn,
+html:root:root:root body .buy-btn,
+html:root:root:root body .export-btn,
+html:root:root:root body .timeframe-btn.active,
+html:root:root:root body .tab-btn.active {
+  background: var(--vo-primary) !important;
+  background-image: none !important;
+  border: 1px solid var(--vo-primary) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border-radius: 9px !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body .btn-primary:hover,
+html:root:root:root body .btn-register:hover,
+html:root:root:root body .btn-accent:hover,
+html:root:root:root body .btn-success:hover,
+html:root:root:root body .button-primary:hover,
+html:root:root:root body .action-button:not(.secondary):hover,
+html:root:root:root body .auth-btn:hover,
+html:root:root:root body .auth-btn.primary:hover,
+html:root:root:root body .auth-tab.active:hover,
+html:root:root:root body .trade-btn:hover,
+html:root:root:root body .login-btn:hover,
+html:root:root:root body .buy-crypto-btn:hover,
+html:root:root:root body .btn-start-trading:hover,
+html:root:root:root body .btn-funding:hover,
+html:root:root:root body .place-order-btn:hover,
+html:root:root:root body .buy-btn:hover,
+html:root:root:root body .export-btn:hover,
+html:root:root:root body .timeframe-btn.active:hover,
+html:root:root:root body .tab-btn.active:hover {
+  background: var(--vo-primary-hover) !important;
+  border-color: var(--vo-primary-hover) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+html:root:root:root body .nav-buttons .btn-primary {
+  background: var(--vo-primary) !important;
+  border-color: var(--vo-primary) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+html:root:root:root body .navbar .nav-buttons a.btn-outline-light,
+html:root:root:root body .navbar .nav-buttons a.btn-secondary,
+html:root:root:root body .navbar .btn-outline-light,
+html:root:root:root body .navbar .btn-secondary {
+  background: transparent !important;
+  border: 1px solid rgba(193, 18, 31, .45) !important;
+  color: var(--vo-text) !important;
+  -webkit-text-fill-color: var(--vo-text) !important;
+}
+
+html:root:root:root body .navbar .nav-buttons a.btn-outline-light:hover,
+html:root:root:root body .navbar .nav-buttons a.btn-secondary:hover,
+html:root:root:root body .navbar .btn-outline-light:hover,
+html:root:root:root body .navbar .btn-secondary:hover {
+  background: rgba(193, 18, 31, .12) !important;
+  border-color: var(--vo-primary) !important;
+  color: var(--vo-light-hover) !important;
+  -webkit-text-fill-color: var(--vo-light-hover) !important;
+}
+
+/* ===== Landing hero ===== */
+html:root:root:root body .hero-landing,
+html:root:root:root body .hero,
+html:root:root:root body .hero-container,
+html:root:root:root body .hero-content,
+html:root:root:root body .hero-copy {
+  background: var(--vo-bg) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body .hero-landing {
+  padding-top: clamp(96px, 9vw, 128px) !important;
+  padding-bottom: 72px !important;
+  border-bottom: 1px solid #1a1a1d !important;
+}
+
+html:root:root:root body .hero-landing .hero-container {
+  padding-top: 12px !important;
+}
+
+html:root:root:root body .hero-landing::after {
+  content: none !important;
+  display: none !important;
+}
+
+html:root:root:root body .hero-title {
+  color: var(--vo-text) !important;
+  font-family: var(--vo-font) !important;
+  font-size: clamp(2.6rem, 5.6vw, 5.2rem) !important;
+  line-height: 1.05 !important;
+  font-weight: 700 !important;
+  letter-spacing: -.03em !important;
+  text-shadow: none !important;
+  max-width: 880px;
+}
+
+html:root:root:root body .hero-subtitle {
+  color: var(--vo-subtext) !important;
+  font-size: 1.08rem !important;
+  line-height: 1.7 !important;
+}
+
+html:root:root:root body .section-badge,
+html:root:root:root body .hero-eyebrow {
+  display: inline-block !important;
+  padding: 9px 18px !important;
+  margin-bottom: 18px;
+  border: 1px solid rgba(193, 18, 31, .4) !important;
+  border-radius: 999px !important;
+  background: rgba(193, 18, 31, .12) !important;
+  color: var(--vo-light) !important;
+  font-size: .72rem !important;
+  font-weight: 700 !important;
+  letter-spacing: .14em !important;
+  text-transform: uppercase !important;
+}
+
+html:root:root:root body .hero-rotator {
+  background: transparent !important;
+  border: 1px solid var(--vo-border) !important;
+  color: var(--vo-muted) !important;
+  border-radius: 999px !important;
+}
+
+html:root:root:root body .hero-buttons .btn-primary {
+  background: var(--vo-primary) !important;
+  border-color: var(--vo-primary) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+html:root:root:root body .hero-buttons .btn-outline-light,
+html:root:root:root body .hero-buttons .btn-outline-info,
+html:root:root:root body .hero-buttons .btn-secondary {
+  background: transparent !important;
+  border: 1px solid rgba(193, 18, 31, .45) !important;
+  color: var(--vo-text) !important;
+  -webkit-text-fill-color: var(--vo-text) !important;
+}
+
+html:root:root:root body .hero-buttons .btn-outline-light:hover,
+html:root:root:root body .hero-buttons .btn-outline-info:hover,
+html:root:root:root body .hero-buttons .btn-secondary:hover {
+  background: rgba(193, 18, 31, .12) !important;
+  border-color: var(--vo-primary) !important;
+  color: var(--vo-light-hover) !important;
+  -webkit-text-fill-color: var(--vo-light-hover) !important;
+}
+
+html:root:root:root body .hero-cockpit {
+  box-shadow: 0 12px 36px rgba(193, 18, 31, .10) !important;
+  border-radius: 16px !important;
+}
+
+html:root:root:root body .hero-cockpit::before {
+  border-color: var(--vo-border) !important;
+}
+
+html:root:root:root body .cockpit-topline {
+  color: var(--vo-text) !important;
+}
+
+html:root:root:root body .cockpit-dot {
+  color: var(--vo-light) !important;
+}
+
+html:root:root:root body .cockpit-chart {
+  background: repeating-linear-gradient(90deg, transparent 0 58px, rgba(193, 18, 31, .08) 59px 60px),
+    repeating-linear-gradient(0deg, transparent 0 32px, rgba(193, 18, 31, .08) 33px 34px) !important;
+  border-color: var(--vo-border) !important;
+}
+
+html:root:root:root body .cockpit-chart::before,
+html:root:root:root body .cockpit-chart::after {
+  border-color: var(--vo-primary) !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body .cockpit-metrics strong {
+  color: var(--vo-text) !important;
+}
+
+html:root:root:root body .cockpit-metrics small,
+html:root:root:root body .cockpit-note {
+  color: var(--vo-muted) !important;
+}
+
+html:root:root:root body .hero-landing .hero-stats {
+  border-top-color: var(--vo-border) !important;
+}
+
+html:root:root:root body .hero-stats .stat {
+  background: var(--vo-surface) !important;
+  border: 1px solid var(--vo-border) !important;
+  border-radius: var(--vo-radius) !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body .hero-stats .stat-number {
+  color: var(--vo-text) !important;
+}
+
+html:root:root:root body .hero-stats .stat-label {
+  color: var(--vo-muted) !important;
+}
+
+/* Market ticker on the landing page */
+html:root:root:root body .ticker-item-compact {
+  border-color: var(--vo-border) !important;
+  color: var(--vo-muted) !important;
+  background: transparent !important;
+}
+
+html:root:root:root body .ticker-item-compact .symbol {
+  color: var(--vo-text) !important;
+}
+
+html:root:root:root body .ticker-item-compact .price {
+  color: var(--vo-text) !important;
+}
+
+html:root:root:root body .ticker-item-compact .price.green {
+  color: var(--vo-green) !important;
+}
+
+html:root:root:root body .ticker-item-compact .price.red {
+  color: var(--vo-light) !important;
+}
+
+html:root:root:root body .ticker-item-compact .change {
+  color: var(--vo-muted) !important;
+}
+
+/* ===== Forms ===== */
+html:root:root:root body input,
+html:root:root:root body select,
+html:root:root:root body textarea,
+html:root:root:root body .form-control,
+html:root:root:root body .form-select,
+html:root:root:root body .search-input,
+html:root:root:root body .filter-select {
+  background: var(--vo-surface) !important;
+  background-image: none !important;
+  color: var(--vo-text) !important;
+  -webkit-text-fill-color: var(--vo-text) !important;
+  border: 1px solid var(--vo-border-strong) !important;
+  border-radius: 9px !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body input:focus,
+html:root:root:root body select:focus,
+html:root:root:root body textarea:focus,
+html:root:root:root body .form-control:focus,
+html:root:root:root body .form-select:focus {
+  background: var(--vo-surface) !important;
+  color: var(--vo-text) !important;
+  -webkit-text-fill-color: var(--vo-text) !important;
+  border-color: var(--vo-primary) !important;
+  box-shadow: 0 0 0 3px rgba(193, 18, 31, .2) !important;
+  caret-color: var(--vo-text) !important;
+}
+
+html:root:root:root body input::placeholder,
+html:root:root:root body textarea::placeholder {
+  color: #71717a !important;
+  -webkit-text-fill-color: #71717a !important;
+  opacity: 1 !important;
+}
+
+html:root:root:root body input:-webkit-autofill,
+html:root:root:root body input:-webkit-autofill:hover,
+html:root:root:root body input:-webkit-autofill:focus,
+html:root:root:root body input:-webkit-autofill:active,
+html:root:root:root body select:-webkit-autofill,
+html:root:root:root body textarea:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px var(--vo-surface) inset !important;
+  box-shadow: 0 0 0 1000px var(--vo-surface) inset !important;
+  -webkit-text-fill-color: var(--vo-text) !important;
+  color: var(--vo-text) !important;
+  caret-color: var(--vo-text) !important;
+  transition: background-color 9999s ease-out 0s !important;
+}
+
+html:root:root:root body label,
+html:root:root:root body .form-label {
+  color: #d4d4d8 !important;
+}
+
+html:root:root:root body .input-group-text {
+  background: var(--vo-raised) !important;
+  color: #d4d4d8 !important;
+  border: 1px solid var(--vo-border-strong) !important;
+}
+
+html:root:root:root body .password-toggle {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: var(--vo-muted) !important;
+  -webkit-text-fill-color: var(--vo-muted) !important;
+}
+
+/* ===== Tables ===== */
+html:root:root:root body table,
+html:root:root:root body .table,
+html:root:root:root body .table-dark {
+  --bs-table-bg: #111113;
+  --bs-table-color: #f5f5f5;
+  --bs-table-border-color: #27272a;
+  --bs-table-striped-bg: #18181b;
+  --bs-table-striped-color: #f5f5f5;
+  --bs-table-hover-bg: #18181b;
+  --bs-table-hover-color: #ffffff;
+  --bs-table-active-bg: #18181b;
+  background: var(--vo-surface) !important;
+  color: var(--vo-text) !important;
+  border-color: var(--vo-border) !important;
+}
+
+html:root:root:root body th,
+html:root:root:root body .portfolio-table-header {
+  background: var(--vo-raised) !important;
+  color: #d4d4d8 !important;
+  border-color: var(--vo-border) !important;
+}
+
+html:root:root:root body td {
+  color: #e4e4e7 !important;
+  border-color: var(--vo-border) !important;
+}
+
+html:root:root:root body .table > :not(caption) > * > * {
+  background: transparent !important;
+  color: inherit !important;
+  border-color: var(--vo-border) !important;
+}
+
+html:root:root:root body .table-responsive {
+  background: transparent !important;
+  border-color: var(--vo-border) !important;
+}
+
+html:root:root:root body .list-group-item,
+html:root:root:root body .dropdown-item {
+  background: var(--vo-surface) !important;
+  color: #e4e4e7 !important;
+  border-color: var(--vo-border) !important;
+}
+
+html:root:root:root body .list-group-item:hover,
+html:root:root:root body .dropdown-item:hover {
+  background: var(--vo-raised) !important;
+  color: #ffffff !important;
+}
+
+html:root:root:root body .page-link {
+  background: var(--vo-surface) !important;
+  color: #e4e4e7 !important;
+  border-color: var(--vo-border) !important;
+}
+
+html:root:root:root body .page-item.active .page-link {
+  background: var(--vo-primary) !important;
+  border-color: var(--vo-primary) !important;
+  color: #ffffff !important;
+}
+
+html:root:root:root body .progress {
+  background: var(--vo-raised) !important;
+}
+
+html:root:root:root body .progress-bar {
+  background: var(--vo-primary) !important;
+}
+
+/* ===== Auth pages ===== */
+html:root:root:root body .auth-container,
+html:root:root:root body .auth-background,
+html:root:root:root body .auth-overlay {
+  background: var(--vo-bg) !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body .auth-image-section,
+html:root:root:root body .auth-hero {
+  background: #0b0b0d !important;
+  background-image: none !important;
+  border: 1px solid var(--vo-border) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body .auth-hero-title {
+  color: var(--vo-text) !important;
+}
+
+html:root:root:root body .auth-hero-subtitle {
+  color: var(--vo-subtext) !important;
+}
+
+html:root:root:root body .auth-hero-name {
+  color: var(--vo-text) !important;
+}
+
+html:root:root:root body .auth-hero-point {
+  background: var(--vo-surface) !important;
+  border: 1px solid var(--vo-border) !important;
+  color: #d4d4d8 !important;
+}
+
+html:root:root:root body .auth-hero-point i {
+  color: var(--vo-light) !important;
+}
+
+html:root:root:root body .auth-hero-stat {
+  background: var(--vo-surface) !important;
+  border: 1px solid var(--vo-border) !important;
+  border-radius: 12px !important;
+}
+
+html:root:root:root body .auth-hero-stat-value {
+  color: var(--vo-light) !important;
+}
+
+html:root:root:root body .auth-hero-stat-label {
+  color: var(--vo-muted) !important;
+}
+
+html:root:root:root body .auth-image-section::before,
+html:root:root:root body .auth-image-section::after,
+html:root:root:root body .auth-hero::before,
+html:root:root:root body .auth-hero::after {
+  content: none !important;
+  display: none !important;
+}
+
+html:root:root:root body .auth-card .auth-header,
+html:root:root:root body .auth-form-container .auth-header,
+html:root:root:root body .auth-header:not(.navbar) {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body .auth-content,
+html:root:root:root body .auth-form-container,
+html:root:root:root body .auth-form {
+  background: transparent !important;
+}
+
+html:root:root:root body .auth-tabs {
+  background: var(--vo-surface) !important;
+  border: 1px solid var(--vo-border) !important;
+  border-radius: 12px !important;
+}
+
+html:root:root:root body .auth-divider span {
+  background: var(--vo-surface) !important;
+  color: var(--vo-muted) !important;
+}
+
+html:root:root:root body .auth-link,
+html:root:root:root body .forgot-link,
+html:root:root:root body .terms-link {
+  color: var(--vo-light) !important;
+}
+
+html:root:root:root body .checkmark {
+  border-color: var(--vo-border-strong) !important;
+}
+
+/* ===== Dashboard ===== */
+html:root:root:root body .welcome-section h2,
+html:root:root:root body .welcome-section h3,
+html:root:root:root body .pair-name,
+html:root:root:root body .pair-price,
+html:root:root:root body .pair-item .pair-price,
+html:root:root:root body .portfolio-title,
+html:root:root:root body .header-cell,
+html:root:root:root body .chart-header h3,
+html:root:root:root body .portfolio-title h3,
+html:root:root:root body .leaderboard-header h3,
+html:root:root:root body .wallet-header h3,
+html:root:root:root body .transaction-name,
+html:root:root:root body .user-name,
+html:root:root:root body .amount-large,
+html:root:root:root body .wallet-balance-section .amount-large,
+html:root:root:root body .wallet-balance-section .balance-amount,
+html:root:root:root body .wallet-section .balance-amount,
+html:root:root:root body .wallet-section .amount,
+html:root:root:root body .balance-amount,
+html:root:root:root body .balance-amount-large {
+  color: var(--vo-text) !important;
+}
+
+html:root:root:root body .wallet-balance-section .balance-title,
+html:root:root:root body .wallet-balance-section p,
+html:root:root:root body .wallet-balance-section small {
+  color: var(--vo-muted) !important;
+}
+
+html:root:root:root body .pair-change.positive {
+  background: rgba(74, 222, 128, .1) !important;
+  border-color: rgba(74, 222, 128, .22) !important;
+  color: var(--vo-green) !important;
+}
+
+html:root:root:root body .pair-change.negative {
+  background: rgba(248, 113, 113, .1) !important;
+  border-color: rgba(248, 113, 113, .22) !important;
+  color: var(--vo-light) !important;
+}
+
+html:root:root:root body .leaderboard-scroll,
+html:root:root:root body .leaderboard-scroll *,
+html:root:root:root body .portfolio-table-body,
+html:root:root:root body .portfolio-table-body .portfolio-item {
+  color: #d4d4d8 !important;
+}
+
+html:root:root:root body .leaderboard-scroll .transaction-name,
+html:root:root:root body .leaderboard-scroll .user-name {
+  color: var(--vo-text) !important;
+}
+
+html:root:root:root body .leaderboard-scroll .transaction-meta,
+html:root:root:root body .leaderboard-scroll .location {
+  color: var(--vo-muted) !important;
+}
+
+html:root:root:root body .kyc-status-indicator {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body .kyc-badge {
+  background: rgba(193, 18, 31, .16) !important;
+  background-image: none !important;
+  border: 1px solid rgba(193, 18, 31, .35) !important;
+  border-radius: 999px !important;
+  color: #fca5a5 !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body .kyc-badge i,
+html:root:root:root body .kyc-badge span {
+  color: #fca5a5 !important;
+}
+
+html:root:root:root body .profile-avatar,
+html:root:root:root body .user-avatar,
+html:root:root:root body .avatar {
+  background: var(--vo-primary) !important;
+  background-image: none !important;
+  color: #ffffff !important;
+}
+
+html:root:root:root body .comprehensive-dropdown {
+  background: var(--vo-surface) !important;
+  background-image: none !important;
+  border: 1px solid var(--vo-border) !important;
+  border-radius: var(--vo-radius) !important;
+  color: var(--vo-text) !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body .balance-item,
+html:root:root:root body .index-item,
+html:root:root:root body .watchlist-item {
+  background: var(--vo-raised) !important;
+  background-image: none !important;
+  border: 1px solid var(--vo-border) !important;
+  color: #e4e4e7 !important;
+}
+
+html:root:root:root body .watchlist-item.active {
+  background: #3b1218 !important;
+  border-color: rgba(193, 18, 31, .35) !important;
+  color: var(--vo-light-hover) !important;
+}
+
+html:root:root:root body .avatar-initial {
+  color: #ffffff !important;
+}
+
+/* ===== KYC portal ===== */
+html:root:root:root body .kyc-main,
+html:root:root:root body .kyc-container,
+html:root:root:root body .kyc-content {
+  background: transparent !important;
+  color: var(--vo-text) !important;
+}
+
+html:root:root:root body .kyc-header {
+  background: var(--vo-surface) !important;
+  border-color: var(--vo-border) !important;
+}
+
+html:root:root:root body .status-badge {
+  background: rgba(193, 18, 31, .16) !important;
+  background-image: none !important;
+  border: 1px solid rgba(193, 18, 31, .35) !important;
+  color: #fca5a5 !important;
+}
+
+html:root:root:root body .status-badge * {
+  color: inherit !important;
+}
+
+html:root:root:root body .status-icon,
+html:root:root:root body .benefit-icon,
+html:root:root:root body .requirement-icon {
+  background: rgba(193, 18, 31, .16) !important;
+  background-image: none !important;
+  border: 1px solid rgba(193, 18, 31, .35) !important;
+  color: var(--vo-light) !important;
+}
+
+html:root:root:root body .benefit-item,
+html:root:root:root body .requirement-item,
+html:root:root:root body .upload-area,
+html:root:root:root body .upload-placeholder,
+html:root:root:root body .step-circle,
+html:root:root:root body .progress-bar {
+  background: var(--vo-raised) !important;
+  border-color: var(--vo-border) !important;
+  color: #d4d4d8 !important;
+}
+
+/* ===== Footer ===== */
+html:root:root:root body footer,
+html:root:root:root body .footer {
+  background: var(--vo-bg) !important;
+  background-image: none !important;
+  color: var(--vo-muted) !important;
+  border-top: 1px solid #1a1a1d !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body .footer .footer-section p,
+html:root:root:root body .footer p,
+html:root:root:root body .footer .footer-bottom,
+html:root:root:root body .footer .footer-bottom p {
+  color: var(--vo-muted) !important;
+  opacity: 1 !important;
+}
+
+html:root:root:root body .footer .footer-section h4,
+html:root:root:root body .footer h4,
+html:root:root:root body .footer .footer-logo span,
+html:root:root:root body .footer-title {
+  color: var(--vo-text) !important;
+}
+
+html:root:root:root body .footer .footer-section ul li a,
+html:root:root:root body .footer .footer-links a,
+html:root:root:root body .footer a {
+  color: var(--vo-subtext) !important;
+  opacity: 1 !important;
+}
+
+html:root:root:root body .footer .footer-section ul li a:hover,
+html:root:root:root body .footer .footer-links a:hover,
+html:root:root:root body .footer a:hover {
+  color: var(--vo-light) !important;
+}
+
+html:root:root:root body .footer .social-links a {
+  background: var(--vo-surface) !important;
+  color: var(--vo-text) !important;
+  border: 1px solid var(--vo-border) !important;
+}
+
+html:root:root:root body .footer .social-links a:hover {
+  background: var(--vo-primary) !important;
+  border-color: var(--vo-primary) !important;
+  color: #ffffff !important;
+}
+
+/* ===== Loading overlay ===== */
+html:root:root:root body .loading-overlay {
+  background: var(--vo-bg) !important;
+  color: var(--vo-muted) !important;
+}
+
+/* ===== Bootstrap helper classes used across pages ===== */
+html:root:root:root body .bg-dark {
+  background-color: #0b0b0d !important;
+  color: var(--vo-text) !important;
+}
+
+html:root:root:root body .bg-secondary {
+  background-color: var(--vo-raised) !important;
+  color: #e4e4e7 !important;
+}
+
+html:root:root:root body .bg-black {
+  background-color: #000000 !important;
+}
+
+html:root:root:root body .border-secondary {
+  border-color: var(--vo-border) !important;
+}
+
+html:root:root:root body .text-white {
+  color: var(--vo-text) !important;
+}
+
+html:root:root:root body .text-muted {
+  color: var(--vo-muted) !important;
+}
+
+/* ===== Remaining accent tiles and badges ===== */
+html:root:root:root body .feature-icon,
+html:root:root:root body .stat-icon,
+html:root:root:root body .card-icon,
+html:root:root:root body .metric-icon {
+  background: rgba(193, 18, 31, .16) !important;
+  background-image: none !important;
+  border: 1px solid rgba(193, 18, 31, .3) !important;
+  color: var(--vo-light) !important;
+}
+
+html:root:root:root body .feature-icon i,
+html:root:root:root body .stat-icon i,
+html:root:root:root body .card-icon i,
+html:root:root:root body .metric-icon i {
+  color: var(--vo-light) !important;
+}
+
+html:root:root:root body .back-btn {
+  background: var(--vo-raised) !important;
+  background-image: none !important;
+  border: 1px solid var(--vo-border) !important;
+  color: var(--vo-text) !important;
+  -webkit-text-fill-color: var(--vo-text) !important;
+  border-radius: 9px !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body .back-btn:hover {
+  background: #1f1f23 !important;
+  border-color: var(--vo-border-strong) !important;
+  color: var(--vo-light-hover) !important;
+  -webkit-text-fill-color: var(--vo-light-hover) !important;
+}
+
+html:root:root:root body .badge-soft,
+html:root:root:root body .badge.badge-soft {
+  background: rgba(193, 18, 31, .16) !important;
+  background-image: none !important;
+  border: 1px solid rgba(193, 18, 31, .35) !important;
+  color: #fca5a5 !important;
+}
+
+html:root:root:root body .tx-avatar {
+  background: #3b1218 !important;
+  background-image: none !important;
+  color: var(--vo-light-hover) !important;
+}
+
+html:root:root:root body .value-item,
+html:root:root:root body .bonus-section,
+html:root:root:root body .bonus-card {
+  background: var(--vo-surface) !important;
+  background-image: none !important;
+  border: 1px solid var(--vo-border) !important;
+  color: var(--vo-text) !important;
+}
+
+/* ===== Market notification toasts ===== */
+html:root:root:root body .market-notification {
+  background: var(--vo-surface) !important;
+  border: 1px solid var(--vo-border) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .55) !important;
+  animation: none !important;
+}
+
+html:root:root:root body .market-notification::before {
+  background: var(--vo-primary) !important;
+  background-image: none !important;
+}
+
+html:root:root:root body .market-notification:hover {
+  transform: none !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .55) !important;
+}
+
+html:root:root:root body .notification-content {
+  color: var(--vo-text) !important;
+}
+
+html:root:root:root body .market-symbol {
+  color: var(--vo-light) !important;
+}
+
+html:root:root:root body .market-price {
+  color: var(--vo-text) !important;
+}
+
+html:root:root:root body .notification-close {
+  background: transparent !important;
+  border: 0 !important;
+  color: var(--vo-muted) !important;
+}
+
+html:root:root:root body .market-change.positive {
+  color: var(--vo-green) !important;
+  background: rgba(74, 222, 128, .12) !important;
+}
+
+html:root:root:root body .market-change.negative {
+  color: var(--vo-light) !important;
+  background: rgba(248, 113, 113, .12) !important;
+}
+
+html:root:root:root body .hero-title .highlight {
+  color: #e11d2e !important;
+}
+
+@media (max-width: 767px) {
+  html:root:root:root body .hero-title {
+    font-size: clamp(2.3rem, 10vw, 3.6rem) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:root:root:root body *,
+  html:root:root:root body *::before,
+  html:root:root:root body *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
