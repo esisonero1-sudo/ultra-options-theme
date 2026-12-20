@@ -1891,3 +1891,503 @@ html:root:root:root body.admin-body .admin-main .btn-success:hover {
     transition: none !important;
   }
 }
+
+
+/* ==========================================================================
+   Vantage-style secondary screens
+   Keep Ultra Options' existing content, form fields, IDs and actions.
+   ========================================================================== */
+
+/* Funds forms follow the source's centered panel layout. */
+html:root:root:root body .funding-container,
+html:root:root:root body .withdrawal-container {
+  width: 100% !important;
+  max-width: 1152px !important;
+  margin: 0 auto !important;
+  padding: 44px 24px 64px !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body .funding-container .card,
+html:root:root:root body .withdrawal-container .card {
+  overflow: hidden;
+  border: 1px solid #27272a !important;
+  border-radius: 16px !important;
+  background: #111113 !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body .funding-container .card-header,
+html:root:root:root body .withdrawal-container .card-header,
+html:root:root:root body .withdrawal-container .card-header.bg-primary {
+  padding: 18px 24px !important;
+  border-bottom: 1px solid #27272a !important;
+  background: #111113 !important;
+  color: #f5f5f5 !important;
+}
+
+html:root:root:root body .funding-container .card-body,
+html:root:root:root body .withdrawal-container .card-body {
+  padding: 24px !important;
+  background: #111113 !important;
+}
+
+html:root:root:root body .funding-container .method-card,
+html:root:root:root body .withdrawal-container .method-card {
+  height: 100%;
+  border: 1px solid #3f3f46 !important;
+  border-radius: 12px !important;
+  background: #09090b !important;
+  color: #f5f5f5 !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body .funding-container .method-card:hover,
+html:root:root:root body .withdrawal-container .method-card:hover {
+  border-color: #a30f1a !important;
+  background: #111113 !important;
+  transform: translateY(-1px) !important;
+}
+
+html:root:root:root body .funding-container .method-icon,
+html:root:root:root body .withdrawal-container .method-icon {
+  color: #f87171 !important;
+}
+
+html:root:root:root body .funding-container .card p,
+html:root:root:root body .withdrawal-container .card p,
+html:root:root:root body .funding-container .form-text,
+html:root:root:root body .withdrawal-container .form-text {
+  color: #a1a1aa !important;
+}
+
+html:root:root:root body .funding-container .btn-primary,
+html:root:root:root body .withdrawal-container .btn-primary,
+html:root:root:root body .funding-container .btn-success,
+html:root:root:root body .withdrawal-container .btn-success {
+  border: 1px solid #c1121f !important;
+  border-radius: 9px !important;
+  background: #c1121f !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body .funding-container .btn-primary:hover,
+html:root:root:root body .withdrawal-container .btn-primary:hover,
+html:root:root:root body .funding-container .btn-success:hover,
+html:root:root:root body .withdrawal-container .btn-success:hover {
+  border-color: #a30f1a !important;
+  background: #a30f1a !important;
+}
+
+html:root:root:root body .funding-container .crypto-address,
+html:root:root:root body .funding-container .alert-info,
+html:root:root:root body .withdrawal-container .alert-info {
+  border: 1px solid #27272a !important;
+  border-radius: 10px !important;
+  background: #18181b !important;
+  color: #d4d4d8 !important;
+}
+
+/* Performance and transaction history: quiet header, clear data surface. */
+html:root:root:root body .history-container {
+  width: 100% !important;
+  max-width: 1152px !important;
+  margin: 0 auto !important;
+  padding: 48px 24px 64px !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body .history-container .history-header {
+  margin: 0 0 30px !important;
+  padding: 0 0 24px !important;
+  border: 0 !important;
+  border-bottom: 1px solid #27272a !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  text-align: left !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body .history-container .history-header h1,
+html:root:root:root body .history-container .history-header h2 {
+  color: #f5f5f5 !important;
+  font-size: clamp(25px, 3vw, 32px) !important;
+  font-weight: 700 !important;
+  letter-spacing: -.03em !important;
+}
+
+html:root:root:root body .history-container .history-header p {
+  color: #a1a1aa !important;
+}
+
+html:root:root:root body .history-container .history-tabs {
+  overflow: hidden;
+  border: 1px solid #27272a !important;
+  border-bottom: 0 !important;
+  border-radius: 12px 12px 0 0 !important;
+  background: #09090b !important;
+}
+
+html:root:root:root body .history-container .history-tabs .tab-btn {
+  min-height: 46px;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #a1a1aa !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+
+html:root:root:root body .history-container .history-tabs .tab-btn.active {
+  background: #c1121f !important;
+  color: #ffffff !important;
+}
+
+html:root:root:root body .history-container .history-table {
+  overflow: hidden;
+  border: 1px solid #27272a !important;
+  border-radius: 0 0 12px 12px !important;
+  background: #111113 !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body .history-container .table-container {
+  background: #111113 !important;
+}
+
+html:root:root:root body .history-container .table thead th {
+  background: #18181b !important;
+  color: #a1a1aa !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: .06em !important;
+  text-transform: uppercase !important;
+}
+
+html:root:root:root body .history-container .table tbody td {
+  color: #e4e4e7 !important;
+  border-color: #27272a !important;
+}
+
+/* Profile area: retain the existing tab and edit interactions. */
+html:root:root:root body.platform-body .navbar {
+  min-height: 72px !important;
+  border-bottom: 1px solid #27272a !important;
+  background: #000000 !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body.platform-body .nav-container {
+  max-width: 1152px !important;
+  min-height: 72px !important;
+  margin: 0 auto !important;
+  padding: 0 24px !important;
+}
+
+html:root:root:root body.platform-body .profile-container {
+  display: grid !important;
+  grid-template-columns: 240px minmax(0, 1fr) !important;
+  gap: 24px !important;
+  width: 100% !important;
+  max-width: 1152px !important;
+  margin: 32px auto 64px !important;
+  padding: 0 24px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body.platform-body .profile-sidebar {
+  align-self: start;
+  padding: 14px !important;
+  border: 1px solid #27272a !important;
+  border-radius: 14px !important;
+  background: #09090b !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body.platform-body .profile-main {
+  min-width: 0;
+  padding: 22px !important;
+  border: 1px solid #27272a !important;
+  border-radius: 14px !important;
+  background: #111113 !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body.platform-body .profile-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px !important;
+  padding-bottom: 16px !important;
+  border-bottom: 1px solid #27272a !important;
+}
+
+html:root:root:root body.platform-body .profile-header h2 {
+  margin: 0 !important;
+  color: #f5f5f5 !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+}
+
+html:root:root:root body.platform-body .profile-form .form-row {
+  gap: 16px !important;
+}
+
+html:root:root:root body.platform-body .profile-nav-item {
+  display: flex !important;
+  align-items: center !important;
+  min-height: 42px !important;
+  margin: 0 0 5px !important;
+  padding: 10px 12px !important;
+  border: 1px solid transparent !important;
+  border-radius: 9px !important;
+  background: transparent !important;
+  color: #d4d4d8 !important;
+  font-size: 13px !important;
+  text-decoration: none !important;
+}
+
+html:root:root:root body.platform-body .profile-nav-item.active,
+html:root:root:root body.platform-body .profile-nav-item:hover {
+  border-color: rgba(193, 18, 31, .24) !important;
+  background: #3b1218 !important;
+  color: #fca5a5 !important;
+}
+
+/* Wallet, asset purchase and other action portals. */
+html:root:root:root body .wallet-portal-container,
+html:root:root:root body .crypto-portal-container,
+html:root:root:root body .upgrade-container,
+html:root:root:root body .buy-signal-container {
+  width: 100% !important;
+  max-width: 1152px !important;
+  margin: 0 auto !important;
+  padding: 44px 24px 64px !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body .portal-header,
+html:root:root:root body .upgrade-header,
+html:root:root:root body .signal-header {
+  margin-bottom: 26px !important;
+  padding: 0 0 20px !important;
+  border: 0 !important;
+  border-bottom: 1px solid #27272a !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body .portal-header h1,
+html:root:root:root body .upgrade-header h1,
+html:root:root:root body .signal-header h1 {
+  color: #f5f5f5 !important;
+  font-size: clamp(24px, 3vw, 32px) !important;
+  font-weight: 700 !important;
+  letter-spacing: -.03em !important;
+}
+
+html:root:root:root body .portal-main,
+html:root:root:root body .purchase-form-container,
+html:root:root:root body .wallet-options,
+html:root:root:root body .connection-methods,
+html:root:root:root body .market-info,
+html:root:root:root body .crypto-prices,
+html:root:root:root body .security-notice,
+html:root:root:root body .security-warning,
+html:root:root:root body .cot-management-content,
+html:root:root:root body .cot-info,
+html:root:root:root body .cot-instructions {
+  border: 1px solid #27272a !important;
+  border-radius: 14px !important;
+  background: #111113 !important;
+  color: #f5f5f5 !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body .portal-main,
+html:root:root:root body .purchase-form-container,
+html:root:root:root body .cot-management-content {
+  padding: 24px !important;
+}
+
+html:root:root:root body .wallet-info,
+html:root:root:root body .method-option,
+html:root:root:root body .crypto-selection,
+html:root:root:root body .payment-options,
+html:root:root:root body .premium-banner,
+html:root:root:root body .plan-card,
+html:root:root:root body .signal-card {
+  border: 1px solid #27272a !important;
+  border-radius: 12px !important;
+  background: #09090b !important;
+  color: #e4e4e7 !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body .method-option.active,
+html:root:root:root body .method-option.selected,
+html:root:root:root body .plan-card.featured,
+html:root:root:root body .plan-card.premium {
+  border-color: rgba(193, 18, 31, .55) !important;
+  background: #18181b !important;
+}
+
+html:root:root:root body .plan-price,
+html:root:root:root body .signal-confidence,
+html:root:root:root body .premium-banner strong {
+  color: #f87171 !important;
+}
+
+html:root:root:root body .signal-header p,
+html:root:root:root body .upgrade-header p,
+html:root:root:root body .portal-header p {
+  color: #a1a1aa !important;
+}
+
+/* Standalone admin helpers use the same surface and data-table language. */
+html:root:root:root body:has(.user-management) .admin-container {
+  min-height: 100vh;
+  width: 100%;
+  background: #09090b !important;
+}
+
+html:root:root:root body:has(.user-management) .admin-header {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1000 !important;
+  min-height: 82px !important;
+  padding: 18px 28px !important;
+  border-bottom: 1px solid #27272a !important;
+  background: #09090b !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body:has(.user-management) .main-content {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto !important;
+  padding: 28px !important;
+  background: transparent !important;
+}
+
+html:root:root:root body:has(.user-management) .user-management {
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body:has(.user-management) .search-controls,
+html:root:root:root body:has(.user-management) .users-table-container {
+  border: 1px solid #27272a !important;
+  border-radius: 14px !important;
+  background: #111113 !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body:has(.cot-management-content) .admin-header {
+  min-height: 82px !important;
+  padding: 0 !important;
+  border-bottom: 1px solid #27272a !important;
+  background: #09090b !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body:has(.cot-management-content) .admin-nav {
+  width: 100% !important;
+  max-width: 1280px !important;
+  min-height: 82px !important;
+  margin: 0 auto !important;
+  padding: 0 28px !important;
+}
+
+html:root:root:root body:has(.cot-management-content) .admin-container {
+  display: block !important;
+  width: 100% !important;
+  max-width: 1152px !important;
+  min-height: calc(100vh - 82px) !important;
+  margin: 0 auto !important;
+  padding: 32px 24px 64px !important;
+  background: transparent !important;
+}
+
+html:root:root:root body:has(.cot-management-content) .admin-main {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Responsive page shells retain the same card hierarchy on small screens. */
+@media (max-width: 767.98px) {
+  html:root:root:root body .funding-container,
+  html:root:root:root body .withdrawal-container,
+  html:root:root:root body .history-container,
+  html:root:root:root body .wallet-portal-container,
+  html:root:root:root body .crypto-portal-container,
+  html:root:root:root body .upgrade-container,
+  html:root:root:root body .buy-signal-container {
+    padding: 28px 14px 40px !important;
+  }
+
+  html:root:root:root body .funding-container .card-body,
+  html:root:root:root body .withdrawal-container .card-body,
+  html:root:root:root body .portal-main,
+  html:root:root:root body .purchase-form-container,
+  html:root:root:root body .cot-management-content {
+    padding: 16px !important;
+  }
+
+  html:root:root:root body.platform-body .nav-container {
+    padding: 0 14px !important;
+  }
+
+  html:root:root:root body.platform-body .profile-container {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px !important;
+    margin: 18px auto 40px !important;
+    padding: 0 14px !important;
+  }
+
+  html:root:root:root body.platform-body .profile-sidebar,
+  html:root:root:root body.platform-body .profile-main {
+    width: 100% !important;
+    padding: 14px !important;
+  }
+
+  html:root:root:root body.platform-body .profile-form .form-row {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  html:root:root:root body:has(.user-management) .main-content {
+    padding: 20px 14px !important;
+  }
+
+  html:root:root:root body:has(.user-management) .admin-header {
+    padding: 14px !important;
+  }
+
+  html:root:root:root body:has(.cot-management-content) .admin-nav {
+    padding: 0 14px !important;
+  }
+
+  html:root:root:root body:has(.cot-management-content) .admin-container {
+    padding: 22px 14px 40px !important;
+  }
+}
