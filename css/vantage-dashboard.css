@@ -286,3 +286,24 @@ body.dashboard-page button{cursor:pointer}
 @media(max-width:600px){.vo-topbar{gap:8px;padding:0 10px}.vo-topbar-brand{gap:8px}.vo-brand{gap:7px}.vo-brand-mark{width:30px;height:30px}.vo-brand-copy strong{font-size:9px}.vo-brand-copy small{font-size:6px;letter-spacing:.12em}.vo-topbar-actions{gap:7px}.vo-quick-trigger{width:37px;min-height:37px;justify-content:center;padding:0}.vo-quick-trigger span,.vo-quick-trigger .vo-chevron{display:none}.vo-icon-button{width:36px;height:36px}.vo-profile-trigger{gap:0}.vo-profile-trigger .vo-avatar{width:32px;height:32px;flex-basis:32px}.vo-profile-label{display:none}.vo-popover{right:-7px}.vo-notifications{width:min(310px,calc(100vw - 20px))}.vo-main{padding:18px 12px}.vo-welcome-row{align-items:flex-start;flex-direction:column}.vo-welcome-row h1{font-size:23px}.vo-welcome-actions{width:100%}.vo-welcome-actions .vo-button{flex:1}.vo-summary-grid{gap:8px}.vo-stat-card{padding:13px}.vo-stat-top{font-size:7px}.vo-stat-icon{width:30px;height:30px}.vo-stat-value{margin:9px 0 6px}.vo-stat-value strong{font-size:20px}.vo-stat-value .vo-currency{font-size:14px}.vo-wallet-callout{flex-wrap:wrap;gap:12px;padding:16px}.vo-callout-icon{width:42px;height:42px;flex-basis:42px;font-size:17px}.vo-callout-copy{flex:1 1 calc(100% - 58px)}.vo-callout-copy h2{font-size:13px}.vo-callout-actions{width:100%;padding-left:54px}.vo-panel{padding:14px}.vo-panel-heading{align-items:flex-start}.vo-panel-heading h2{font-size:14px}.vo-chart-toolbar{align-items:flex-start;flex-direction:column}.vo-chart-controls{width:100%}.vo-chart-controls select{flex:1;max-width:none}.vo-chart-area{height:255px;min-height:230px}.vo-chart-footer{align-items:flex-start;flex-direction:column}.vo-chart-footnote{text-align:left}.vo-transaction-feed,.vo-news-list{grid-template-columns:minmax(0,1fr)}.vo-table-head{font-size:7px}.vo-panel-actions{justify-content:stretch}.vo-panel-actions .vo-button{flex:1}.vo-benefit-strip{grid-template-columns:1fr}.vo-footer{align-items:flex-start;flex-direction:column}.vo-financial-grid strong{font-size:13px}}
 @media(max-width:390px){.vo-brand-copy{display:none}.vo-summary-grid{grid-template-columns:1fr}.vo-stat-card{padding:14px}.vo-stat-value strong{font-size:23px}.vo-profile-menu{right:0}.vo-welcome-actions{flex-direction:column}.vo-welcome-actions .vo-button{width:100%}}
 @media(prefers-reduced-motion:reduce){.dashboard-page *,.dashboard-page *::before,.dashboard-page *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* Vantage order-entry card and latest-trades table surfaces. */
+.vo-order-form{display:flex;flex-direction:column;gap:8px;margin-top:13px}
+.vo-order-form>label,.vo-order-risk-grid label{display:flex;align-items:center;justify-content:space-between;margin:2px 0 0;color:#a1a1aa;font-size:9px;font-weight:700}
+.vo-order-form>select,.vo-order-form>input,.vo-order-risk-grid input{width:100%;min-height:37px;padding:8px 10px;border:1px solid #36363e;border-radius:7px;background:#0d0d11;color:#f4f4f5;font-size:10px;outline:none}
+.vo-order-form>select:focus,.vo-order-form>input:focus,.vo-order-risk-grid input:focus{border-color:#b91c1c;box-shadow:0 0 0 3px rgba(220,38,38,.12)}
+.vo-order-risk-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vo-order-risk-grid label span{color:#666671;font-size:8px;font-weight:500}
+.vo-order-side{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:5px 0}
+.vo-order-side-button{min-height:38px;border:1px solid #34343b;border-radius:7px;background:#17171b;color:#aaaab4;font-size:10px;font-weight:800;transition:.18s}
+.vo-order-side-button.is-buy{border-color:rgba(34,197,94,.4);background:rgba(34,197,94,.12);color:#4ade80}
+.vo-order-side-button.is-sell{border-color:rgba(239,68,68,.4);background:rgba(239,68,68,.12);color:#f87171}
+.vo-latest-trades-panel{margin-bottom:17px}
+.vo-latest-trades-wrap{width:100%;overflow-x:auto;border:1px solid #29292f;border-radius:9px;background:#111114}
+.vo-latest-trades-table{width:100%;border-collapse:collapse;min-width:420px}
+.vo-latest-trades-table th{padding:11px 14px;background:#1b1b20;color:#85858f;text-align:left;font-size:8px;font-weight:800;letter-spacing:.11em}
+.vo-latest-trades-table td{padding:0;border-top:1px solid #29292f}
+.vo-table-empty{display:flex;align-items:center;flex-direction:column;gap:5px;padding:24px 16px;text-align:center;color:#777782}
+.vo-table-empty>i{margin-bottom:3px;color:#777782;font-size:17px}
+.vo-table-empty strong{color:#c7c7ce;font-size:10px}
+.vo-table-empty span{font-size:9px}

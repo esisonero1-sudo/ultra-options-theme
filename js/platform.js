@@ -57,6 +57,7 @@ class TradingPlatform {
         } catch (e) {
             this.showNotification('Market data service unavailable - using demo prices', 'warning');
         }
+        this.consumeDashboardOrderDraft();
         await this.refreshAccountInfo();
         await this.loadInitialData();
         
@@ -1694,6 +1695,36 @@ class TradingPlatform {
         const nextWallet = Number(walletBalance);
         this._externalWalletBalance = Number.isFinite(nextWallet) ? nextWallet : this._externalWalletBalance;
         this.updateAccountInfo();
+    }
+
+    consumeDashboardOrderDraft() {
+        const key = 'ultraOptions.dashboardOrderDraft';
+        try {
+            const raw = sessionStorage.getItem(key);
+            if (!raw) return;
+            sessionStorage.removeItem(key);
+            const draft = JSON.parse(raw);
+            const symbol = String(draft.symbol || '').trim();
+            const volume = Number(draft.volume);
+            const side = String(draft.side || 'buy').toLowerCase() === 'sell' ? 'sell' : 'buy';
+            if (!symbol || !Number.isFinite(volume) || volume < 0.01) return;
+
+            this.applySymbol(symbol);
+            const volumeInput = document.getElementById('volume-input');
+            if (volumeInput) volumeInput.value = String(volume);
+            const stopLoss = document.getElementById('sl-input');
+            const takeProfit = document.getElementById('tp-input');
+            if (stopLoss && Number.isFinite(Number(draft.stopLoss)) && Number(draft.stopLoss) > 0) stopLoss.value = String(draft.stopLoss);
+            if (takeProfit && Number.isFinite(Number(draft.takeProfit)) && Number(draft.takeProfit) > 0) takeProfit.value = String(draft.takeProfit);
+
+            document.querySelectorAll('.order-type-btn').forEach(button => {
+                const active = button.getAttribute('data-type') === side;
+                button.classList.toggle('active', active);
+            });
+            this.showNotification('Dashboard order draft loaded. Review the symbol, volume and risk settings before placing the order.', 'info');
+        } catch (error) {
+            console.warn('Could not load dashboard order draft:', error);
+        }
     }
 
     initSymbolControls() {

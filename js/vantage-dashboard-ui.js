@@ -73,8 +73,33 @@
       const update=()=>{instrument.textContent=asset.options[asset.selectedIndex]?.textContent||'Selected market';};
       update();asset.addEventListener('change',update);$$('.tab-btn').forEach(btn=>btn.addEventListener('click',()=>setTimeout(update,100)));
     }
+    const tradeSide=$('#voTradeSide');
+    $('[data-vo-side]').forEach(button=>button.addEventListener('click',()=>{
+      const side=button.dataset.voSide==='sell'?'sell':'buy';
+      if(tradeSide)tradeSide.value=side;
+      $('[data-vo-side]').forEach(item=>{
+        const active=item.dataset.voSide===side;
+        item.classList.toggle('is-buy',active&&side==='buy');
+        item.classList.toggle('is-sell',active&&side==='sell');
+        item.setAttribute('aria-pressed',String(active));
+      });
+    }));
+    const tradeForm=$('#voQuickTradeForm');
+    if(tradeForm)tradeForm.addEventListener('submit',event=>{
+      event.preventDefault();
+      const asset=$('#voTradeAsset')?.value||'EUR/USD';
+      const volume=Number($('#voTradeVolume')?.value);
+      const side=tradeSide?.value==='sell'?'sell':'buy';
+      const stopLoss=$('#voTradeStopLoss')?.value||'';
+      const takeProfit=$('#voTradeTakeProfit')?.value||'';
+      if(!Number.isFinite(volume)||volume<0.01){window.alert('Enter a valid volume of at least 0.01 lots.');return;}
+      const draft={symbol:asset,volume,side,stopLoss:stopLoss?Number(stopLoss):null,takeProfit:takeProfit?Number(takeProfit):null,createdAt:new Date().toISOString()};
+      try{sessionStorage.setItem('ultraOptions.dashboardOrderDraft',JSON.stringify(draft));}
+      catch(error){window.alert('Your browser could not save the draft. Open the trading terminal and enter the order there.');window.location.href='platform.html';return;}
+      window.location.href='platform.html';
+    });
     const modal=$('#tradingModal');
     if(modal)modal.addEventListener('click',event=>{if(event.target===modal)modal.style.display='none';});
-    $$('.vo-nav-link').forEach(link=>{if(new URL(link.href,location.href).pathname===location.pathname)link.classList.add('is-active');});
+    $('.vo-nav-link').forEach(link=>{if(new URL(link.href,location.href).pathname===location.pathname)link.classList.add('is-active');});
   });
 })();

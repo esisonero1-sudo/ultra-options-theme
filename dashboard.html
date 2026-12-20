@@ -161,10 +161,27 @@
           </article>
           <article class="vo-panel vo-quick-trade-panel">
             <div class="vo-panel-heading"><div><span class="vo-eyebrow">TRADE ACCESS</span><h2>Quick trade</h2><p>Jump into the Ultra Options trading terminal.</p></div><span class="vo-stat-icon vo-icon-red"><i class="fas fa-bolt"></i></span></div>
-            <div class="vo-trade-promo"><div class="vo-trade-promo-icon"><i class="fas fa-chart-line"></i></div><strong>Markets at your fingertips</strong><span>Open the full terminal to review instruments, chart conditions and available order controls.</span></div>
-            <div class="vo-trade-shortcuts"><a href="platform.html"><i class="fas fa-chart-line"></i><span><b>Trade markets</b><small>Open the trading terminal</small></span><i class="fas fa-arrow-right"></i></a><a href="trading-bots.html"><i class="fas fa-robot"></i><span><b>Automated trading</b><small>Explore trading bots</small></span><i class="fas fa-arrow-right"></i></a></div>
-            <a class="vo-button vo-button-primary vo-full-button" href="platform.html">Continue to trading <i class="fas fa-arrow-right"></i></a>
-            <p class="vo-panel-note">Orders are placed in the trading terminal. This dashboard does not submit trades.</p>
+            <div class="vo-trade-promo"><div class="vo-trade-promo-icon"><i class="fas fa-bolt"></i></div><strong>Configure your next order</strong><span>Set up a draft here, then review it in the Ultra Options trading terminal before submission.</span></div>
+            <form id="voQuickTradeForm" class="vo-order-form">
+              <label for="voTradeAsset">Asset</label>
+              <select id="voTradeAsset" required>
+                <option value="EUR/USD">EUR/USD</option><option value="GBP/USD">GBP/USD</option><option value="USD/JPY">USD/JPY</option><option value="BTC/USD">BTC/USD</option><option value="ETH/USD">ETH/USD</option><option value="AAPL">AAPL</option><option value="NASDAQ:NDX">NASDAQ:NDX</option>
+              </select>
+              <label for="voTradeVolume">Volume (lots)</label>
+              <input id="voTradeVolume" type="number" min="0.01" step="0.01" value="0.01" required>
+              <div class="vo-order-risk-grid">
+                <div><label for="voTradeStopLoss">Stop loss <span>optional</span></label><input id="voTradeStopLoss" type="number" min="0" step="0.00001" placeholder="—"></div>
+                <div><label for="voTradeTakeProfit">Take profit <span>optional</span></label><input id="voTradeTakeProfit" type="number" min="0" step="0.00001" placeholder="—"></div>
+              </div>
+              <input type="hidden" id="voTradeSide" value="buy">
+              <div class="vo-order-side">
+                <button type="button" class="vo-order-side-button is-buy" data-vo-side="buy" aria-pressed="true"><i class="fas fa-arrow-trend-up"></i> BUY</button>
+                <button type="button" class="vo-order-side-button" data-vo-side="sell" aria-pressed="false"><i class="fas fa-arrow-trend-down"></i> SELL</button>
+              </div>
+              <button class="vo-button vo-button-primary vo-full-button" type="submit">Continue to trading terminal <i class="fas fa-arrow-right"></i></button>
+            </form>
+            <div class="vo-trade-shortcuts"><a href="trading-bots.html"><i class="fas fa-robot"></i><span><b>Automated trading</b><small>Explore trading bots</small></span><i class="fas fa-arrow-right"></i></a></div>
+            <p class="vo-panel-note">This saves an order draft only. Ultra Options checks verification and balance in the terminal; no order is sent from this dashboard.</p>
           </article>
         </section>
 
@@ -180,6 +197,16 @@
             <h3>Invite your network</h3><p>Visit your account area for available referral and account-program information.</p>
             <a class="vo-button vo-button-primary vo-full-button" href="account.html">View account options <i class="fas fa-arrow-right"></i></a>
           </article>
+        </section>
+
+        <section class="vo-panel vo-latest-trades-panel">
+          <div class="vo-panel-heading"><div><span class="vo-eyebrow">ORDER ACTIVITY</span><h2>Latest trades</h2><p>Your recent order history from the Ultra Options trading terminal.</p></div><a href="history.html" class="vo-panel-link">View all history <i class="fas fa-arrow-right"></i></a></div>
+          <div class="vo-latest-trades-wrap">
+            <table class="vo-latest-trades-table">
+              <thead><tr><th>DETAILS</th><th>AMOUNT</th><th>STATUS</th></tr></thead>
+              <tbody><tr><td colspan="3"><div class="vo-table-empty"><i class="fas fa-clock"></i><strong>No recent trades displayed here</strong><span>Open account history to review recorded transactions and order activity.</span></div></td></tr></tbody>
+            </table>
+          </div>
         </section>
 
         <section class="vo-panel vo-live-activity-panel">
