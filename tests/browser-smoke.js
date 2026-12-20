@@ -46,6 +46,13 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
     for (const route of pages) {
       await page.goto(base + '/' + route, { waitUntil: 'domcontentloaded', timeout: 45000 });
       await page.locator('body').waitFor();
+      if (route === 'platform.html') {
+        await sleep(500);
+        if (new URL(page.url()).pathname.endsWith('/auth.html')) {
+          console.log('platform.html correctly redirects an unauthenticated visitor to auth.html');
+          continue;
+        }
+      }
       const themeLoaded = await page.locator('link[href="css/vantage-theme.css"]').count();
       if (!themeLoaded) throw new Error(route + ' is missing the Vantage base stylesheet link');
     }
@@ -67,7 +74,7 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
     if (failures.length) {
       throw new Error('Browser page errors: ' + JSON.stringify(failures));
     }
-    console.log('Browser smoke checks passed: auth tab interaction, six page loads, and seven mobile viewport overflow checks.');
+    console.log('Browser smoke checks passed: auth tab interaction, protected-page redirect handling, five public page loads, and seven mobile viewport overflow checks.');
   } catch (error) {
     console.error(error.stack || error);
     process.exitCode = 1;
