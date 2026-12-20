@@ -74,10 +74,10 @@
       update();asset.addEventListener('change',update);$$('.tab-btn').forEach(btn=>btn.addEventListener('click',()=>setTimeout(update,100)));
     }
     const tradeSide=$('#voTradeSide');
-    $('[data-vo-side]').forEach(button=>button.addEventListener('click',()=>{
+    $$('[data-vo-side]').forEach(button=>button.addEventListener('click',()=>{
       const side=button.dataset.voSide==='sell'?'sell':'buy';
       if(tradeSide)tradeSide.value=side;
-      $('[data-vo-side]').forEach(item=>{
+      $$('[data-vo-side]').forEach(item=>{
         const active=item.dataset.voSide===side;
         item.classList.toggle('is-buy',active&&side==='buy');
         item.classList.toggle('is-sell',active&&side==='sell');
@@ -100,6 +100,6 @@
     });
     const modal=$('#tradingModal');
     if(modal)modal.addEventListener('click',event=>{if(event.target===modal)modal.style.display='none';});
-    $('.vo-nav-link').forEach(link=>{if(new URL(link.href,location.href).pathname===location.pathname)link.classList.add('is-active');});
+    $$('.vo-nav-link').forEach(link=>{if(new URL(link.href,location.href).pathname===location.pathname)link.classList.add('is-active');});
   });
 })();
