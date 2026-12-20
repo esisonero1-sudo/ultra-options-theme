@@ -2391,3 +2391,782 @@ html:root:root:root body:has(.cot-management-content) .admin-main {
     padding: 22px 14px 40px !important;
   }
 }
+
+
+/* ==========================================================================
+   Homepage visual port — VantageOptions reference, UltraOptions behavior.
+   All existing homepage routes, element IDs and application scripts stay put.
+   ========================================================================== */
+
+html:root:root:root body:has(.hero-landing) {
+  --home-canvas: #000000;
+  --home-surface: #111113;
+  --home-surface-raised: #18181b;
+  --home-border: #27272a;
+  --home-text: #f5f5f5;
+  --home-muted: #a1a1aa;
+  --home-red: #c1121f;
+  --home-red-soft: #f87171;
+  background: #000000 !important;
+  color: #f5f5f5 !important;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif !important;
+}
+
+html:root:root:root body:has(.hero-landing) .navbar {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  min-height: 80px !important;
+  padding: 0 !important;
+  background: #000000 !important;
+  border: 0 !important;
+  border-bottom: 1px solid #27272a !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  z-index: 1030 !important;
+}
+
+html:root:root:root body:has(.hero-landing) .navbar .nav-container {
+  width: 100% !important;
+  max-width: 1280px !important;
+  min-height: 80px !important;
+  margin: 0 auto !important;
+  padding: 0 24px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 20px !important;
+}
+
+html:root:root:root body:has(.hero-landing) .navbar .navbar-brand {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html:root:root:root body:has(.hero-landing) .navbar .navbar-brand img {
+  height: 36px !important;
+  width: auto !important;
+  max-width: 190px !important;
+  object-fit: contain !important;
+}
+
+html:root:root:root body:has(.hero-landing) .navbar .logo-text {
+  color: #f5f5f5 !important;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif !important;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  letter-spacing: -.025em !important;
+}
+
+html:root:root:root body:has(.hero-landing) .navbar .nav-menu {
+  display: flex !important;
+  align-items: center !important;
+  gap: 26px !important;
+  margin: 0 auto !important;
+}
+
+html:root:root:root body:has(.hero-landing) .navbar .nav-link {
+  padding: 10px 0 !important;
+  color: #d4d4d8 !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  transition: color .18s ease !important;
+}
+
+html:root:root:root body:has(.hero-landing) .navbar .nav-link:hover,
+html:root:root:root body:has(.hero-landing) .navbar .nav-link.active {
+  color: #f87171 !important;
+}
+
+html:root:root:root body:has(.hero-landing) .navbar .nav-buttons {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin-left: auto !important;
+}
+
+html:root:root:root body:has(.hero-landing) .navbar .nav-buttons .btn {
+  min-height: 40px !important;
+  padding: 10px 17px !important;
+  border-radius: 8px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body:has(.hero-landing) .navbar .nav-buttons .btn-primary {
+  background: #c1121f !important;
+  border: 1px solid #c1121f !important;
+  color: #ffffff !important;
+}
+
+html:root:root:root body:has(.hero-landing) .navbar .nav-buttons .btn-outline-light,
+html:root:root:root body:has(.hero-landing) .navbar .nav-buttons .btn-secondary {
+  background: transparent !important;
+  border: 1px solid #3f3f46 !important;
+  color: #f5f5f5 !important;
+}
+
+html:root:root:root body:has(.hero-landing) .navbar .navbar-toggler {
+  border: 1px solid #3f3f46 !important;
+  border-radius: 8px !important;
+  padding: 8px 10px !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body:has(.hero-landing) .navbar .navbar-toggler .bar {
+  background: #f5f5f5 !important;
+}
+
+html:root:root:root body:has(.hero-landing) .hero-landing {
+  min-height: calc(100vh - 80px) !important;
+  padding: 112px 0 68px !important;
+  background: #000000 !important;
+  background-image: none !important;
+  border-bottom: 1px solid #1a1a1d !important;
+}
+
+html:root:root:root body:has(.hero-landing) .hero-landing .hero-container {
+  width: 100% !important;
+  max-width: 1280px !important;
+  margin: 0 auto !important;
+  padding: 0 24px !important;
+}
+
+html:root:root:root body:has(.hero-landing) .hero-landing .hero-content {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.05fr) minmax(360px, .95fr) !important;
+  align-items: center !important;
+  gap: 52px !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  text-align: left !important;
+}
+
+html:root:root:root body:has(.hero-landing) .hero-landing .hero-copy {
+  grid-column: 1 !important;
+  max-width: 760px !important;
+  text-align: left !important;
+}
+
+html:root:root:root body:has(.hero-landing) .hero-landing .section-badge {
+  display: inline-block !important;
+  margin: 0 0 18px !important;
+  padding: 8px 14px !important;
+  border: 1px solid rgba(193, 18, 31, .45) !important;
+  border-radius: 999px !important;
+  background: rgba(193, 18, 31, .12) !important;
+  color: #f87171 !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: .12em !important;
+  text-transform: uppercase !important;
+}
+
+html:root:root:root body:has(.hero-landing) .hero-landing .hero-title {
+  max-width: 760px !important;
+  margin: 0 0 22px !important;
+  color: #f5f5f5 !important;
+  font-size: clamp(2.4rem, 4.4vw, 3.8rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.06 !important;
+  letter-spacing: -.06em !important;
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+html:root:root:root body:has(.hero-landing) .hero-landing .hero-title .highlight {
+  color: #c1121f !important;
+  -webkit-text-fill-color: #c1121f !important;
+}
+
+html:root:root:root body:has(.hero-landing) .hero-landing .hero-subtitle {
+  max-width: 660px !important;
+  margin: 0 0 22px !important;
+  color: #c4c4c4 !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  line-height: 1.65 !important;
+}
+
+html:root:root:root body:has(.hero-landing) .hero-landing .hero-rotator {
+  justify-content: flex-start !important;
+  margin: 0 0 22px !important;
+  padding: 8px 13px !important;
+  border: 1px solid #27272a !important;
+  border-radius: 999px !important;
+  background: #111113 !important;
+  color: #d4d4d8 !important;
+  box-shadow: none !important;
+  font-size: 12px !important;
+}
+
+html:root:root:root body:has(.hero-landing) .hero-landing .hero-buttons {
+  justify-content: flex-start !important;
+  margin: 0 !important;
+  gap: 12px !important;
+}
+
+html:root:root:root body:has(.hero-landing) .hero-landing .hero-buttons .btn {
+  min-width: 160px !important;
+  min-height: 48px !important;
+  padding: 13px 20px !important;
+  border-radius: 8px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body:has(.hero-landing) .hero-landing .hero-buttons .btn-primary {
+  border: 1px solid #c1121f !important;
+  background: #c1121f !important;
+  color: #ffffff !important;
+}
+
+html:root:root:root body:has(.hero-landing) .hero-landing .hero-buttons .btn-outline-light {
+  border: 1px solid #3f3f46 !important;
+  background: transparent !important;
+  color: #f5f5f5 !important;
+}
+
+html:root:root:root body:has(.hero-landing) .hero-landing .hero-cockpit {
+  grid-column: 2 !important;
+  align-self: center !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  animation: none !important;
+}
+
+html:root:root:root body:has(.hero-landing) .hero-landing .hero-cockpit::before,
+html:root:root:root body:has(.hero-landing) .hero-landing .hero-cockpit::after {
+  display: none !important;
+  content: none !important;
+}
+
+html:root:root:root body:has(.hero-landing) .hero-landing .home-hero-image {
+  display: block !important;
+  width: 100% !important;
+  max-width: 680px !important;
+  height: auto !important;
+  margin: 0 auto !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  object-fit: contain !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body:has(.hero-landing) .hero-landing .hero-stats {
+  grid-column: 1 / -1 !important;
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+  width: 100% !important;
+  margin: 24px 0 0 !important;
+  padding: 20px 0 0 !important;
+  border-top: 1px solid #27272a !important;
+}
+
+html:root:root:root body:has(.hero-landing) .hero-landing .hero-stats .stat {
+  min-width: 0 !important;
+  padding: 16px 18px !important;
+  border: 1px solid #27272a !important;
+  border-radius: 12px !important;
+  background: #111113 !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body:has(.hero-landing) .hero-landing .hero-stats .stat-number {
+  color: #f5f5f5 !important;
+  font-size: 25px !important;
+  font-weight: 800 !important;
+}
+
+html:root:root:root body:has(.hero-landing) .hero-landing .hero-stats .stat-label {
+  color: #a1a1aa !important;
+  font-size: 11px !important;
+  line-height: 1.5 !important;
+}
+
+html:root:root:root body:has(.hero-landing) .market-overview,
+html:root:root:root body:has(.hero-landing) .global-presence,
+html:root:root:root body:has(.hero-landing) .introducing-brokers,
+html:root:root:root body:has(.hero-landing) .forex-trading,
+html:root:root:root body:has(.hero-landing) .indices-trading,
+html:root:root:root body:has(.hero-landing) .education-section,
+html:root:root:root body:has(.hero-landing) .about-section,
+html:root:root:root body:has(.hero-landing) .features,
+html:root:root:root body:has(.hero-landing) .why-choose-us,
+html:root:root:root body:has(.hero-landing) .security-funds,
+html:root:root:root body:has(.hero-landing) .news-achievements,
+html:root:root:root body:has(.hero-landing) .choose-next {
+  padding: 76px 0 !important;
+  background: #000000 !important;
+  color: #f5f5f5 !important;
+}
+
+html:root:root:root body:has(.hero-landing) .global-presence,
+html:root:root:root body:has(.hero-landing) .education-section,
+html:root:root:root body:has(.hero-landing) .security-funds,
+html:root:root:root body:has(.hero-landing) .market-overview,
+html:root:root:root body:has(.hero-landing) .why-choose-us {
+  background: #111113 !important;
+}
+
+html:root:root:root body:has(.hero-landing) .market-overview .market-content,
+html:root:root:root body:has(.hero-landing) .virtual-assets .assets-content,
+html:root:root:root body:has(.hero-landing) .global-presence .presence-content,
+html:root:root:root body:has(.hero-landing) .security-funds .security-content {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 40px !important;
+  align-items: center !important;
+  width: 100% !important;
+  max-width: 1200px !important;
+  margin: 0 auto !important;
+}
+
+html:root:root:root body:has(.hero-landing) .market-overview .market-text,
+html:root:root:root body:has(.hero-landing) .virtual-assets .assets-text,
+html:root:root:root body:has(.hero-landing) .global-presence .presence-text,
+html:root:root:root body:has(.hero-landing) .security-funds .security-text {
+  min-width: 0 !important;
+  text-align: left !important;
+}
+
+html:root:root:root body:has(.hero-landing) .market-overview h2,
+html:root:root:root body:has(.hero-landing) .virtual-assets h2,
+html:root:root:root body:has(.hero-landing) .global-presence h2,
+html:root:root:root body:has(.hero-landing) .introducing-brokers h2,
+html:root:root:root body:has(.hero-landing) .forex-trading h2,
+html:root:root:root body:has(.hero-landing) .indices-trading h2,
+html:root:root:root body:has(.hero-landing) .security-funds h2,
+html:root:root:root body:has(.hero-landing) .about-section h2 {
+  margin: 0 0 18px !important;
+  color: #f5f5f5 !important;
+  font-size: clamp(25px, 3vw, 36px) !important;
+  font-weight: 800 !important;
+  line-height: 1.12 !important;
+  letter-spacing: -.04em !important;
+}
+
+html:root:root:root body:has(.hero-landing) .market-overview p,
+html:root:root:root body:has(.hero-landing) .virtual-assets p,
+html:root:root:root body:has(.hero-landing) .global-presence p,
+html:root:root:root body:has(.hero-landing) .introducing-brokers p,
+html:root:root:root body:has(.hero-landing) .forex-trading p,
+html:root:root:root body:has(.hero-landing) .indices-trading p,
+html:root:root:root body:has(.hero-landing) .security-funds p,
+html:root:root:root body:has(.hero-landing) .about-section p {
+  color: #b8b8c0 !important;
+  font-size: 14px !important;
+  line-height: 1.75 !important;
+}
+
+html:root:root:root body:has(.hero-landing) .market-data-panel,
+html:root:root:root body:has(.hero-landing) .assets-content,
+html:root:root:root body:has(.hero-landing) .presence-content,
+html:root:root:root body:has(.hero-landing) .security-content,
+html:root:root:root body:has(.hero-landing) .news-section,
+html:root:root:root body:has(.hero-landing) .achievements-section {
+  border: 1px solid #27272a !important;
+  border-radius: 14px !important;
+  background: #111113 !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body:has(.hero-landing) .market-data-panel {
+  min-width: 0 !important;
+  padding: 18px !important;
+}
+
+html:root:root:root body:has(.hero-landing) .home-market-image {
+  margin-top: 16px !important;
+  padding-top: 16px !important;
+  border-top: 1px solid #27272a !important;
+}
+
+html:root:root:root body:has(.hero-landing) .home-market-image img {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  border: 1px solid #27272a !important;
+  border-radius: 9px !important;
+  object-fit: contain !important;
+}
+
+html:root:root:root body:has(.hero-landing) .presence-visual img,
+html:root:root:root body:has(.hero-landing) .assets-visual img,
+html:root:root:root body:has(.hero-landing) .security-visual img {
+  display: block !important;
+  width: 100% !important;
+  max-width: 560px !important;
+  height: auto !important;
+  margin: 0 auto !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  object-fit: contain !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body:has(.hero-landing) .section-title,
+html:root:root:root body:has(.hero-landing) .section-header h2,
+html:root:root:root body:has(.hero-landing) .education-section h2 {
+  color: #f5f5f5 !important;
+  font-size: clamp(25px, 3vw, 34px) !important;
+  font-weight: 800 !important;
+  letter-spacing: -.04em !important;
+}
+
+html:root:root:root body:has(.hero-landing) .section-description,
+html:root:root:root body:has(.hero-landing) .section-header p {
+  max-width: 720px !important;
+  margin: 12px auto 0 !important;
+  color: #a1a1aa !important;
+  font-size: 14px !important;
+  line-height: 1.75 !important;
+}
+
+html:root:root:root body:has(.hero-landing) .section-badge,
+html:root:root:root body:has(.hero-landing) .section-subtitle {
+  color: #f87171 !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: .13em !important;
+}
+
+html:root:root:root body:has(.hero-landing) .feature-card,
+html:root:root:root body:has(.hero-landing) .feature-stat,
+html:root:root:root body:has(.hero-landing) .education-card,
+html:root:root:root body:has(.hero-landing) .value-item,
+html:root:root:root body:has(.hero-landing) .stat-box,
+html:root:root:root body:has(.hero-landing) .bonus-card,
+html:root:root:root body:has(.hero-landing) .next-card {
+  border: 1px solid #27272a !important;
+  border-radius: 14px !important;
+  background: #111113 !important;
+  color: #f5f5f5 !important;
+  box-shadow: none !important;
+  transition: border-color .18s ease, background-color .18s ease !important;
+}
+
+html:root:root:root body:has(.hero-landing) .feature-card:hover,
+html:root:root:root body:has(.hero-landing) .feature-stat:hover,
+html:root:root:root body:has(.hero-landing) .education-card:hover,
+html:root:root:root body:has(.hero-landing) .next-card:hover {
+  border-color: rgba(193, 18, 31, .55) !important;
+  background: #18181b !important;
+  transform: translateY(-1px) !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body:has(.hero-landing) .feature-icon,
+html:root:root:root body:has(.hero-landing) .stat-icon,
+html:root:root:root body:has(.hero-landing) .education-icon {
+  background: rgba(193, 18, 31, .14) !important;
+  border: 1px solid rgba(193, 18, 31, .28) !important;
+  color: #f87171 !important;
+}
+
+html:root:root:root body:has(.hero-landing) .feature-icon i,
+html:root:root:root body:has(.hero-landing) .stat-icon i,
+html:root:root:root body:has(.hero-landing) .education-icon i {
+  color: #f87171 !important;
+}
+
+html:root:root:root body:has(.hero-landing) .features-grid,
+html:root:root:root body:has(.hero-landing) .education-categories {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 18px !important;
+}
+
+html:root:root:root body:has(.hero-landing) .feature-card,
+html:root:root:root body:has(.hero-landing) .education-card {
+  padding: 22px !important;
+}
+
+html:root:root:root body:has(.hero-landing) .feature-card h3,
+html:root:root:root body:has(.hero-landing) .education-card h3,
+html:root:root:root body:has(.hero-landing) .next-card h3,
+html:root:root:root body:has(.hero-landing) .feature-stat h3 {
+  color: #f5f5f5 !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+}
+
+html:root:root:root body:has(.hero-landing) .feature-card p,
+html:root:root:root body:has(.hero-landing) .education-card p,
+html:root:root:root body:has(.hero-landing) .feature-stat p,
+html:root:root:root body:has(.hero-landing) .value-item p {
+  color: #a1a1aa !important;
+  font-size: 13px !important;
+  line-height: 1.65 !important;
+}
+
+html:root:root:root body:has(.hero-landing) .choose-us-features {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+}
+
+html:root:root:root body:has(.hero-landing) .feature-stat {
+  min-width: 0 !important;
+  padding: 20px !important;
+}
+
+html:root:root:root body:has(.hero-landing) .news-achievements .news-achievements-content {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 22px !important;
+}
+
+html:root:root:root body:has(.hero-landing) .news-achievements .news-section,
+html:root:root:root body:has(.hero-landing) .news-achievements .achievements-section {
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 22px !important;
+}
+
+html:root:root:root body:has(.hero-landing) .home-market-insights {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 18px !important;
+  margin-top: 24px !important;
+}
+
+html:root:root:root body:has(.hero-landing) .home-insight-card {
+  overflow: hidden !important;
+  border: 1px solid #27272a !important;
+  border-radius: 14px !important;
+  background: #111113 !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body:has(.hero-landing) .home-insight-card img {
+  display: block !important;
+  width: 100% !important;
+  height: 180px !important;
+  object-fit: cover !important;
+  background: #09090b !important;
+}
+
+html:root:root:root body:has(.hero-landing) .home-insight-copy {
+  padding: 18px !important;
+}
+
+html:root:root:root body:has(.hero-landing) .home-insight-copy > span {
+  color: #f87171 !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: .12em !important;
+}
+
+html:root:root:root body:has(.hero-landing) .home-insight-copy h4 {
+  margin: 10px 0 !important;
+  color: #f5f5f5 !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+}
+
+html:root:root:root body:has(.hero-landing) .home-insight-copy p {
+  min-height: 64px;
+  margin: 0 0 14px !important;
+  color: #a1a1aa !important;
+  font-size: 12px !important;
+  line-height: 1.65 !important;
+}
+
+html:root:root:root body:has(.hero-landing) .home-insight-copy a {
+  color: #f87171 !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+
+html:root:root:root body:has(.hero-landing) .home-insight-copy a:hover {
+  color: #fca5a5 !important;
+}
+
+html:root:root:root body:has(.hero-landing) .footer {
+  padding: 54px 0 24px !important;
+  border-top: 1px solid #27272a !important;
+  background: #000000 !important;
+}
+
+html:root:root:root body:has(.hero-landing) .footer-section h4 {
+  color: #f5f5f5 !important;
+}
+
+html:root:root:root body:has(.hero-landing) .footer-section p,
+html:root:root:root body:has(.hero-landing) .footer-section ul li a,
+html:root:root:root body:has(.hero-landing) .footer-bottom p,
+html:root:root:root body:has(.hero-landing) .footer-links a {
+  color: #a1a1aa !important;
+}
+
+html:root:root:root body:has(.hero-landing) .footer-links a:hover,
+html:root:root:root body:has(.hero-landing) .footer-section ul li a:hover {
+  color: #f87171 !important;
+}
+
+@media (max-width: 991.98px) {
+  html:root:root:root body:has(.hero-landing) .hero-landing .hero-content {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 30px !important;
+  }
+
+  html:root:root:root body:has(.hero-landing) .hero-landing .hero-copy,
+  html:root:root:root body:has(.hero-landing) .hero-landing .hero-cockpit,
+  html:root:root:root body:has(.hero-landing) .hero-landing .hero-stats {
+    grid-column: 1 !important;
+  }
+
+  html:root:root:root body:has(.hero-landing) .hero-landing .hero-copy {
+    text-align: center !important;
+    margin: 0 auto !important;
+  }
+
+  html:root:root:root body:has(.hero-landing) .hero-landing .hero-buttons,
+  html:root:root:root body:has(.hero-landing) .hero-landing .hero-rotator {
+    justify-content: center !important;
+  }
+
+  html:root:root:root body:has(.hero-landing) .features-grid,
+  html:root:root:root body:has(.hero-landing) .education-categories {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  html:root:root:root body:has(.hero-landing) .choose-us-features {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 767.98px) {
+  html:root:root:root body:has(.hero-landing) .navbar,
+  html:root:root:root body:has(.hero-landing) .navbar .nav-container {
+    min-height: 68px !important;
+  }
+
+  html:root:root:root body:has(.hero-landing) .navbar .nav-container {
+    padding: 0 14px !important;
+    gap: 10px !important;
+  }
+
+  html:root:root:root body:has(.hero-landing) .navbar-collapse {
+    margin-top: 0 !important;
+    padding: 12px 14px 16px !important;
+    border: 1px solid #27272a !important;
+    border-radius: 0 0 12px 12px !important;
+    background: #09090b !important;
+    box-shadow: none !important;
+  }
+
+  html:root:root:root body:has(.hero-landing) .navbar .nav-menu {
+    align-items: stretch !important;
+    gap: 2px !important;
+    margin: 0 !important;
+  }
+
+  html:root:root:root body:has(.hero-landing) .navbar .nav-link {
+    padding: 10px 6px !important;
+  }
+
+  html:root:root:root body:has(.hero-landing) .hero-landing {
+    min-height: auto !important;
+    padding: 96px 0 42px !important;
+  }
+
+  html:root:root:root body:has(.hero-landing) .hero-landing .hero-container {
+    padding: 0 16px !important;
+  }
+
+  html:root:root:root body:has(.hero-landing) .hero-landing .hero-title {
+    font-size: clamp(2.2rem, 10vw, 3.1rem) !important;
+    line-height: 1.08 !important;
+  }
+
+  html:root:root:root body:has(.hero-landing) .hero-landing .hero-subtitle {
+    font-size: 14px !important;
+  }
+
+  html:root:root:root body:has(.hero-landing) .hero-landing .hero-buttons {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  html:root:root:root body:has(.hero-landing) .hero-landing .hero-buttons .btn {
+    width: 100% !important;
+  }
+
+  html:root:root:root body:has(.hero-landing) .hero-landing .hero-stats {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  html:root:root:root body:has(.hero-landing) .market-overview,
+  html:root:root:root body:has(.hero-landing) .global-presence,
+  html:root:root:root body:has(.hero-landing) .introducing-brokers,
+  html:root:root:root body:has(.hero-landing) .forex-trading,
+  html:root:root:root body:has(.hero-landing) .indices-trading,
+  html:root:root:root body:has(.hero-landing) .education-section,
+  html:root:root:root body:has(.hero-landing) .about-section,
+  html:root:root:root body:has(.hero-landing) .features,
+  html:root:root:root body:has(.hero-landing) .why-choose-us,
+  html:root:root:root body:has(.hero-landing) .security-funds,
+  html:root:root:root body:has(.hero-landing) .news-achievements,
+  html:root:root:root body:has(.hero-landing) .choose-next {
+    padding: 48px 0 !important;
+  }
+
+  html:root:root:root body:has(.hero-landing) .market-overview .market-content,
+  html:root:root:root body:has(.hero-landing) .virtual-assets .assets-content,
+  html:root:root:root body:has(.hero-landing) .global-presence .presence-content,
+  html:root:root:root body:has(.hero-landing) .security-funds .security-content {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 24px !important;
+  }
+
+  html:root:root:root body:has(.hero-landing) .features-grid,
+  html:root:root:root body:has(.hero-landing) .education-categories,
+  html:root:root:root body:has(.hero-landing) .choose-us-features,
+  html:root:root:root body:has(.hero-landing) .home-market-insights,
+  html:root:root:root body:has(.hero-landing) .news-achievements .news-achievements-content {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  html:root:root:root body:has(.hero-landing) .home-insight-copy p {
+    min-height: 0 !important;
+  }
+
+  html:root:root:root body:has(.hero-landing) .footer-content {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 26px !important;
+  }
+
+  html:root:root:root body:has(.hero-landing) .footer-bottom {
+    align-items: flex-start !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:root:root:root body:has(.hero-landing) *,
+  html:root:root:root body:has(.hero-landing) *::before,
+  html:root:root:root body:has(.hero-landing) *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
