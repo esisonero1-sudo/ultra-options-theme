@@ -30,3 +30,9 @@ jobs:
         run: node scripts/quality-check.js
       - name: Check build script syntax
         run: node --check scripts/build-config.js
+      - name: Install Playwright
+        run: npm install --no-save playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run browser smoke tests
+        run: node tests/browser-smoke.js
