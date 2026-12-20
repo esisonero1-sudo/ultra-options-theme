@@ -1,0 +1,346 @@
+/* Ultra Options Admin — compact Vantage-style responsive layer.
+   Existing sections, data IDs, Firebase hooks and modal markup are intentionally preserved. */
+
+html:root:root:root body.admin-body {
+  min-width: 320px !important;
+  overflow-x: hidden !important;
+  background: #09090b !important;
+  color: #f4f4f5 !important;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif !important;
+}
+
+html:root:root:root body.admin-body .admin-header {
+  background: #09090b !important;
+  border-bottom: 1px solid #27272a !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body.admin-body .admin-header .navbar-brand,
+html:root:root:root body.admin-body .admin-header .navbar-nav button {
+  color: #f4f4f5 !important;
+}
+
+html:root:root:root body.admin-body .admin-sidebar {
+  background: #09090b !important;
+  border-right: 1px solid #27272a !important;
+}
+
+html:root:root:root body.admin-body .admin-sidebar .sidebar-nav .nav-link {
+  border-radius: 8px !important;
+  font-size: 12px !important;
+}
+
+html:root:root:root body.admin-body .admin-sidebar .sidebar-nav .nav-link.active,
+html:root:root:root body.admin-body .admin-sidebar .sidebar-nav .nav-link:hover {
+  background: rgba(193, 18, 31, .16) !important;
+  border-color: rgba(193, 18, 31, .24) !important;
+  color: #fca5a5 !important;
+}
+
+html:root:root:root body.admin-body .admin-main {
+  min-width: 0 !important;
+  background: #09090b !important;
+}
+
+html:root:root:root body.admin-body .admin-main .admin-section {
+  min-width: 0 !important;
+}
+
+html:root:root:root body.admin-body .admin-main .card,
+html:root:root:root body.admin-body .admin-main .stat-card,
+html:root:root:root body.admin-body .admin-main .metric-card,
+html:root:root:root body.admin-body .admin-main .content-card,
+html:root:root:root body.admin-body .admin-main .table-container,
+html:root:root:root body.admin-body .admin-main .chart-container {
+  border: 1px solid #27272a !important;
+  border-radius: 11px !important;
+  background: #111113 !important;
+  box-shadow: none !important;
+}
+
+html:root:root:root body.admin-body .admin-main .card-header,
+html:root:root:root body.admin-body .admin-main .card-footer {
+  border-color: #27272a !important;
+  background: #18181b !important;
+}
+
+html:root:root:root body.admin-body .admin-main .table-responsive {
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  overscroll-behavior-x: contain;
+}
+
+html:root:root:root body.admin-body .admin-main .table,
+html:root:root:root body.admin-body .admin-main table {
+  margin-bottom: 0 !important;
+}
+
+html:root:root:root body.admin-body .admin-main .table thead th,
+html:root:root:root body.admin-body .admin-main .table tbody td {
+  border-color: #27272a !important;
+}
+
+html:root:root:root body.admin-body .admin-main .form-control,
+html:root:root:root body.admin-body .admin-main .form-select,
+html:root:root:root body.admin-body .admin-main input,
+html:root:root:root body.admin-body .admin-main select,
+html:root:root:root body.admin-body .admin-main textarea {
+  border-color: #3f3f46 !important;
+  border-radius: 8px !important;
+  background: #09090b !important;
+  color: #f4f4f5 !important;
+}
+
+html:root:root:root body.admin-body .admin-main .btn {
+  border-radius: 8px !important;
+  font-weight: 650 !important;
+}
+
+html:root:root:root body.admin-body .admin-main .btn-primary,
+html:root:root:root body.admin-body .admin-main .btn-success {
+  border-color: #c1121f !important;
+  background: #c1121f !important;
+}
+
+html:root:root:root body.admin-body .mobile-overlay {
+  background: rgba(0, 0, 0, .65) !important;
+  backdrop-filter: blur(2px);
+}
+
+@media (max-width: 768px) {
+  html:root:root:root body.admin-body .admin-header,
+  html:root:root:root body.admin-body .admin-header > .navbar,
+  html:root:root:root body.admin-body .admin-header .container-fluid {
+    height: 60px !important;
+    min-height: 60px !important;
+  }
+
+  html:root:root:root body.admin-body .admin-header > .navbar {
+    padding: 0 10px !important;
+  }
+
+  html:root:root:root body.admin-body .admin-header .container-fluid {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  html:root:root:root body.admin-body .admin-header .navbar-brand {
+    min-width: 0 !important;
+    max-width: 58vw !important;
+    gap: 5px !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    font-size: 12px !important;
+    white-space: nowrap !important;
+  }
+
+  html:root:root:root body.admin-body .admin-header .navbar-brand .sidebar-toggle {
+    flex: 0 0 34px !important;
+    width: 34px !important;
+    height: 34px !important;
+    margin-right: 4px !important;
+    padding: 4px !important;
+  }
+
+  html:root:root:root body.admin-body .admin-header .navbar-nav {
+    flex: 0 0 auto !important;
+    gap: 4px !important;
+  }
+
+  html:root:root:root body.admin-body .admin-header .navbar-nav > .nav-item {
+    margin: 0 2px !important;
+  }
+
+  html:root:root:root body.admin-body .admin-header .navbar-nav > .nav-item > button {
+    padding: 5px 6px !important;
+    font-size: 12px !important;
+  }
+
+  html:root:root:root body.admin-body .admin-header .navbar-nav .fa-bell {
+    font-size: 14px !important;
+  }
+
+  html:root:root:root body.admin-body .admin-header #connectionStatus {
+    padding: 4px 6px !important;
+    font-size: 8px !important;
+  }
+
+  html:root:root:root body.admin-body .admin-sidebar {
+    top: 60px !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: min(270px, 86vw) !important;
+    max-width: min(270px, 86vw) !important;
+    height: calc(100dvh - 60px) !important;
+    padding: 12px 10px !important;
+    transform: translateX(-105%) !important;
+    transition: transform .22s ease !important;
+    overflow-y: auto !important;
+  }
+
+  html:root:root:root body.admin-body .admin-sidebar.mobile-open {
+    transform: translateX(0) !important;
+  }
+
+  html:root:root:root body.admin-body .admin-sidebar .sidebar-nav {
+    gap: 3px !important;
+  }
+
+  html:root:root:root body.admin-body .admin-sidebar .sidebar-nav .nav-link {
+    min-height: 38px !important;
+    padding: 8px 10px !important;
+    font-size: 11px !important;
+  }
+
+  html:root:root:root body.admin-body .mobile-overlay {
+    top: 60px !important;
+    bottom: 0 !important;
+    height: auto !important;
+  }
+
+  html:root:root:root body.admin-body .admin-main {
+    width: 100% !important;
+    min-height: calc(100dvh - 60px) !important;
+    margin: 60px 0 0 !important;
+    padding: 13px 10px 24px !important;
+  }
+
+  html:root:root:root body.admin-body .admin-main .section-header {
+    align-items: flex-start !important;
+    gap: 8px !important;
+    margin-bottom: 13px !important;
+  }
+
+  html:root:root:root body.admin-body .admin-main .section-header h1,
+  html:root:root:root body.admin-body .admin-main .h3 {
+    font-size: clamp(16px, 4.6vw, 19px) !important;
+    line-height: 1.25 !important;
+  }
+
+  html:root:root:root body.admin-body .admin-main .section-header p {
+    margin: 4px 0 0 !important;
+    font-size: 11px !important;
+  }
+
+  html:root:root:root body.admin-body .admin-main .card,
+  html:root:root:root body.admin-body .admin-main .stat-card,
+  html:root:root:root body.admin-body .admin-main .metric-card,
+  html:root:root:root body.admin-body .admin-main .content-card {
+    margin-bottom: 10px !important;
+    border-radius: 10px !important;
+  }
+
+  html:root:root:root body.admin-body .admin-main .card-body {
+    padding: 11px !important;
+  }
+
+  html:root:root:root body.admin-body .admin-main .card-header,
+  html:root:root:root body.admin-body .admin-main .card-footer {
+    padding: 9px 11px !important;
+  }
+
+  html:root:root:root body.admin-body .admin-main .metric-card,
+  html:root:root:root body.admin-body .admin-main .stat-card {
+    padding: 11px !important;
+  }
+
+  html:root:root:root body.admin-body .admin-main .metric-card h3,
+  html:root:root:root body.admin-body .admin-main .stat-card h3,
+  html:root:root:root body.admin-body .admin-main .card h3,
+  html:root:root:root body.admin-body .admin-main .card h4 {
+    font-size: clamp(15px, 4vw, 19px) !important;
+    line-height: 1.25 !important;
+  }
+
+  html:root:root:root body.admin-body .admin-main .row {
+    --bs-gutter-x: 10px;
+    --bs-gutter-y: 10px;
+  }
+
+  html:root:root:root body.admin-body .admin-main .row > .col-xl-3,
+  html:root:root:root body.admin-body .admin-main .row > .col-lg-3,
+  html:root:root:root body.admin-body .admin-main .row > .col-md-3 {
+    flex: 0 0 50% !important;
+    width: 50% !important;
+  }
+
+  html:root:root:root body.admin-body .admin-main .table thead th,
+  html:root:root:root body.admin-body .admin-main .table tbody td,
+  html:root:root:root body.admin-body .admin-main .admin-table th,
+  html:root:root:root body.admin-body .admin-main .admin-table td {
+    padding: 8px 9px !important;
+    font-size: 10px !important;
+    white-space: nowrap !important;
+  }
+
+  html:root:root:root body.admin-body .admin-main .btn {
+    min-height: 36px !important;
+    padding: 7px 10px !important;
+    font-size: 11px !important;
+  }
+
+  html:root:root:root body.admin-body .admin-main .form-control,
+  html:root:root:root body.admin-body .admin-main .form-select,
+  html:root:root:root body.admin-body .admin-main input,
+  html:root:root:root body.admin-body .admin-main select {
+    min-height: 40px !important;
+    font-size: 14px !important;
+  }
+
+  html:root:root:root body.admin-body .admin-main textarea {
+    font-size: 14px !important;
+  }
+
+  html:root:root:root body.admin-body .admin-main canvas {
+    max-height: 210px !important;
+  }
+
+  html:root:root:root body.admin-body .admin-main .modal-dialog {
+    width: calc(100% - 16px) !important;
+    max-width: 560px !important;
+    margin: 8px auto !important;
+  }
+
+  html:root:root:root body.admin-body .admin-main .modal-content {
+    max-height: calc(100dvh - 16px) !important;
+    overflow: hidden !important;
+  }
+
+  html:root:root:root body.admin-body .admin-main .modal-body {
+    max-height: calc(100dvh - 140px) !important;
+    overflow-y: auto !important;
+  }
+}
+
+@media (max-width: 480px) {
+  html:root:root:root body.admin-body .admin-header > .navbar,
+  html:root:root:root body.admin-body .admin-header .container-fluid {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+
+  html:root:root:root body.admin-body .admin-header .navbar-brand {
+    max-width: 54vw !important;
+    font-size: 11px !important;
+  }
+
+  html:root:root:root body.admin-body .admin-main {
+    padding: 11px 8px 20px !important;
+  }
+
+  html:root:root:root body.admin-body .admin-main .section-header h1,
+  html:root:root:root body.admin-body .admin-main .h3 {
+    font-size: 16px !important;
+  }
+
+  html:root:root:root body.admin-body .admin-main .row {
+    --bs-gutter-x: 8px;
+    --bs-gutter-y: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:root:root:root body.admin-body .admin-sidebar {
+    transition: none !important;
+  }
+}
