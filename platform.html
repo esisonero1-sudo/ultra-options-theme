@@ -34,16 +34,22 @@
     <!-- Authentication Protection -->
     <script>
         (function() {
+            function showFundingAction() {
+                const fundingBtn = document.querySelector('.btn-funding');
+                if (fundingBtn) fundingBtn.style.display = 'inline-block';
+            }
             function checkAuth() {
+                if (localStorage.getItem('tt_demo_mode') === '1') {
+                    showFundingAction();
+                    return;
+                }
                 if (window.platformAuth) {
                     window.platformAuth.onAuthStateChanged(window.platformAuth.auth, (user) => {
                         if (!user) {
                             alert('Please log in to access the trading platform.');
                             window.location.href = 'auth.html';
                         } else {
-                            // Show funding button for authenticated users
-                            const fundingBtn = document.querySelector('.btn-funding');
-                            if (fundingBtn) fundingBtn.style.display = 'inline-block';
+                            showFundingAction();
                         }
                     });
                 } else {
@@ -131,7 +137,7 @@
                         <a href="withdrawal.html" class="dropdown-item">
                             <i class="fas fa-minus-circle"></i> Request Withdrawal
                         </a>
-                        <a href="funding.html" class="dropdown-item" onclick="openTransferModal()">
+                        <a href="funding.html" class="dropdown-item">
                             <i class="fas fa-exchange-alt"></i> Transfer Funds
                         </a>
                     </div>
@@ -808,26 +814,26 @@
             }
         }
 
-        // Check authentication and load user data
-        onAuthStateChanged(auth, async (user) => {
-            if (user) {
-                console.log('User authenticated:', user.email);
-                currentUser = user;
-                
-                // Update user name in navigation
-                const userNameElement = document.getElementById('current-user-name');
-                if (userNameElement) {
-                    userNameElement.textContent = user.email.split('@')[0];
+        // Demo sessions use the existing local sample account, not Firebase Auth.
+        if (localStorage.getItem('tt_demo_mode') === '1') {
+            currentUser = null;
+            const userNameElement = document.getElementById('current-user-name');
+            if (userNameElement) userNameElement.textContent = 'Demo Trader';
+        } else {
+            onAuthStateChanged(auth, async (user) => {
+                if (user) {
+                    console.log('User authenticated:', user.email);
+                    currentUser = user;
+                    const userNameElement = document.getElementById('current-user-name');
+                    if (userNameElement) userNameElement.textContent = user.email.split('@')[0];
+                    await loadUserAccountData(user);
+                } else {
+                    console.log('No user found, redirecting to auth page');
+                    currentUser = null;
+                    window.location.href = 'auth.html';
                 }
-                
-                // Load real user account data
-                await loadUserAccountData(user);
-            } else {
-                console.log('No user found, redirecting to auth page');
-                currentUser = null;
-                window.location.href = 'auth.html';
-            }
-        });
+            });
+        }
 
         if (botUi.toggleBtn) {
             botUi.toggleBtn.addEventListener('click', async () => {
@@ -1006,5 +1012,11 @@
             }
         }
     </style>
+function showOpenPositions(){document.getElementById("positions-list")?.scrollIntoView({behavior:"smooth",block:"center"});window.platform?.showNotification?.("Showing open positions","info");}
+function showPendingOrders(){document.getElementById("history-list")?.scrollIntoView({behavior:"smooth",block:"center"});window.platform?.showNotification?.("Pending orders are listed below","info");}
+function openTradingCalculator(){const price=Number(document.getElementById("current-price")?.textContent?.replace(/[^0-9.]/g,""))||0;const volume=Number(document.getElementById("volume-input")?.value)||1;const symbol=document.getElementById("symbol-select")?.value||"selected market";window.platform?.showNotification?.("Estimated notional value for "+volume+" "+symbol+": "+(price*volume).toFixed(2)+" (price × volume)","info");}
+function toggleNotifications(){window.platform?.showNotification?.("You are all caught up. New account and order notices will appear here.","info");}
+function downloadReports(){const p=window.platform;if(!p)return;const rows=[["Record Type","Symbol","Side","Volume","Order Type","Price","Status"]];(p.positions||[]).forEach(x=>rows.push(["Position",x.symbol||"",x.type||"",x.volume??"","",x.entryPrice??x.price??"",x.status||"Open"]));(p.orders||[]).forEach(x=>rows.push(["Order",x.symbol||"",x.type||"",x.volume??"",x.orderType||"",x.price??"","Pending"]));if(rows.length===1){p.showNotification?.("There are no position or order records to export yet.","info");return;}const csv=rows.map(row=>row.map(v=>JSON.stringify(String(v))).join(",")).join("\r\n");const link=document.createElement("a");link.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));link.download="ultra-options-trading-report.csv";link.click();URL.revokeObjectURL(link.href);}
+</script>
 </body>
 </html>

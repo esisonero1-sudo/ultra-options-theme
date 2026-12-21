@@ -168,7 +168,7 @@ class MarketDataService {
 
     // Subscribe to a symbol on WebSocket
     subscribeToWebSocketSymbol(symbol) {
-        if (!this.websockets.finnhub || this.websockets.finnhub.readyState !== WebSocket.OPEN) {
+        if (!this.websockets?.finnhub || this.websockets.finnhub.readyState !== WebSocket.OPEN) {
             console.warn('WebSocket not connected, cannot subscribe to', symbol);
             return;
         }
@@ -186,7 +186,7 @@ class MarketDataService {
 
     // Unsubscribe from a symbol on WebSocket
     unsubscribeFromWebSocketSymbol(symbol) {
-        if (!this.websockets.finnhub || this.websockets.finnhub.readyState !== WebSocket.OPEN) {
+        if (!this.websockets?.finnhub || this.websockets.finnhub.readyState !== WebSocket.OPEN) {
             return;
         }
 
@@ -203,7 +203,7 @@ class MarketDataService {
 
     // Handle WebSocket reconnection
     handleWebSocketReconnect() {
-        if (this.websockets.reconnectAttempts >= this.websockets.maxReconnectAttempts) {
+        if (!this.websockets || this.websockets.reconnectAttempts >= this.websockets.maxReconnectAttempts) {
             console.error('❌ Max WebSocket reconnection attempts reached');
             return;
         }

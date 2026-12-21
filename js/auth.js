@@ -688,7 +688,7 @@ function handleRegister(e) {
                             window.location.href = 'dashboard.html';
                         }, 1500);
                     } else {
-                        showNotification('Registration failed. Please try again.', 'error');
+                        // AuthManager has already displayed Firebase's specific failure reason.
                     }
                 })
                 .catch(error => {

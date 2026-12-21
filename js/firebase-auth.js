@@ -777,7 +777,7 @@ class FirebaseAuthService {
       'auth/captcha-check-failed': 'reCAPTCHA failed. Please refresh and try again.',
       'auth/missing-recaptcha-token': 'Please complete reCAPTCHA and try again.',
       'auth/quota-exceeded': 'SMS quota exceeded for phone verification. Please try again later.',
-      'auth/unauthorized-domain': 'Phone verification is not enabled for this website domain. Please review the account resources.',
+      'auth/unauthorized-domain': 'This website address is not authorized for Firebase Authentication. Add its hostname in Firebase Console > Authentication > Settings > Authorized domains.',
       'auth/app-not-authorized': 'Phone verification is not enabled for this app/domain. Please review the account resources.',
       'auth/invalid-app-credential': 'Phone verification is not configured correctly. Please review the account resources.',
       'auth/provider-already-linked': 'Phone number is already verified.',

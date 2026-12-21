@@ -977,7 +977,21 @@ async logout() {
 
       const userRef = doc(db, 'users', this.currentUser.uid);
       const userDoc = await getDoc(userRef);
-      const isAdmin = userDoc.exists() && userDoc.data()?.role === 'admin';
+      const userData = userDoc.exists() ? userDoc.data() : {};
+      let adminData = null;
+      for (const adminId of [this.currentUser.uid, this.currentUser.email].filter(Boolean)) {
+        try {
+          const adminDoc = await getDoc(doc(db, 'admins', adminId));
+          if (adminDoc.exists()) {
+            adminData = adminDoc.data() || {};
+            if (adminData.role === 'admin' || adminData.admin === true) break;
+          }
+        } catch (_) {}
+      }
+      const isAdmin =
+        userData.role === 'admin' ||
+        adminData?.role === 'admin' ||
+        adminData?.admin === true;
       this._isAdmin = !!isAdmin;
       return !!isAdmin;
     } catch (error) {

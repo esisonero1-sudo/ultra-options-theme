@@ -238,7 +238,20 @@ class EnhancedAdminDashboard {
                 console.log('User document exists:', false);
             }
             
-            const docIsAdmin = !!(userDoc && userDoc.exists() && userDoc.data().role === 'admin');
+            let adminRecordIsAdmin = false;
+            for (const adminId of [this.currentUser.uid, this.currentUser.email].filter(Boolean)) {
+                try {
+                    const adminRecord = await getDoc(doc(this.db, 'admins', adminId));
+                    const adminData = adminRecord.exists() ? adminRecord.data() : {};
+                    if (adminData.role === 'admin' || adminData.admin === true) {
+                        adminRecordIsAdmin = true;
+                        break;
+                    }
+                } catch (e) {}
+            }
+            const docIsAdmin =
+                !!(userDoc && userDoc.exists() && userDoc.data().role === 'admin') ||
+                adminRecordIsAdmin;
             if (!claimIsAdmin && !docIsAdmin) {
                 console.log('Access denied - redirecting to login');
                 this.showNotification('Access denied. Admin privileges required.', 'error');
