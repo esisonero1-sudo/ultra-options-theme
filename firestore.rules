@@ -15,6 +15,34 @@ service cloud.firestore {
       allow read, write: if isAdmin();
     }
 
+
+    // Admin-managed copy-trading trader profiles.
+    match /traders/{traderId} {
+      allow read: if isAdmin() || (isSignedIn() && resource.data.isActive == true);
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Trader codes are opaque generated IDs. Only active codes are readable
+    // before registration; only admins can create, revoke or edit them.
+    match /traderCodes/{codeId} {
+      allow read: if resource.data.status == 'active';
+      allow create, update, delete: if isAdmin();
+    }
+
+    // One deterministic document per user/trader pair prevents duplicate follows.
+    match /follows/{followId} {
+      allow read: if isAdmin() || (isSignedIn() && resource.data.followerId == request.auth.uid);
+      allow create: if isAdmin() || (
+        isSignedIn()
+        && request.resource.data.followerId == request.auth.uid
+        && request.resource.data.status == 'active'
+        && exists(/databases/$(database)/documents/traders/$(request.resource.data.traderId))
+        && get(/databases/$(database)/documents/traders/$(request.resource.data.traderId)).data.isActive == true
+      );
+      allow update: if isAdmin();
+      allow delete: if isAdmin() || (isSignedIn() && resource.data.followerId == request.auth.uid);
+    }
+
     match /users/{userId} {
       allow read: if isAdmin() || (isSignedIn() && request.auth.uid == userId);
       allow create: if isAdmin() || (isSignedIn() && request.auth.uid == userId && isSafeUserCreate());
