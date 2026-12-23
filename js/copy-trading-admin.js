@@ -72,6 +72,7 @@ function ensureUI() {
   $('ctAssign').addEventListener('click', assignUser);
   $('ctTraderRows').addEventListener('click', handleTraderAction);
   $('ctCodeRows').addEventListener('click', handleCodeAction);
+  initializeTradeAndSubscriptionControls();
 }
 function resetForm() {
   editingTraderId = null;
@@ -87,6 +88,7 @@ async function loadAll() {
   traders = traderSnap.docs.map(d => ({id:d.id,...d.data()})).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
   codes = codeSnap.docs.map(d => ({id:d.id,...d.data()})).sort((a,b)=>(a.code||'').localeCompare(b.code||''));
   renderTraders(); renderCodes(); renderTraderOptions();
+  refreshTradeTraderOptions();
 }
 function renderTraders() {
   $('ctTraderRows').innerHTML = traders.length ? traders.map(t => `<tr><td><strong>${esc(t.name)}</strong><div class="small text-muted">${esc(t.riskLevel||'Medium')} risk · ${Number(t.followerCount||0)} followers</div></td><td>${esc(t.strategy||'—')}</td><td><span class="badge ${t.isActive===false?'bg-secondary':'bg-success'}">${t.isActive===false?'Inactive':'Active'}</span></td><td><button class="btn btn-sm btn-outline-info me-1" data-edit-trader="${esc(t.id)}">Edit</button><button class="btn btn-sm btn-outline-warning" data-toggle-trader="${esc(t.id)}">${t.isActive===false?'Activate':'Deactivate'}</button></td></tr>`).join('') : '<tr><td colspan="4" class="text-center">No trader profiles yet.</td></tr>';
@@ -167,3 +169,176 @@ onAuthStateChanged(auth,user=>{
     ensureUI();
   }).catch(error=>console.error('Copy Trading admin initialization failed:',error));
 });
+
+
+function refreshTradeTraderOptions() {
+  const select = $('ctTradeTrader');
+  if (!select) return;
+  const previous = select.value;
+  select.replaceChildren(new Option('Choose trader…', ''));
+  traders.forEach(trader => select.add(new Option(trader.name, trader.id)));
+  if (traders.some(trader => trader.id === previous)) select.value = previous;
+  renderTraderTrades();
+}
+
+let editingTradeId = null;
+let subscriptionUserId = null;
+let userFollows = [];
+
+function initializeTradeAndSubscriptionControls() {
+  const section = $('copy-trading');
+  section.insertAdjacentHTML('beforeend', `
+    <div class="row g-4 mt-1">
+      <div class="col-xl-6"><div class="card bg-dark text-white p-3">
+        <h5>Trader trades</h5>
+        <label class="form-label" for="ctTradeTrader">Trader</label>
+        <select class="form-select mb-3" id="ctTradeTrader"></select>
+        <form id="ctTradeForm">
+          <label class="form-label" for="ctTradeSymbol">Symbol</label><input class="form-control mb-2" id="ctTradeSymbol" required maxlength="30" placeholder="EUR/USD">
+          <label class="form-label" for="ctTradeSide">Direction</label><select class="form-select mb-2" id="ctTradeSide"><option value="buy">Buy</option><option value="sell">Sell</option></select>
+          <label class="form-label" for="ctEntry">Entry price</label><input class="form-control mb-2" id="ctEntry" type="number" min="0.00000001" step="any" required>
+          <label class="form-label" for="ctStop">Stop loss</label><input class="form-control mb-2" id="ctStop" type="number" min="0.00000001" step="any">
+          <label class="form-label" for="ctTarget">Take profit</label><input class="form-control mb-2" id="ctTarget" type="number" min="0.00000001" step="any">
+          <label class="form-label" for="ctTradeStatus">Status</label><select class="form-select mb-2" id="ctTradeStatus"><option value="open">Open</option><option value="closed">Closed</option></select>
+          <label class="form-label" for="ctExit">Exit price</label><input class="form-control mb-2" id="ctExit" type="number" min="0.00000001" step="any">
+          <button class="btn btn-primary" type="submit">Save trade</button>
+          <button class="btn btn-outline-light" type="button" id="ctNewTrade">New trade</button>
+        </form>
+        <div id="ctTradeRows" class="mt-3"></div>
+      </div></div>
+      <div class="col-xl-6"><div class="card bg-dark text-white p-3">
+        <h5>User subscriptions</h5>
+        <form id="ctSubscriptionSearch">
+          <label class="form-label" for="ctSubscriptionEmail">User email</label>
+          <input class="form-control mb-2" type="email" id="ctSubscriptionEmail" required>
+          <button class="btn btn-primary" type="submit">Find subscriptions</button>
+        </form>
+        <div id="ctSubscriptionRows" class="mt-3"></div>
+      </div></div>
+    </div>`);
+  $('ctTradeTrader').addEventListener('change', () => { resetTradeForm(); renderTraderTrades(); });
+  $('ctNewTrade').addEventListener('click', resetTradeForm);
+  $('ctTradeForm').addEventListener('submit', saveTraderTrade);
+  $('ctTradeRows').addEventListener('click', editTraderTrade);
+  $('ctSubscriptionSearch').addEventListener('submit', findSubscriptions);
+  $('ctSubscriptionRows').addEventListener('click', changeSubscription);
+  refreshTradeTraderOptions();
+}
+
+function resetTradeForm() {
+  editingTradeId = null;
+  $('ctTradeForm').reset();
+}
+
+function renderTraderTrades() {
+  const container = $('ctTradeRows');
+  if (!container) return;
+  const trader = traders.find(t => t.id === $('ctTradeTrader').value);
+  const trades = Array.isArray(trader?.copyTrades) ? trader.copyTrades : [];
+  container.innerHTML = trades.length ? trades.map(t =>
+    '<div class="d-flex justify-content-between align-items-center border-bottom py-2"><span>' +
+    esc(t.symbol) + ' · ' + esc(t.side) + ' · ' + esc(t.entryPrice) + ' · ' + esc(t.status) +
+    '</span><button class="btn btn-sm btn-outline-info" type="button" data-trade-edit="' + esc(t.id) + '">Edit</button></div>'
+  ).join('') : '<p class="text-muted">No trades for this trader.</p>';
+}
+
+function editTraderTrade(event) {
+  const id = event.target.closest('[data-trade-edit]')?.dataset.tradeEdit;
+  const trader = traders.find(t => t.id === $('ctTradeTrader').value);
+  const trade = trader?.copyTrades?.find(t => t.id === id);
+  if (!trade) return;
+  editingTradeId = id;
+  for (const [element, key] of Object.entries({ctTradeSymbol:'symbol',ctTradeSide:'side',ctEntry:'entryPrice',ctStop:'stopLoss',ctTarget:'takeProfit',ctTradeStatus:'status',ctExit:'exitPrice'})) {
+    $(element).value = trade[key] ?? '';
+  }
+  $('ctTradeForm').scrollIntoView({block:'center', behavior:'smooth'});
+}
+
+async function saveTraderTrade(event) {
+  event.preventDefault();
+  const traderId = $('ctTradeTrader').value;
+  const symbol = $('ctTradeSymbol').value.trim().toUpperCase();
+  const price = id => {
+    const raw = $(id).value.trim();
+    if (!raw) return null;
+    const n = Number(raw);
+    if (!Number.isFinite(n) || n <= 0) throw new Error('Enter valid positive prices.');
+    return n;
+  };
+  try {
+    if (!traderId || !symbol) throw new Error('Choose a trader and enter a symbol.');
+    const trade = {
+      id: editingTradeId || crypto.randomUUID(), symbol, side: $('ctTradeSide').value,
+      entryPrice: price('ctEntry'), stopLoss: price('ctStop'), takeProfit: price('ctTarget'),
+      status: $('ctTradeStatus').value, exitPrice: price('ctExit'), updatedAt: Date.now()
+    };
+    if (trade.entryPrice === null) throw new Error('Entry price is required.');
+    if (trade.status === 'open' && trade.exitPrice !== null) throw new Error('Open trades cannot have an exit price.');
+    await runTransaction(db, async tx => {
+      const ref = doc(db, 'traders', traderId);
+      const snap = await tx.get(ref);
+      if (!snap.exists()) throw new Error('Trader no longer exists.');
+      const current = Array.isArray(snap.data().copyTrades) ? snap.data().copyTrades : [];
+      if (editingTradeId && !current.some(t => t.id === editingTradeId)) throw new Error('Trade no longer exists.');
+      const next = editingTradeId ? current.map(t => t.id === editingTradeId ? trade : t) : [...current, trade];
+      tx.update(ref, {copyTrades: next, updatedAt: serverTimestamp()});
+    });
+    resetTradeForm();
+    await loadAll();
+    notify('Trade saved.');
+  } catch (error) { notify('Could not save trade: ' + error.message, 'error'); }
+}
+
+async function findSubscriptions(event) {
+  event.preventDefault();
+  subscriptionUserId = null;
+  userFollows = [];
+  $('ctSubscriptionRows').textContent = 'Loading…';
+  try {
+    const email = $('ctSubscriptionEmail').value.trim().toLowerCase();
+    const users = await getDocs(query(collection(db, 'users'), where('email', '==', email)));
+    if (users.empty) { $('ctSubscriptionRows').textContent = 'User not found.'; return; }
+    subscriptionUserId = users.docs[0].id;
+    const follows = await getDocs(query(collection(db, 'follows'), where('followerId', '==', subscriptionUserId)));
+    userFollows = follows.docs.map(item => ({...item.data(), id:item.id}));
+    renderSubscriptions();
+  } catch (error) { $('ctSubscriptionRows').textContent = 'Could not load subscriptions: ' + error.message; }
+}
+
+function renderSubscriptions() {
+  const container = $('ctSubscriptionRows');
+  container.innerHTML = userFollows.length ? userFollows.map(f => {
+    const trader = traders.find(t => t.id === f.traderId);
+    return '<div class="border-bottom py-2"><label class="form-label">' + esc(trader?.name || f.traderId) +
+      '</label><div class="d-flex gap-2"><select class="form-select" data-follow-status="' + esc(f.id) + '">' +
+      ['active','paused','cancelled'].map(status => '<option value="' + status + '"' + (f.status === status ? ' selected' : '') + '>' + status + '</option>').join('') +
+      '</select><button class="btn btn-outline-info" type="button" data-follow-save="' + esc(f.id) + '">Save</button></div></div>';
+  }).join('') : '<p class="text-muted">No subscriptions for this user.</p>';
+}
+
+async function changeSubscription(event) {
+  const id = event.target.closest('[data-follow-save]')?.dataset.followSave;
+  if (!id) return;
+  const follow = userFollows.find(f => f.id === id);
+  const select = Array.from($('ctSubscriptionRows').querySelectorAll('[data-follow-status]')).find(el => el.dataset.followStatus === id);
+  if (!follow || !select) return;
+  const status = select.value;
+  try {
+    await runTransaction(db, async tx => {
+      const followRef = doc(db, 'follows', id);
+      const snap = await tx.get(followRef);
+      if (!snap.exists() || snap.data().followerId !== subscriptionUserId) throw new Error('Subscription no longer exists.');
+      const data = snap.data();
+      const traderRef = doc(db, 'traders', data.traderId);
+      const trader = await tx.get(traderRef);
+      if (!trader.exists()) throw new Error('Trader no longer exists.');
+      const delta = Number(status === 'active') - Number(data.status === 'active');
+      tx.update(followRef, {status, updatedAt:serverTimestamp()});
+      if (delta) tx.update(traderRef, {followerCount:Math.max(0, Number(trader.data().followerCount || 0) + delta), updatedAt:serverTimestamp()});
+    });
+    follow.status = status;
+    await loadAll();
+    renderSubscriptions();
+    notify('Subscription updated.');
+  } catch (error) { notify('Could not update subscription: ' + error.message, 'error'); }
+}
