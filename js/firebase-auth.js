@@ -660,7 +660,30 @@ class FirebaseAuthService {
       }
     };
 
+    if (userData.mtcCode) {
+      userDoc.mtcCode = userData.mtcCode;
+      userDoc.mtcStatus = userData.mtcStatus || 'valid';
+      userDoc.traderId = userData.traderId || '';
+      userDoc.traderName = userData.traderName || '';
+    }
+
     await setDoc(userRef, userDoc);
+
+    // A valid registration code starts a follow relationship with its trader.
+    if (userData.traderId) {
+      await setDoc(doc(db, 'follows', `${user.uid}_${userData.traderId}`), {
+        followerId: user.uid,
+        traderId: userData.traderId,
+        status: 'active',
+        source: 'registration_code',
+        createdAt: serverTimestamp()
+      });
+      const traderRef = doc(db, 'traders', userData.traderId);
+      const traderSnap = await getDoc(traderRef);
+      if (traderSnap.exists()) {
+        await updateDoc(traderRef, { followerCount: increment(1), updatedAt: serverTimestamp() });
+      }
+    }
   }
 
   // Sync user profile
