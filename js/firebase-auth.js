@@ -18,7 +18,7 @@ import {
   deleteUser,
   applyActionCode
 } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
-import { doc, setDoc, getDoc, updateDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+import { doc, setDoc, getDoc, updateDoc, serverTimestamp, increment, runTransaction } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
 import { auth, db } from './firebase-config.js';
 
 class FirebaseAuthService {
@@ -669,20 +669,32 @@ class FirebaseAuthService {
 
     await setDoc(userRef, userDoc);
 
-    // A valid registration code starts a follow relationship with its trader.
+    // A valid registration code creates the first follow and updates the
+    // trader count atomically. The same user can later follow other traders.
     if (userData.traderId) {
-      await setDoc(doc(db, 'follows', `${user.uid}_${userData.traderId}`), {
-        followerId: user.uid,
-        traderId: userData.traderId,
-        status: 'active',
-        source: 'registration_code',
-        createdAt: serverTimestamp()
-      });
       const traderRef = doc(db, 'traders', userData.traderId);
-      const traderSnap = await getDoc(traderRef);
-      if (traderSnap.exists()) {
-        await updateDoc(traderRef, { followerCount: increment(1), updatedAt: serverTimestamp() });
-      }
+      const followRef = doc(db, 'follows', `${user.uid}_${userData.traderId}`);
+      await runTransaction(db, async (transaction) => {
+        const [traderSnap, followSnap] = await Promise.all([
+          transaction.get(traderRef), transaction.get(followRef)
+        ]);
+        if (!traderSnap.exists() || traderSnap.data().isActive === false) {
+          throw new Error('The selected trader is no longer available.');
+        }
+        if (!followSnap.exists()) {
+          transaction.set(followRef, {
+            followerId: user.uid,
+            traderId: userData.traderId,
+            status: 'active',
+            source: 'registration_code',
+            createdAt: serverTimestamp()
+          });
+          transaction.update(traderRef, {
+            followerCount: increment(1),
+            updatedAt: serverTimestamp()
+          });
+        }
+      });
     }
   }
 
