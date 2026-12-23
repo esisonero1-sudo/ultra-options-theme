@@ -813,14 +813,14 @@ class DashboardManager {
         // Check if Chart.js is available
         if (typeof Chart === 'undefined') {
             console.error('Chart.js library not loaded');
-            setTimeout(() => this.initializeLightweightChart(), 1000);
+            const container = document.getElementById('lightweight-chart-container');
+            if (container) container.textContent = 'Chart unavailable. Refresh to try again.';
             return;
         }
     
         const container = document.getElementById('lightweight-chart-container');
         if (!container) {
             console.error('Chart container not found');
-            setTimeout(() => this.initializeLightweightChart(), 500);
             return;
         }
     
@@ -960,7 +960,7 @@ class DashboardManager {
     
         } catch (error) {
             console.error('Error creating chart:', error);
-            setTimeout(() => this.initializeLightweightChart(), 1000);
+            container.textContent = 'Chart unavailable. Refresh to try again.';
         }
     }
 
@@ -1156,9 +1156,6 @@ class DashboardManager {
     initializeLeaderboard() {
         const container = document.getElementById('leaderboardScroll');
         if (!container) {
-            console.error('Leaderboard container not found');
-            // Retry after a short delay
-            setTimeout(() => this.initializeLeaderboard(), 500);
             return;
         }
         

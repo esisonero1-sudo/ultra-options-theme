@@ -1,6 +1,5 @@
 // top-level imports in admin-kyc.js
-import { auth, db } from "./firebase-config.js";
-import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { db } from "./firebase-config.js";
 import {
   collection,
   getDocs,
@@ -116,13 +115,6 @@ async function setKycStatus(requestId, status) {
 
 window.approveKyc = (uid) => setKycStatus(uid, 'approved');
 window.rejectKyc  = (uid) => setKycStatus(uid, 'rejected');
-
-document.addEventListener('DOMContentLoaded', () => {
-    onAuthStateChanged(auth, (user) => {
-        if (user) renderAdminKyc('kyc-admin-list');
-    });
-});
-
 
 // Export the function your admin.html expects
 export async function renderAdminKyc(containerOrId = "kycAdminContainer") {

@@ -896,7 +896,7 @@
                         <div class="card-body text-center">
                             <i class="fas fa-chart-line fa-2x mb-2"></i>
                             <h4 id="totalProfit">$0.00</h4>
-                            <p class="mb-0">Platform Profit</p>
+                            <p class="mb-0">Total User Profits</p>
                         </div>
                     </div>
                 </div>
@@ -2108,7 +2108,6 @@
                     </div>
                 </div>
             </div>
-            <script type="module" src="js/admin-kyc.js?v=2"></script>
 
             <!-- KYC Review Modal -->
             <div id="kycReviewModal" class="modal" style="display:none;">
@@ -2755,7 +2754,7 @@
     <script type="module" src="js/firebase-auth.js"></script>
     <script type="module" src="js/firebase-database.js"></script>
     <script type="module" src="js/auth-integration.js"></script>
-    <script type="module" src="js/admin.js?v=6"></script>
+    <script type="module" src="js/admin.js?v=7" onerror="showAdminStartupError()"></script>
     
     <script>
         const firebaseConfig = {
@@ -2775,12 +2774,24 @@
             firebase.initializeApp(firebaseConfig);
         }
         
+        function showAdminStartupError() {
+            const loader = document.getElementById('loadingScreen');
+            if (!loader || loader.style.display === 'none') return;
+            const content = loader.querySelector('.loading-content');
+            content.replaceChildren();
+            const message = document.createElement('p');
+            message.textContent = 'The admin session could not be loaded. Check your connection and retry.';
+            const retry = document.createElement('button');
+            retry.type = 'button';
+            retry.textContent = 'Retry';
+            retry.onclick = () => window.location.reload();
+            content.append(message, retry);
+        }
+
         // Initialize admin panel on DOM load
         document.addEventListener('DOMContentLoaded', function() {
-            // Hide loading screen after initialization
-            setTimeout(() => {
-                document.getElementById('loadingScreen').style.display = 'none';
-            }, 1500);
+            // The admin module hides the loader after the authentication check.
+            setTimeout(showAdminStartupError, 30000);
             
             // Fix Bootstrap modal accessibility issues
             const modals = document.querySelectorAll('.modal');

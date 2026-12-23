@@ -65,7 +65,7 @@
     }
     const kyc=$('#kycBadge'),summary=$('#voKycSummary');
     if(kyc&&summary){
-      const update=()=>{const value=(kyc.textContent||'KYC').trim().toLowerCase();summary.textContent=value.includes('verified')?'Verified':value.includes('pending')?'Pending':'Action required';};
+      const update=()=>{summary.textContent=kyc.classList.contains('verified')?'Verified':kyc.classList.contains('pending')?'Pending':'Action required';};
       update();new MutationObserver(update).observe(kyc,{childList:true,subtree:true,characterData:true,attributes:true});
     }
     const asset=$('#assetSelector'),instrument=$('#voChartInstrument');

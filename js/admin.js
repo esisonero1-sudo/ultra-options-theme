@@ -34,6 +34,8 @@ import {
 } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
 
 // Firebase configuration (import from existing config)
+import { resolveAdminAccess } from './admin-access.js';
+import { renderAdminKyc } from './admin-kyc.js';
 import { firebaseConfig } from './firebase-config.js';
 // Add this import for the admin API configuration
 import { adminApiConfig } from './api-config.js';
@@ -146,10 +148,15 @@ class EnhancedAdminDashboard {
             this.db = getFirestore(this.app);
             
             // Wait for authentication state before checking admin access
-            await this.waitForAuthState();
-            await this.checkAdminAccess();
+            const user = await this.waitForAuthState();
+            if (!user) { this.redirectToLogin(); return; }
+            if (!(await this.checkAdminAccess())) return;
             this.setupEventListeners();
             this.setupNetworkListeners();
+            onAuthStateChanged(this.auth, (nextUser) => {
+                if (!nextUser) this.redirectToLogin();
+                else if (nextUser.uid !== user.uid) window.location.reload();
+            });
             
             // Initialize dashboard by default
             this.navigateToPage('dashboard');
@@ -157,119 +164,81 @@ class EnhancedAdminDashboard {
             console.log('Enhanced Admin Dashboard initialized successfully');
         } catch (error) {
             console.error('Failed to initialize admin dashboard:', error);
-            if (error.code === 'auth/network-request-failed') {
-                this.showNotification('Network error. Please check your connection.', 'error');
-            } else {
-                this.redirectToLogin();
-            }
+            this.showAdminGate('The admin session could not be initialized. Please retry.');
+        } finally {
+            const loader = document.getElementById('loadingScreen');
+            if (loader) loader.style.display = 'none';
         }
     }
 
-    // Add this new method to wait for authentication state
     waitForAuthState() {
         return new Promise((resolve, reject) => {
+            let unsubscribe = () => {};
             const timeout = setTimeout(() => {
-                reject(new Error('Authentication timeout'));
-            }, 10000);
-            
-            const unsubscribe = onAuthStateChanged(this.auth, (user) => {
+                unsubscribe();
+                reject(new Error('Authentication initialization timed out'));
+            }, 15000);
+            unsubscribe = onAuthStateChanged(this.auth, (user) => {
                 clearTimeout(timeout);
                 this.currentUser = user;
-                console.log('Auth state changed, user:', user ? user.email : 'No user');
-                
-                if (!user) {
-                    console.log('No authenticated user found, redirecting to login');
-                    this.redirectToLogin();
-                    reject(new Error('No authenticated user'));
-                    return;
-                }
-                
                 unsubscribe();
                 resolve(user);
+            }, (error) => {
+                clearTimeout(timeout);
+                unsubscribe();
+                reject(error);
             });
         });
     }
 
     async checkAdminAccess() {
-        try {
-            if (!this.currentUser) {
-                console.log('No current user available for admin check');
-                this.redirectToLogin();
-                return false;
+        const result = await resolveAdminAccess(this.currentUser, {
+            getIdTokenResult: (user) => getIdTokenResult(user, true),
+            readUser: async (id) => {
+                const snap = await getDoc(doc(this.db, 'users', id));
+                return snap.exists() ? snap.data() : null;
+            },
+            readAdmin: async (id) => {
+                const snap = await getDoc(doc(this.db, 'admins', id));
+                return snap.exists() ? snap.data() : null;
             }
-            
-            console.log('Checking admin access for user:', this.currentUser.uid);
-            let claimIsAdmin = false;
-            try {
-                try {
-                    if (typeof this.currentUser.getIdToken === 'function') {
-                        const token = await this.currentUser.getIdToken(true);
-                        try {
-                            const base64Url = String(token || '').split('.')[1] || '';
-                            const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-                            const padded = base64 + '='.repeat((4 - (base64.length % 4)) % 4);
-                            const payload = JSON.parse(atob(padded));
-                            if (payload?.admin === true) {
-                                claimIsAdmin = true;
-                            }
-                        } catch (e) {}
-                    }
-                } catch (e) {}
-                const tokenResult = await getIdTokenResult(this.currentUser);
-                claimIsAdmin = claimIsAdmin || tokenResult?.claims?.admin === true;
-            } catch (e) {
-                claimIsAdmin = false;
-            }
-
-            let userDoc = null;
-            try {
-                userDoc = await getDoc(doc(this.db, 'users', this.currentUser.uid));
-            } catch (e) {
-                userDoc = null;
-            }
-            
-            if (userDoc && userDoc.exists()) {
-                const userData = userDoc.data();
-                console.log('User document exists: true');
-                console.log('User data:', userData);
-                console.log('User role:', userData.role);
-                console.log('Role check result:', userData.role === 'admin');
-            } else {
-                console.log('User document exists:', false);
-            }
-            
-            let adminRecordIsAdmin = false;
-            for (const adminId of [this.currentUser.uid, this.currentUser.email].filter(Boolean)) {
-                try {
-                    const adminRecord = await getDoc(doc(this.db, 'admins', adminId));
-                    const adminData = adminRecord.exists() ? adminRecord.data() : {};
-                    if (adminData.role === 'admin' || adminData.admin === true) {
-                        adminRecordIsAdmin = true;
-                        break;
-                    }
-                } catch (e) {}
-            }
-            const docIsAdmin =
-                !!(userDoc && userDoc.exists() && userDoc.data().role === 'admin') ||
-                adminRecordIsAdmin;
-            if (!claimIsAdmin && !docIsAdmin) {
-                console.log('Access denied - redirecting to login');
-                this.showNotification('Access denied. Admin privileges required.', 'error');
-                await signOut(this.auth);
-                this.redirectToLogin();
-                return false;
-            }
-            
-            console.log('Admin access granted');
-            // Update UI with admin info
-            this.updateAdminInfo(userDoc && userDoc.exists() ? userDoc.data() : { email: this.currentUser.email, role: 'admin' });
-            return true;
-            
-        } catch (error) {
-            console.error('Admin access check error:', error);
-            this.redirectToLogin();
+        });
+        if (result.status !== 'admin') {
+            this.showAdminGate(result.status === 'unavailable'
+                ? 'Firebase could not verify your admin access. Check your connection and retry.'
+                : 'This signed-in account does not have verified admin access.');
             return false;
         }
+        this.updateAdminInfo(result.userData || { email: this.currentUser.email, role: 'admin' });
+        return true;
+    }
+
+    showAdminGate(message) {
+        let gate = document.getElementById('admin-access-gate');
+        if (!gate) {
+            gate = document.createElement('div');
+            gate.id = 'admin-access-gate';
+            gate.setAttribute('role', 'alert');
+            gate.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:#111827;color:white;display:grid;place-items:center;padding:24px';
+            document.body.appendChild(gate);
+        }
+        gate.replaceChildren();
+        const panel = document.createElement('div');
+        panel.style.cssText = 'max-width:440px;line-height:1.5';
+        const heading = document.createElement('h2');
+        heading.textContent = 'Admin access';
+        const detail = document.createElement('p');
+        detail.textContent = message;
+        const retry = document.createElement('button');
+        retry.type = 'button';
+        retry.textContent = 'Retry';
+        retry.onclick = () => window.location.reload();
+        const dashboard = document.createElement('a');
+        dashboard.href = 'dashboard.html';
+        dashboard.textContent = 'User dashboard';
+        dashboard.style.cssText = 'color:#93c5fd;margin-left:16px';
+        panel.append(heading, detail, retry, dashboard);
+        gate.appendChild(panel);
     }
 
     setupNetworkListeners() {
@@ -962,29 +931,12 @@ class EnhancedAdminDashboard {
             try {
                 console.log('Firestore projectId:', this.app?.options?.projectId);
             } catch (e) {}
-            const orderedQuery = query(
-                collection(this.db, 'users'),
-                orderBy('createdAt', 'desc')
-            );
-            
-            let snapshot = await getDocs(orderedQuery);
+            // An orderBy on createdAt excludes older records without that field.
+            const snapshot = await getDocs(collection(this.db, 'users'));
             console.log(`Found ${snapshot.docs.length} users`);
-
-            if (snapshot.docs.length === 0) {
-                try {
-                    const fallbackQuery = query(collection(this.db, 'users'), limit(500));
-                    const fallbackSnapshot = await getDocs(fallbackQuery);
-                    console.log(`Sanity check (no orderBy) found ${fallbackSnapshot.docs.length} users`);
-                    snapshot = fallbackSnapshot;
-                } catch (e) {
-                    console.warn('Sanity check query failed:', e);
-                }
-            }
             
             this.users = snapshot.docs.map(doc => {
-                const userData = { id: doc.id, ...doc.data() };
-                console.log('User data:', userData); // Debug log
-                return userData;
+                return { id: doc.id, ...doc.data() };
             });
 
             this.users.sort((a, b) => {
@@ -1000,7 +952,6 @@ class EnhancedAdminDashboard {
                 return bDate - aDate;
             });
             
-            console.log('Users loaded:', this.users);
             if (this.hasUserFilter) {
                 this.filterUsers();
             } else {
@@ -1493,6 +1444,25 @@ class EnhancedAdminDashboard {
                 </tr>
             `;
         }).join('');
+    }
+
+    async loadFinancialData() {
+        await Promise.all([this.loadUsers(), this.loadTransactions()]);
+        const totals = this.users.reduce((sum, user) => ({
+            balance: sum.balance + (Number(user.accountBalance ?? user.walletBalance ?? user.balance) || 0),
+            deposits: sum.deposits + (Number(user.totalDeposits) || 0),
+            withdrawals: sum.withdrawals + (Number(user.totalWithdrawals) || 0),
+            profit: sum.profit + (Number(user.totalProfits) || 0)
+        }), { balance: 0, deposits: 0, withdrawals: 0, profit: 0 });
+        for (const [id, amount] of Object.entries({
+            totalPlatformBalance: totals.balance,
+            totalDeposits: totals.deposits,
+            totalWithdrawals: totals.withdrawals,
+            totalProfit: totals.profit
+        })) {
+            const element = document.getElementById(id);
+            if (element) element.textContent = amount.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+        }
     }
 
     updateFinancialStats(transactions) {
@@ -3392,6 +3362,10 @@ class EnhancedAdminDashboard {
 
     async loadPageData(page) {
         switch (page) {
+            case 'kyc':
+                await this.loadKYCRequests();
+                await renderAdminKyc('kyc-admin-list');
+                break;
             case 'users':
                 await this.loadUsers();
                 break;

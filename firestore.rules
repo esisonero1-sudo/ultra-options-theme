@@ -207,20 +207,24 @@ service cloud.firestore {
 
     function isAdmin() {
       return isSignedIn() && (
-        request.auth.token.admin == true ||
+        request.auth.token.get('admin', false) == true ||
         (
           exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
-          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin'
+          (
+            get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('role', '') == 'admin' ||
+            get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('admin', false) == true
+          )
         )
       );
     }
 
     function isSafeUserCreate() {
-      return !(request.resource.data.role == 'admin');
+      return request.resource.data.get('role', '') != 'admin'
+        && request.resource.data.get('admin', false) == false;
     }
 
     function isSafeUserUpdate() {
-      return (!request.resource.data.keys().hasAny(['role']) || request.resource.data.role == resource.data.role)
+      return (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['role', 'admin']))
         && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['kycLastReviewedAt']))
         && (!request.resource.data.keys().hasAny(['kycStatus'])
           || request.resource.data.kycStatus in ['unverified', 'pending']);

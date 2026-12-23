@@ -2,6 +2,7 @@ import FirebaseAuthService from './firebase-auth.js';
 import FirebaseDatabaseService from './firebase-database.js';
 import { db } from './firebase-config.js';
 import { doc, getDoc, onSnapshot } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+import { resolveAdminAccess } from './admin-access.js';
 import { getIdTokenResult } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
 
 class AuthManager {
@@ -585,6 +586,10 @@ class AuthManager {
             if (!isAdmin) {
                 await new Promise(resolve => setTimeout(resolve, 1200));
                 isAdmin = await this.checkAdminStatus();
+                if (this._adminAccessStatus === 'unavailable') {
+                  this.showMessage('Unable to verify account access. Check your connection and try again.', 'error');
+                  return false;
+                }
             }
             console.log('AuthManager: Admin status:', isAdmin);
             
@@ -648,6 +653,10 @@ class AuthManager {
       if (!isAdmin) {
         await new Promise(resolve => setTimeout(resolve, 1200));
         isAdmin = await this.checkAdminStatus();
+        if (this._adminAccessStatus === 'unavailable') {
+          this.showMessage('Unable to verify account access. Check your connection and try again.', 'error');
+          return false;
+        }
       }
 
       window.location.href = isAdmin ? 'admin.html' : 'dashboard.html';
@@ -709,6 +718,10 @@ class AuthManager {
       if (!isAdmin) {
         await new Promise(resolve => setTimeout(resolve, 1200));
         isAdmin = await this.checkAdminStatus();
+        if (this._adminAccessStatus === 'unavailable') {
+          this.showMessage('Unable to verify account access. Check your connection and try again.', 'error');
+          return false;
+        }
       }
 
       window.location.href = isAdmin ? 'admin.html' : 'dashboard.html';
@@ -936,76 +949,20 @@ async logout() {
   }
 
   async checkAdminStatus() {
-    if (!this.currentUser) {
-      // Wait for auth state to be ready
-      await new Promise(resolve => {
-        const unsubscribe = FirebaseAuthService.addAuthStateListener((user) => {
-          this.currentUser = user;
-          unsubscribe();
-          resolve();
-        });
-      });
-    }
-    
-    if (!this.currentUser) {
-      this._isAdmin = false;
-      return false;
-    }
-
-    try {
-      try {
-        if (typeof this.currentUser.getIdToken === 'function') {
-          const token = await this.currentUser.getIdToken(true);
-          try {
-            const base64Url = String(token || '').split('.')[1] || '';
-            const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-            const padded = base64 + '='.repeat((4 - (base64.length % 4)) % 4);
-            const payload = JSON.parse(atob(padded));
-            if (payload?.admin === true) {
-              this._isAdmin = true;
-              return true;
-            }
-          } catch (e) {}
-        }
-      } catch (e) {}
-
-      const tokenResult = await getIdTokenResult(this.currentUser);
-      if (tokenResult?.claims?.admin === true) {
-        this._isAdmin = true;
-        return true;
+    const result = await resolveAdminAccess(this.currentUser, {
+      getIdTokenResult: (user) => getIdTokenResult(user, true),
+      readUser: async (id) => {
+        const snap = await getDoc(doc(db, 'users', id));
+        return snap.exists() ? snap.data() : null;
+      },
+      readAdmin: async (id) => {
+        const snap = await getDoc(doc(db, 'admins', id));
+        return snap.exists() ? snap.data() : null;
       }
-
-      const userRef = doc(db, 'users', this.currentUser.uid);
-      const userDoc = await getDoc(userRef);
-      const userData = userDoc.exists() ? userDoc.data() : {};
-      let adminData = null;
-      for (const adminId of [this.currentUser.uid, this.currentUser.email].filter(Boolean)) {
-        try {
-          const adminDoc = await getDoc(doc(db, 'admins', adminId));
-          if (adminDoc.exists()) {
-            adminData = adminDoc.data() || {};
-            if (adminData.role === 'admin' || adminData.admin === true) break;
-          }
-        } catch (_) {}
-      }
-      const isAdmin =
-        userData.role === 'admin' ||
-        adminData?.role === 'admin' ||
-        adminData?.admin === true;
-      this._isAdmin = !!isAdmin;
-      return !!isAdmin;
-    } catch (error) {
-      console.error('AuthManager: Error checking admin role:', error);
-      const message = String(error?.message || '');
-      if (
-        error?.code === 'permission-denied' ||
-        message.includes('Missing or insufficient permissions')
-      ) {
-        this.showMessage('Unable to verify admin access (Firestore permissions). Publish your Firestore rules and re-login.', 'error');
-      }
-      this._isAdmin = false;
-      return false;
-    }
+    });
+    this._adminAccessStatus = result.status;
+    this._isAdmin = result.status === 'admin';
+    return this._isAdmin;
   }
 }
 
