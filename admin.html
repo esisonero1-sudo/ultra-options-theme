@@ -188,6 +188,8 @@
                         </a>
                     </li>
                     
+                    <li class="nav-item"><a class="nav-link" href="#copy-trading" data-section="copy-trading"><i class="fas fa-copy"></i><span>Copy Trading</span></a></li>
+
                     <!-- Funding Management -->
                     <li class="nav-item">
                         <a class="nav-link" href="#" data-section="funding">
@@ -1447,6 +1449,52 @@
                 <p class="text-muted">Manage security settings and COT codes</p>
             </div>
             <!-- Security management content will be loaded here -->
+        </section>
+
+        <section id="copy-trading" class="admin-section">
+          <div class="section-header mb-4"><h1 class="h3">Copy Trading</h1><p class="text-muted">Manage traders, trades and subscriptions.</p></div>
+          <p id="ctMessage" role="status" class="alert alert-info">Open Copy Trading to load records.</p>
+          <div class="row g-3">
+            <div class="col-xl-6"><div class="card bg-dark text-white p-3">
+              <h2 class="h5">Traders</h2>
+              <form id="ctTraderForm">
+                <label class="form-label">Name<input class="form-control mb-2" name="name" required maxlength="80"></label>
+                <label class="form-label">Strategy<input class="form-control mb-2" name="strategy" maxlength="120"></label>
+                <label class="form-label">Description<textarea class="form-control mb-2" name="bio" maxlength="600"></textarea></label>
+                <label class="form-label">Risk<select class="form-select mb-2" name="riskLevel"><option>Low</option><option selected>Medium</option><option>High</option></select></label>
+                <label class="form-check mb-2"><input type="checkbox" class="form-check-input" name="isActive" checked> Active</label>
+                <button class="btn btn-primary" type="submit">Save trader</button>
+                <button class="btn btn-outline-light" type="button" id="ctNewTrader">New trader</button>
+              </form><div id="ctTraderList" class="mt-3"></div>
+            </div></div>
+            <div class="col-xl-6"><div class="card bg-dark text-white p-3">
+              <h2 class="h5">Trades</h2>
+              <label class="form-label">Trader<select class="form-select mb-2" id="ctTradeTrader"></select></label>
+              <form id="ctTradeForm">
+                <label class="form-label">Symbol<input class="form-control mb-2" name="symbol" required maxlength="30"></label>
+                <label class="form-label">Direction<select class="form-select mb-2" name="side"><option value="buy">Buy</option><option value="sell">Sell</option></select></label>
+                <label class="form-label">Entry price<input class="form-control mb-2" name="entryPrice" type="number" min="0.00000001" step="any" required></label>
+                <label class="form-label">Stop loss<input class="form-control mb-2" name="stopLoss" type="number" min="0.00000001" step="any"></label>
+                <label class="form-label">Take profit<input class="form-control mb-2" name="takeProfit" type="number" min="0.00000001" step="any"></label>
+                <label class="form-label">Status<select class="form-select mb-2" name="status"><option value="open">Open</option><option value="closed">Closed</option></select></label>
+                <label class="form-label">Exit price<input class="form-control mb-2" name="exitPrice" type="number" min="0.00000001" step="any"></label>
+                <button class="btn btn-primary" type="submit">Save trade</button>
+                <button class="btn btn-outline-light" type="button" id="ctNewTrade">New trade</button>
+              </form><div id="ctTradeList" class="mt-3"></div>
+            </div></div>
+            <div class="col-12"><div class="card bg-dark text-white p-3">
+              <h2 class="h5">Subscriptions</h2>
+              <form id="ctUserForm">
+                <label class="form-label">User email<input class="form-control mb-2" name="email" type="email" required></label>
+                <button class="btn btn-primary" type="submit">Find user</button>
+              </form>
+              <div id="ctUserPanel" hidden>
+                <label class="form-label mt-3">Assign active traders<select class="form-select mb-2" id="ctAssignTraders" multiple size="4"></select></label>
+                <button class="btn btn-primary" type="button" id="ctAssign">Assign selected traders</button>
+                <div id="ctFollowList" class="mt-3"></div>
+              </div>
+            </div></div>
+          </div>
         </section>
 
         <!-- User Account Control Section -->
@@ -2754,6 +2802,7 @@
     <script type="module" src="js/firebase-auth.js"></script>
     <script type="module" src="js/firebase-database.js"></script>
     <script type="module" src="js/auth-integration.js"></script>
+    <script type="module" src="js/copy-trading-management.js"></script>
     <script type="module" src="js/admin.js?v=7" onerror="showAdminStartupError()"></script>
     
     <script>
