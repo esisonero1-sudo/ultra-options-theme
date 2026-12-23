@@ -772,7 +772,12 @@ async logout() {
         lastName: formData.lastName,
         phone: formData.phone,
         country: formData.country,
-        displayName: `${formData.firstName} ${formData.lastName}`.trim()
+        displayName: `${formData.firstName} ${formData.lastName}`.trim(),
+        mirrorTradeCode: formData.mirrorTradeCode || '',
+        mtcCode: formData.mtcCode || '',
+        mtcStatus: formData.mtcStatus || 'none',
+        traderId: formData.traderId || '',
+        traderName: formData.traderName || ''
       };
       
       console.log('Sending to Firebase:', firebaseUserData);
