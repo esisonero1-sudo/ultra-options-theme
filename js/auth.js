@@ -600,7 +600,7 @@ function handleLogin(e) {
     return false; // Prevent any form submission
 }
 
-function handleRegister(e) {
+async function handleRegister(e) {
     e.preventDefault();
     
     console.log('Registration form submitted');
