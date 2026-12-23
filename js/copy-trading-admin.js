@@ -3,7 +3,7 @@ import {
   collection, doc, getDoc, getDocs, addDoc, setDoc, updateDoc, query, where,
   serverTimestamp, runTransaction, increment
 } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
-import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+import { onAuthStateChanged, getIdTokenResult } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (value='') => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -161,8 +161,9 @@ async function assignUser() {
 }
 onAuthStateChanged(auth,user=>{
   if(!user)return;
-  getDoc(doc(db,'users',user.uid)).then(snap=>{
-    if(!snap.exists()||!(snap.data().role==='admin'||snap.data().admin===true))return;
+  Promise.all([getDoc(doc(db,'users',user.uid)), getIdTokenResult(user)]).then(([snap, token])=>{
+    const data = snap.exists() ? snap.data() : {};
+    if(!(data.role==='admin'||data.admin===true||token?.claims?.admin===true))return;
     ensureUI();
   }).catch(error=>console.error('Copy Trading admin initialization failed:',error));
 });
