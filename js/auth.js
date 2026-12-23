@@ -1,6 +1,7 @@
 // Auth Page JavaScript
 import authManager from './auth-integration.js';
 import { db } from './firebase-config.js';
+import { getDoc, doc } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
 
 document.addEventListener('DOMContentLoaded', function() {
     initializeAuthPage();
@@ -638,16 +639,36 @@ function handleRegister(e) {
         mirrorTradeCode: formData.get('mirrorTradeCode') || ''
     };
     
-    // Validate MTC code if provided (optional but must be correct if entered)
-    const validMTCCode = '8247';
-    if (userData.mirrorTradeCode && userData.mirrorTradeCode !== validMTCCode) {
-        showNotification('Invalid Mirror Trade Code. Please check the code or leave it blank.', 'error');
-        return;
+    // Validate dynamic trader code against the admin-managed registry.
+    // Codes are opaque IDs; no code is embedded in the application source.
+    if (userData.mirrorTradeCode) {
+        const normalizedCode = String(userData.mirrorTradeCode).trim().toUpperCase();
+        try {
+            const codeSnap = await getDoc(doc(db, 'traderCodes', normalizedCode));
+            if (!codeSnap.exists() || codeSnap.data().status !== 'active') {
+                showNotification('Invalid or inactive Mirror Trade Code. Please check the code or leave it blank.', 'error');
+                return;
+            }
+            const codeData = codeSnap.data();
+            const traderSnap = await getDoc(doc(db, 'traders', codeData.traderId));
+            if (!traderSnap.exists() || traderSnap.data().isActive === false) {
+                showNotification('This trader is currently unavailable. Please use another code.', 'error');
+                return;
+            }
+            userData.mirrorTradeCode = normalizedCode;
+            userData.mtcCode = normalizedCode;
+            userData.mtcStatus = 'valid';
+            userData.traderId = codeData.traderId;
+            userData.traderName = codeData.traderName || traderSnap.data().name || '';
+        } catch (error) {
+            console.error('Trader code validation failed:', error);
+            showNotification('Unable to validate the trader code. Please try again.', 'error');
+            return;
+        }
+    } else {
+        userData.mtcStatus = 'none';
+        userData.mtcCode = '';
     }
-    
-    // Add MTC status to user data for admin reference
-    userData.mtcStatus = userData.mirrorTradeCode === validMTCCode ? 'valid' : 'none';
-    userData.mtcCode = userData.mirrorTradeCode; // Store the actual code entered
     
     // Validate required fields
     if (!userData.firstName || !userData.lastName || !userData.email || !userData.password) {
