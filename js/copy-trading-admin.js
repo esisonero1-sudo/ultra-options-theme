@@ -24,8 +24,8 @@ function ensureUI() {
   const tradingLink = document.querySelector('.nav-link[data-section="trading"]');
   const tradingSection = $('trading');
   if (!tradingLink || !tradingSection || $('copy-trading')) return;
-  tradingLink.insertAdjacentHTML('afterend', `
-    <a class="nav-link" href="#copy-trading" data-copy-trading-nav="true"><i class="fas fa-users-cog"></i><span>Copy Trading</span></a>`);
+  tradingLink.closest('.nav-item')?.insertAdjacentHTML('afterend', `
+    <li class="nav-item"><a class="nav-link" href="#copy-trading" data-copy-trading-nav="true"><i class="fas fa-users-cog"></i><span>Copy Trading</span></a></li>`);
   tradingSection.insertAdjacentHTML('afterend', `
     <section id="copy-trading" class="admin-section">
       <div class="section-header mb-4"><h1 class="h3 mb-1"><i class="fas fa-users-cog me-2"></i>Copy Trading Management</h1>
