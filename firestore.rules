@@ -18,8 +18,23 @@ service cloud.firestore {
 
     // Admin-managed copy-trading trader profiles.
     match /traders/{traderId} {
-      allow read: if isAdmin() || (isSignedIn() && resource.data.isActive == true);
-      allow create, update, delete: if isAdmin();
+      allow read: if isAdmin() || resource.data.isActive == true;
+      allow create, delete: if isAdmin();
+      // Followers can only change the aggregate count as part of the same
+      // atomic write that creates or deactivates their own follow document.
+      allow update: if isAdmin() || (
+        isSignedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['followerCount', 'updatedAt'])
+        && (
+          (request.resource.data.followerCount == resource.data.followerCount + 1
+            && getAfter(/databases/$(database)/documents/follows/$(request.auth.uid + '_' + traderId)).data.status == 'active'
+            && getAfter(/databases/$(database)/documents/follows/$(request.auth.uid + '_' + traderId)).data.traderId == traderId)
+          ||
+          (request.resource.data.followerCount == resource.data.followerCount - 1
+            && getAfter(/databases/$(database)/documents/follows/$(request.auth.uid + '_' + traderId)).data.status == 'inactive'
+            && getAfter(/databases/$(database)/documents/follows/$(request.auth.uid + '_' + traderId)).data.traderId == traderId)
+        )
+      );
     }
 
     // Trader codes are opaque generated IDs. Only active codes are readable
@@ -39,7 +54,12 @@ service cloud.firestore {
         && exists(/databases/$(database)/documents/traders/$(request.resource.data.traderId))
         && get(/databases/$(database)/documents/traders/$(request.resource.data.traderId)).data.isActive == true
       );
-      allow update: if isAdmin();
+      allow update: if isAdmin() || (
+        isSignedIn()
+        && resource.data.followerId == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
+        && request.resource.data.status == 'inactive'
+      );
       allow delete: if isAdmin() || (isSignedIn() && resource.data.followerId == request.auth.uid);
     }
 
