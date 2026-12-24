@@ -674,28 +674,43 @@ class FirebaseDatabaseService {
   async followTrader(followerId, traderId) {
     try {
       const followRef = doc(db, 'follows', `${followerId}_${traderId}`);
-      await setDoc(followRef, {
-        followerId: followerId,
-        traderId: traderId,
-        createdAt: serverTimestamp(),
-        status: 'active'
+      const traderRef = doc(db, 'traders', traderId);
+      const result = await runTransaction(db, async (transaction) => {
+        const [followSnap, traderSnap] = await Promise.all([
+          transaction.get(followRef), transaction.get(traderRef)
+        ]);
+        if (!traderSnap.exists() || traderSnap.data().isActive === false) {
+          throw new Error('Trader is unavailable');
+        }
+        if (followSnap.exists() && followSnap.data().status === 'active') return false;
+        transaction.set(followRef, {
+          followerId, traderId, status: 'active',
+          source: 'user', createdAt: serverTimestamp()
+        });
+        transaction.update(traderRef, { followerCount: increment(1) });
+        return true;
       });
-      
-      // Update follower count
-      const traderRef = doc(db, 'users', traderId);
-      await updateDoc(traderRef, {
-        'social.followers': increment(1)
-      });
-      
-      return {
-        success: true,
-        message: 'Successfully followed trader'
-      };
+      return { success: true, alreadyFollowing: !result, message: result ? 'Successfully followed trader' : 'You already follow this trader' };
     } catch (error) {
-      return {
-        success: false,
-        error: error.message
-      };
+      return { success: false, error: error.message };
+    }
+  }
+
+  async unfollowTrader(followerId, traderId) {
+    try {
+      const followRef = doc(db, 'follows', `${followerId}_${traderId}`);
+      const traderRef = doc(db, 'traders', traderId);
+      await runTransaction(db, async (transaction) => {
+        const [followSnap, traderSnap] = await Promise.all([
+          transaction.get(followRef), transaction.get(traderRef)
+        ]);
+        if (!followSnap.exists() || followSnap.data().status !== 'active') return;
+        transaction.update(followRef, { status: 'inactive', updatedAt: serverTimestamp() });
+        if (traderSnap.exists()) transaction.update(traderRef, { followerCount: increment(-1) });
+      });
+      return { success: true, message: 'Successfully unfollowed trader' };
+    } catch (error) {
+      return { success: false, error: error.message };
     }
   }
 
