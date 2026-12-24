@@ -1018,5 +1018,6 @@ function openTradingCalculator(){const price=Number(document.getElementById("cur
 function toggleNotifications(){window.platform?.showNotification?.("You are all caught up. New account and order notices will appear here.","info");}
 function downloadReports(){const p=window.platform;if(!p)return;const rows=[["Record Type","Symbol","Side","Volume","Order Type","Price","Status"]];(p.positions||[]).forEach(x=>rows.push(["Position",x.symbol||"",x.type||"",x.volume??"","",x.entryPrice??x.price??"",x.status||"Open"]));(p.orders||[]).forEach(x=>rows.push(["Order",x.symbol||"",x.type||"",x.volume??"",x.orderType||"",x.price??"","Pending"]));if(rows.length===1){p.showNotification?.("There are no position or order records to export yet.","info");return;}const csv=rows.map(row=>row.map(v=>JSON.stringify(String(v))).join(",")).join("\r\n");const link=document.createElement("a");link.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));link.download="ultra-options-trading-report.csv";link.click();URL.revokeObjectURL(link.href);}
 </script>
+    <script src="//code.jivosite.com/widget/KnrB262LVi" async></script>
 </body>
 </html>
